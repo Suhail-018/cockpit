@@ -1,0 +1,21 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+# built by `npm run cockpit:build` (the images in public/cockpit/img are sources and stay in git)
+src/generated/cockpit-prisma
+src/modules/cockpit/generated
+public/cockpit/*.js
+public/cockpit/*.css
+# My Trips — built by `npm run cockpit:build`
+src/modules/mytrips/generated
+public/my-trips/*.js
+public/my-trips/*.css
+# My Trips and the website — built by `npm run cockpit:build`
+src/modules/site/generated
+public/site/*.js

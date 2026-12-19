@@ -1,0 +1,445 @@
+{
+  "takenAt": "2026-12-12T15:54:42.604Z",
+  "database": "postgres",
+  "schemas": {
+    "auth": {
+      "structure": "9568e4b12483d5ddbc1dc1626568cbe5",
+      "parts": 527,
+      "tables": {
+        "audit_log_entries": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "custom_oauth_providers": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "flow_state": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "identities": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "instances": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "mfa_amr_claims": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "mfa_challenges": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "mfa_factors": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "mfa_recovery_code_sets": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "mfa_recovery_codes": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "oauth_authorizations": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "oauth_client_states": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "oauth_clients": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "oauth_consents": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "one_time_tokens": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "refresh_tokens": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "saml_providers": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "saml_relay_states": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "schema_migrations": {
+          "rows": 85,
+          "hash": "3eafdac9a55b3b70fab16f67c9329622"
+        },
+        "scim_tokens": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "scim_users": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "sessions": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "sso_domains": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "sso_providers": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "users": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "webauthn_challenges": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "webauthn_credentials": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        }
+      }
+    },
+    "extensions": {
+      "structure": "711c83093977ed73dea903f6f6e1459e",
+      "parts": 108,
+      "tables": {}
+    },
+    "graphql": {
+      "structure": "d41d8cd98f00b204e9800998ecf8427e",
+      "parts": 0,
+      "tables": {}
+    },
+    "graphql_public": {
+      "structure": "cef851ad6c4ebf6b10650f9fbbbaf2de",
+      "parts": 1,
+      "tables": {}
+    },
+    "pgbouncer": {
+      "structure": "41616558e81dc44d263c46bdb1e8908f",
+      "parts": 1,
+      "tables": {}
+    },
+    "public": {
+      "structure": "a369281105a7ba1b9241210f4662c28f",
+      "parts": 1288,
+      "tables": {
+        "Account": {
+          "rows": 7,
+          "hash": "5f0f9d2b4317d814b510c8ce290f0f32"
+        },
+        "Agency": {
+          "rows": 1,
+          "hash": "f1278f945a64820c59570e43bad0da61"
+        },
+        "AuditLog": {
+          "rows": 152,
+          "hash": "725678311c9579c694f2ef70f35ad319"
+        },
+        "AutomationExecution": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "Booking": {
+          "rows": 16,
+          "hash": "c47ae158b445dd94cff32244110ac591"
+        },
+        "ClarificationSet": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "ConsentRecord": {
+          "rows": 1,
+          "hash": "48310b8c05581313bc50b82cc50698fc"
+        },
+        "Customer": {
+          "rows": 12,
+          "hash": "e437c1cfb053f9d11679e3fc2a8dcf87"
+        },
+        "Departure": {
+          "rows": 9,
+          "hash": "2baf1c7430c0696a7f3ec14950259923"
+        },
+        "Document": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "Fact": {
+          "rows": 3,
+          "hash": "a3d5726db1eb7621c49bc06af769e985"
+        },
+        "FeatureFlag": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "FlightOrder": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "FlightOrderAddon": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "FlightPassenger": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "FlightSegment": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "Lead": {
+          "rows": 24,
+          "hash": "0f26284216d264e3b61d7620f6308423"
+        },
+        "LeadNote": {
+          "rows": 9,
+          "hash": "73720d196b854640c31cd731c3174fad"
+        },
+        "Message": {
+          "rows": 1,
+          "hash": "a53b67b15e0c22e8c8306a4a21f1b8c5"
+        },
+        "OutboxEvent": {
+          "rows": 67,
+          "hash": "b96ad28423fed88d8990782757e60263"
+        },
+        "Package": {
+          "rows": 11,
+          "hash": "d8bda99846245c51b473f5264272b377"
+        },
+        "PackageCost": {
+          "rows": 1,
+          "hash": "4843aad99ce1ec45158b52cba72b8f76"
+        },
+        "PartnerAgreement": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "PartnerConnection": {
+          "rows": 5,
+          "hash": "1248defd9e2c626fc01717971cc3006a"
+        },
+        "PartnerContact": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "Payment": {
+          "rows": 12,
+          "hash": "0aaf41d15f1e8651deaf58c54c412160"
+        },
+        "PaymentMethodConfig": {
+          "rows": 5,
+          "hash": "c74bed1ce9686ec0a526c7948f4076fa"
+        },
+        "ProcessedEvent": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "Quiz": {
+          "rows": 1,
+          "hash": "14ff5b7c40bfd9100d990fe9eb381e66"
+        },
+        "QuizAttempt": {
+          "rows": 3,
+          "hash": "b8fa75e7d7d667cb5792c1717fb0d633"
+        },
+        "QuizChoice": {
+          "rows": 12,
+          "hash": "d3747deeebebdcbc377cacb379818b11"
+        },
+        "QuizQuestion": {
+          "rows": 3,
+          "hash": "04cf23907f6b0b6e203f5ee47727fde7"
+        },
+        "Quote": {
+          "rows": 32,
+          "hash": "35cf986458beb02fa0861956a18ca13c"
+        },
+        "QuoteAcceptance": {
+          "rows": 7,
+          "hash": "29523f498ee3fc27385451c96d54c123"
+        },
+        "QuoteAccessGrant": {
+          "rows": 17,
+          "hash": "7b941a027a3af6f8e3d31d3ff3e3e0ae"
+        },
+        "QuoteLineItem": {
+          "rows": 123,
+          "hash": "8f51158c5575354251540c8e3200c554"
+        },
+        "QuoteOption": {
+          "rows": 36,
+          "hash": "282dc640005e22ce4ad038d2de9d444e"
+        },
+        "QuoteResponse": {
+          "rows": 3,
+          "hash": "56e14b5c86e0e80bf8eb20aa4510efc4"
+        },
+        "QuoteVersion": {
+          "rows": 35,
+          "hash": "064c4cbe26ac6b0ae9e4330d7298ad09"
+        },
+        "RolePermission": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "ScheduledAction": {
+          "rows": 34,
+          "hash": "874c26b65101cdb967de1e09238fe4df"
+        },
+        "Session": {
+          "rows": 6,
+          "hash": "af9633ba6de2681dc0db902bc609dff6"
+        },
+        "Staff": {
+          "rows": 7,
+          "hash": "6de0a9fb0c18b3ef87ff730dd2c1afc9"
+        },
+        "Story": {
+          "rows": 6,
+          "hash": "72b777c2d9957402aede1eef0d42960f"
+        },
+        "Supplier": {
+          "rows": 5,
+          "hash": "1a9dc794d11c4ea4ffe90f0405cd8020"
+        },
+        "SupplierOffer": {
+          "rows": 2,
+          "hash": "2fd6b2be688d79199d91cff580f65e86"
+        },
+        "SupplierOfferVersion": {
+          "rows": 2,
+          "hash": "9b726d2c8a6f8e5d9745ba7153a1413b"
+        },
+        "SupplierReservation": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "TelegramPost": {
+          "rows": 1,
+          "hash": "cd0e1e3a674d3ccba42bcd4d566a6354"
+        },
+        "Traveller": {
+          "rows": 16,
+          "hash": "b876a8bc569ba6d1e505bfe7baaa3d55"
+        },
+        "TripRequest": {
+          "rows": 20,
+          "hash": "721827c7446c804ee0d960b9b41437f4"
+        },
+        "TwoFactor": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "User": {
+          "rows": 9,
+          "hash": "8e5088d47b70a70117010c6cf8c4f858"
+        },
+        "Verification": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "VisaCase": {
+          "rows": 6,
+          "hash": "35104f201c7c3d850ffea9f0f00c39c6"
+        },
+        "_prisma_migrations": {
+          "rows": 22,
+          "hash": "2c287bbf26709b64a80c5d1385a65977"
+        }
+      }
+    },
+    "realtime": {
+      "structure": "85619f01dcd6ec0a21136e46246d9f32",
+      "parts": 72,
+      "tables": {
+        "messages": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "schema_migrations": {
+          "rows": 98,
+          "hash": "a3b0e887bb674df5f61e90347f95f721"
+        },
+        "subscription": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        }
+      }
+    },
+    "storage": {
+      "structure": "bc6edd4b44048f1464972036887ffe54",
+      "parts": 184,
+      "tables": {
+        "bucket_lifecycle_states": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "buckets": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "buckets_analytics": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "buckets_vectors": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "lifecycle_abandoned_artifacts": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "migrations": {
+          "rows": 82,
+          "hash": "cf5bfa8ef348bdc2e68bb3baf0f3b5e8"
+        },
+        "objects": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "s3_multipart_uploads": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "s3_multipart_uploads_parts": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "vector_indexes": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        }
+      }
+    },
+    "vault": {
+      "structure": "a3cd24c3c8f42f5963311d06ccea3690",
+      "parts": 26,
+      "tables": {
+        "secrets": {
+          "rows": 0,
+          "hash": "d41d8cd98f00b204e9800998ecf8427e"
+        }
+      }
+    }
+  },
+  "cockpitTables": []
+}

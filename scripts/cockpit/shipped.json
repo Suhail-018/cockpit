@@ -1,0 +1,452 @@
+{
+"note": "sha256 of every file as shipped in the earlier zips (12 Dec: fourwinds-cockpit-dropin.zip, 13 Dec: fourwinds-cockpit-mytrips.zip). update.mjs replaces a file only if it is still one of these, i.e. you never changed it.",
+"files": {
+".env.example": [
+"6fcec007644bfb1b5397aa5f548854c1aa1071d300c50fa49e6ba41a13a00e04",
+"6fcec007644bfb1b5397aa5f548854c1aa1071d300c50fa49e6ba41a13a00e04"
+],
+".gitignore": [
+"8dbe3490c17265e989f119f829d80fe6ceb2ead8d7f5cf11068b9a1775dcf9dd",
+"7f5fd86edf83fada6526c8a28eb7eec9493f4d0605ac1677e6b5e0f75ca8055c"
+],
+"CLAUDE.md": [
+"ce9a936dba076572d5e33201e8a9d301056d0b63578616b84949214942cb5616"
+],
+"README.md": [
+"0cf6dd543e4fe2c86b04d18b5b49cce6a4117b888e90a4bf276f2f6e4cd6b3d0",
+"01082ceb97aa840a1f613286c8250442ffbcc1679a156bf3eb0d9bcae0a90b44"
+],
+"app/(cockpit)/cockpit/route.ts": [
+"820ae994818e02e03bc3b9bbb086b662b8551a3b327ac982f86829be359d8c3a",
+"820ae994818e02e03bc3b9bbb086b662b8551a3b327ac982f86829be359d8c3a"
+],
+"app/(cockpit)/cockpit/sign-in/route.ts": [
+"15aa464387b5f21230ccaee506928e43d8c4d74162ff155139e691c76960b03d",
+"15aa464387b5f21230ccaee506928e43d8c4d74162ff155139e691c76960b03d"
+],
+"app/(mytrips)/my-trips/route.ts": [
+"0ee2cffa13654319658081c6d8772025c33e4115a858080d6a6416fc2e37b7ce"
+],
+"app/api/cockpit/auth/[...all]/route.ts": [
+"4ca1158399ef15d35f87d41fec704fc560a603127421b0b506abc739ec0da7ed",
+"4ca1158399ef15d35f87d41fec704fc560a603127421b0b506abc739ec0da7ed"
+],
+"app/api/cockpit/changes/route.ts": [
+"c85958608a8d509633d33735f7dca8e8c9193589cd1df4882913756923f16a26",
+"c85958608a8d509633d33735f7dca8e8c9193589cd1df4882913756923f16a26"
+],
+"app/api/cockpit/health/route.ts": [
+"ca3e7bfe4cbbc2533fb0334a9c94ee8ac7f146981c1efae9f6261ef084e8c3bc",
+"ca3e7bfe4cbbc2533fb0334a9c94ee8ac7f146981c1efae9f6261ef084e8c3bc"
+],
+"app/api/cockpit/portal/events/route.ts": [
+"49ffebb0d835b7fe73cd9fbe957f308563f9fd38dd9550a3b1877a6979cc3511",
+"b577cfc26cffb41747f88cb5dcf1a1654001e31bedc1d067ce5dbaf1de786ead"
+],
+"app/api/cockpit/public/reservations/route.ts": [
+"b744040c65cef11f8e30a2fa8e1ce743a8290d646bb47390a64e29c4ceabfe41",
+"b744040c65cef11f8e30a2fa8e1ce743a8290d646bb47390a64e29c4ceabfe41"
+],
+"app/api/cockpit/records/[collection]/[id]/route.ts": [
+"13255b94f1662998f2d9ae8e1cb6e7fa682c4b0814a77dc814b77b30781f4a1f",
+"13255b94f1662998f2d9ae8e1cb6e7fa682c4b0814a77dc814b77b30781f4a1f"
+],
+"app/api/cockpit/records/route.ts": [
+"67cd566f038fdcd524e6ef53dd787a21e051eadeb210a4beb01f552ce4da7f54",
+"67cd566f038fdcd524e6ef53dd787a21e051eadeb210a4beb01f552ce4da7f54"
+],
+"app/api/my-trips/data/route.ts": [
+"3690741f026e820428ed5ebee940f32cd6196f69c834053e445d74af08403780"
+],
+"app/api/my-trips/sign-in/demo/route.ts": [
+"99427e34d5a4b8ddc74b95e896437471810923a61380a0d1c846254cf8768ee2"
+],
+"app/api/my-trips/sign-in/start/route.ts": [
+"4ed06cc6d6139eeccbbb3786ff6c049fe25fd349c8e56052a0b033f1e67ff838"
+],
+"app/api/my-trips/sign-in/verify/route.ts": [
+"58941c6ba52f12249692ee474d94eb7f108d9d9eefe52a8d5fbbd2e7b78ad555"
+],
+"app/api/my-trips/sign-out/route.ts": [
+"8ee1a0338c5c71fff1d22cb02ff60ed0d8a350ffed8f3c2e82fddf1e9128e843"
+],
+"app/api/my-trips/state/route.ts": [
+"037ce4a7e276c6afc941f90d0ac1b683658a10d1c70478941764c8e200134884"
+],
+"app/route.ts": [
+"8390148c2e422f7b14568c0c37aabb483bd7d832d7f2eb241184d54593032f66",
+"8390148c2e422f7b14568c0c37aabb483bd7d832d7f2eb241184d54593032f66"
+],
+"docker-compose.yml": [
+"c162cd06fbe1f89c6b4f24081bf1f449a9e740c7c6ae50d98e33855c3bd76a29",
+"c162cd06fbe1f89c6b4f24081bf1f449a9e740c7c6ae50d98e33855c3bd76a29"
+],
+"docs/cockpit/ADR-exact-port.md": [
+"4c931db9b350ee19b93bc209892aa4410cf8af594c92b26c1ab8b8b3caab23d5",
+"4c931db9b350ee19b93bc209892aa4410cf8af594c92b26c1ab8b8b3caab23d5"
+],
+"docs/cockpit/DATA-MODEL-TARGET.md": [
+"1d3da4e110b46d0fe56a345b4f379f24d7180770276ea08f2e32746ddd0db925",
+"1d3da4e110b46d0fe56a345b4f379f24d7180770276ea08f2e32746ddd0db925"
+],
+"docs/cockpit/MERGE.md": [
+"77e4f687346f723adf37bc386439301a6550eb97df32e7e7c55b400dff31c436",
+"1b02ca3ff8732240cb99e1346b2fc9d6e164c1570f4b11f9d8adc44f1fa1b618"
+],
+"docs/cockpit/MYTRIPS.md": [
+"ce693f6521497fee71b447c0550974b8546ee70d9d6a6f0bafb87fcd0804128c"
+],
+"docs/cockpit/PORT.md": [
+"f4f7ec98db87a472610a65546b94d5b09368a32ac5e83e99757d210492d686a6",
+"7e177c8fd30e39979115d5d49443bf2a037fd8214431ed901393177cbe437dd2"
+],
+"docs/cockpit/PROOF.md": [
+"19443f2f227376d9c9534b557db1cdac070df07337c50947d7a3734c75c471bc",
+"8e9664777228b8f4c907f92cf7f8fe3f6f20f907a39243acfbd1c49aa712fb52"
+],
+"docs/cockpit/SAFETY.md": [
+"fb67e8097ed8ba0ef776bf65b7cd262fcb74db48f9a7b4523ba3835c1a7cd0e7",
+"8ffda133762260f210d85c474b498e74eeddd931dc14edf567e4de1121a71bbc"
+],
+"docs/cockpit/proof/oldapp.sql": [
+"fb0e1ad103f85908b7580e7802a79077232df100117c59aa0879a2abd448bd49",
+"fb0e1ad103f85908b7580e7802a79077232df100117c59aa0879a2abd448bd49"
+],
+"docs/cockpit/proof/run-proof.sh": [
+"320ca0b9014bb47cf9e786ff50c7c7a8aaa1571ef4d591742c33b3da8ef57687",
+"b3afd0d3ef8851cc80ebfccc0c50cb425df9eb31d23a3f9d91b2b81767f252d6"
+],
+"next.config.ts": [
+"722a4b5b78ac87477162d6b9021b2682f925df43a22cdd25b68c484497371e99",
+"722a4b5b78ac87477162d6b9021b2682f925df43a22cdd25b68c484497371e99"
+],
+"package-lock.json": [
+"8af8768b931b5cae6aee73a798cb8f08c8adfa68150756e88ea3d42837ddd719",
+"8af8768b931b5cae6aee73a798cb8f08c8adfa68150756e88ea3d42837ddd719"
+],
+"package.json": [
+"6b3b1802b22b26d048828718bc66121236f60c918bc0c5f36977036faeb35a3c",
+"55076f1eb164eaa566248f0cacaea50e9325654bb6b21d869a431f3e352b1ae7"
+],
+"prisma-cockpit/migrations/20261212000000_cockpit_init/migration.sql": [
+"858568bfdfdb2f23f5ec6db9d52e649d8c8ca8e580d77ab1317af74d49be9463",
+"858568bfdfdb2f23f5ec6db9d52e649d8c8ca8e580d77ab1317af74d49be9463"
+],
+"prisma-cockpit/migrations/migration_lock.toml": [
+"99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+"99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900"
+],
+"prisma-cockpit/prisma.config.ts": [
+"8984fdfb963890bf4677ab979f5c5ca628a79687497eed56148f09119d5a54e3",
+"8984fdfb963890bf4677ab979f5c5ca628a79687497eed56148f09119d5a54e3"
+],
+"prisma-cockpit/schema.prisma": [
+"30097a59047c4d85a18f73301a7fc62a227bb8e2b6023f8b571fdcb64ee15186",
+"30097a59047c4d85a18f73301a7fc62a227bb8e2b6023f8b571fdcb64ee15186"
+],
+"prisma-cockpit/seed.ts": [
+"a21ae6f473d9c5f7a9fe1a98f3d9eaed4264d4dd9d677123e1479947a195efdf",
+"a21ae6f473d9c5f7a9fe1a98f3d9eaed4264d4dd9d677123e1479947a195efdf"
+],
+"prisma-cockpit/seed/demo-agency.json": [
+"938aeb97a4c374b1d7741a3bbb41a0126d3682730125e9d4f0fcb74683f71a0a",
+"938aeb97a4c374b1d7741a3bbb41a0126d3682730125e9d4f0fcb74683f71a0a"
+],
+"prisma-cockpit/setup-role.sql": [
+"b4dfdd199389ad606109bbc4f0b516f0183de8d8ae93fe0bddeea182f7e1e203",
+"b4dfdd199389ad606109bbc4f0b516f0183de8d8ae93fe0bddeea182f7e1e203"
+],
+"public/cockpit/img/hero2-m.webp": [
+"1eb63078afcbe6719c930561eede94c847f6d713e43cafa4ef87cae62dbf5aab",
+"1eb63078afcbe6719c930561eede94c847f6d713e43cafa4ef87cae62dbf5aab"
+],
+"public/cockpit/img/j-canton.webp": [
+"0df7df064a02c3e6d2c7325102fc83841fb6a0be3fffbb9e6b4b2733d1e138a9",
+"0df7df064a02c3e6d2c7325102fc83841fb6a0be3fffbb9e6b4b2733d1e138a9"
+],
+"public/cockpit/img/j-china.webp": [
+"019403c02b98508934a5c6b453ce7d9eca46c3dc241d165f1255de8c468730ee",
+"019403c02b98508934a5c6b453ce7d9eca46c3dc241d165f1255de8c468730ee"
+],
+"public/cockpit/img/j-dubai.webp": [
+"ad2e486e90bda180827ae382030b4ab851b0d902878a96f6d5e9e118a132072a",
+"ad2e486e90bda180827ae382030b4ab851b0d902878a96f6d5e9e118a132072a"
+],
+"public/cockpit/img/j-lalibela.webp": [
+"7f9d3784bc970fec1f42c946cb374497db56bd304f3483cf5865c996ba488174",
+"7f9d3784bc970fec1f42c946cb374497db56bd304f3483cf5865c996ba488174"
+],
+"public/cockpit/img/j-mauritius.webp": [
+"16850c7ea58cda974164334cd8e9de912950d303213757a09fa5c536ddf788af",
+"16850c7ea58cda974164334cd8e9de912950d303213757a09fa5c536ddf788af"
+],
+"public/cockpit/img/j-paris.webp": [
+"905a2ab01bf8e0f7ca434f792f3fb30405a4693272d3f531740993a533ff39ce",
+"905a2ab01bf8e0f7ca434f792f3fb30405a4693272d3f531740993a533ff39ce"
+],
+"public/cockpit/img/j-safari.webp": [
+"3dec681bc612aed56fcc42f256a584e2e44373bed60607d4c734a1a367111cad",
+"3dec681bc612aed56fcc42f256a584e2e44373bed60607d4c734a1a367111cad"
+],
+"public/cockpit/img/j-singapore.webp": [
+"1253552caebaa1720114ac7434123f50c265599111f6d00ff5fb0a493c544c66",
+"1253552caebaa1720114ac7434123f50c265599111f6d00ff5fb0a493c544c66"
+],
+"public/cockpit/img/j-uae.webp": [
+"0c1c1059b896c82c4e721945ed2762b27443d03036aeca061c014dbd68ede4da",
+"0c1c1059b896c82c4e721945ed2762b27443d03036aeca061c014dbd68ede4da"
+],
+"scripts/cockpit/build.mjs": [
+"edc38abb3247fed7922e8ead7a1f8c38da646d84bd7997b894a506732eb0513b",
+"ccc5bd68db93057be1ebfeff98c6371d33e32ae38bf3844e24c05d0ad7a295c0"
+],
+"scripts/cockpit/check-isolation.mjs": [
+"dabf87a6c9eb967e3846e056efec18350beaba15d19d23753189b87af1f9b23a",
+"dabf87a6c9eb967e3846e056efec18350beaba15d19d23753189b87af1f9b23a"
+],
+"scripts/cockpit/fingerprint.mjs": [
+"9d8978c2f2a4c22388efc7ed0509dcd653ee1d5a290ffe50e4fa97528a28a944",
+"9d8978c2f2a4c22388efc7ed0509dcd653ee1d5a290ffe50e4fa97528a28a944"
+],
+"scripts/cockpit/install.mjs": [
+"7ef558cffc02dae5d3a487997583c1f86a1178de8c86b1aa8fa13c2cabd8dbb0",
+"c9c9d78ae0c9d4c1cfd1f24b00c6f628c579236ab605a243c176aefa979430fe"
+],
+"scripts/cockpit/update.mjs": [
+"fc6a5c87d7e4dd3a0489a2902a4156145aa084b5f525c794787d76ef8375bd47"
+],
+"scripts/mytrips/build.mjs": [
+"3975724fdd0ef733a7242f1476a14b0a0190bb498eb20425ddc8f1184241f9c1"
+],
+"src/modules/cockpit/adapter/bridge.js": [
+"7e713c02fda3db326ddf3383c260cd5d1969fb7a84019a69c10d279144946e3d",
+"7e713c02fda3db326ddf3383c260cd5d1969fb7a84019a69c10d279144946e3d"
+],
+"src/modules/cockpit/adapter/port.js": [
+"50b9a28ed4e99b888880e2f67d86903e301aa1112907fa8fe347933ea5e26beb",
+"50b9a28ed4e99b888880e2f67d86903e301aa1112907fa8fe347933ea5e26beb"
+],
+"src/modules/cockpit/legacy/base.css": [
+"efa8f4522267f35ca6ac224c89568238b10a555175c851a59309c658b59e0cec",
+"efa8f4522267f35ca6ac224c89568238b10a555175c851a59309c658b59e0cec"
+],
+"src/modules/cockpit/legacy/bookings.js": [
+"e742c6b6ecd3132a2b462f4c35eb545b64e143e8bfa14b0c29758fb9238d9c7b",
+"e742c6b6ecd3132a2b462f4c35eb545b64e143e8bfa14b0c29758fb9238d9c7b"
+],
+"src/modules/cockpit/legacy/bookings2.js": [
+"00f6a8516c8362017ecdd87b1644bdf39262761967026632c88db9a9b6b7f7b2",
+"00f6a8516c8362017ecdd87b1644bdf39262761967026632c88db9a9b6b7f7b2"
+],
+"src/modules/cockpit/legacy/ck.css": [
+"4051ac78fab6e1a043291a1367cf5cec8c6e89e9786e38284f9249e12d8380a5",
+"4051ac78fab6e1a043291a1367cf5cec8c6e89e9786e38284f9249e12d8380a5"
+],
+"src/modules/cockpit/legacy/ck.html": [
+"5076fef51f0d0384df73a6648c5b4239ef478962edde1891aba057fa9241e47e",
+"5076fef51f0d0384df73a6648c5b4239ef478962edde1891aba057fa9241e47e"
+],
+"src/modules/cockpit/legacy/ck13.css": [
+"9e8bf6d93eacdd044237abe459d47c581b466e90d4dd295310a3981e7df77208",
+"9e8bf6d93eacdd044237abe459d47c581b466e90d4dd295310a3981e7df77208"
+],
+"src/modules/cockpit/legacy/content.js": [
+"5694d7befaf5716d07f5aeebe437eeb4d71d796809c103bf0df7af7362367fcc",
+"5694d7befaf5716d07f5aeebe437eeb4d71d796809c103bf0df7af7362367fcc"
+],
+"src/modules/cockpit/legacy/core.js": [
+"36138b1393e530390a689525110e532908705e3651af1043bf1de87805061669",
+"36138b1393e530390a689525110e532908705e3651af1043bf1de87805061669"
+],
+"src/modules/cockpit/legacy/flights.js": [
+"5aace66ea5deb4e178d01aaf1ee655d61fbf5d5b9cea759d7acd665e4500a1af",
+"5aace66ea5deb4e178d01aaf1ee655d61fbf5d5b9cea759d7acd665e4500a1af"
+],
+"src/modules/cockpit/legacy/fonts.html": [
+"8fff1b94080c7863026d34c519bb2d82944b497198a44e9947dbcc0d068e510a",
+"8fff1b94080c7863026d34c519bb2d82944b497198a44e9947dbcc0d068e510a"
+],
+"src/modules/cockpit/legacy/guide.js": [
+"057a3062051bf2c10a9902ddb8dde59717d7c652fa4f720310e4e9f75bc9607b",
+"057a3062051bf2c10a9902ddb8dde59717d7c652fa4f720310e4e9f75bc9607b"
+],
+"src/modules/cockpit/legacy/journeys.js": [
+"82b8123babb1dab3c018b59a1f6aa467fabc083df250725bf252df22d262c610",
+"82b8123babb1dab3c018b59a1f6aa467fabc083df250725bf252df22d262c610"
+],
+"src/modules/cockpit/legacy/leads.js": [
+"9a31ae0095e4f7781316f60edbc38ce1b5d3415984fe3f160a7ae83617174e9e",
+"9a31ae0095e4f7781316f60edbc38ce1b5d3415984fe3f160a7ae83617174e9e"
+],
+"src/modules/cockpit/legacy/links.js": [
+"947dc0218536d493863c2df67afb131a396fec77a0829c60862c6c3ee91b257b",
+"947dc0218536d493863c2df67afb131a396fec77a0829c60862c6c3ee91b257b"
+],
+"src/modules/cockpit/legacy/overview.js": [
+"412bed17e422eaf6560721eacee3de4791cab37fd1e42f9c7044dee71403c417",
+"412bed17e422eaf6560721eacee3de4791cab37fd1e42f9c7044dee71403c417"
+],
+"src/modules/cockpit/legacy/overview2.js": [
+"33095f3d0ef051b2b0fda641b34fee6dbea67de20ba423335796d42d48601eed",
+"33095f3d0ef051b2b0fda641b34fee6dbea67de20ba423335796d42d48601eed"
+],
+"src/modules/cockpit/legacy/payments.js": [
+"7375ca088fc641bb2ad861d82d4b1dce83b3bd40bbc228059c29f6c4c5158638",
+"7375ca088fc641bb2ad861d82d4b1dce83b3bd40bbc228059c29f6c4c5158638"
+],
+"src/modules/cockpit/legacy/quotes.js": [
+"a5329aeb7efa23a19a128629fe8c08713a89c499f5dc4be6a6869a3ec0e914b6",
+"a5329aeb7efa23a19a128629fe8c08713a89c499f5dc4be6a6869a3ec0e914b6"
+],
+"src/modules/cockpit/legacy/reports.js": [
+"598d76551b2a0e6806e87b83e4049d9356af3f4ce8b0f90d836ed28244a98f73",
+"598d76551b2a0e6806e87b83e4049d9356af3f4ce8b0f90d836ed28244a98f73"
+],
+"src/modules/cockpit/legacy/settings.js": [
+"6078e6ae5cbfe94bdf87a4240fb91d0ba23b07232d362003ea57976022459ed6",
+"6078e6ae5cbfe94bdf87a4240fb91d0ba23b07232d362003ea57976022459ed6"
+],
+"src/modules/cockpit/legacy/sprite.svg": [
+"9bdb4221175e5b0ff1e7f60100f12dfd9ad4949f5a39e64fab7743d349887311",
+"9bdb4221175e5b0ff1e7f60100f12dfd9ad4949f5a39e64fab7743d349887311"
+],
+"src/modules/cockpit/legacy/start.js": [
+"b339b32e2c43bda39de3e8fd8763896166c3c70735d2f96b59366072c8c9c722",
+"b339b32e2c43bda39de3e8fd8763896166c3c70735d2f96b59366072c8c9c722"
+],
+"src/modules/cockpit/legacy/suppliers.js": [
+"ba31bf1017ed293b9bfc52f1d52804092197bb1cfce93b8d6880bb354dbb3031",
+"ba31bf1017ed293b9bfc52f1d52804092197bb1cfce93b8d6880bb354dbb3031"
+],
+"src/modules/cockpit/legacy/visa.js": [
+"3d3fcb4f4e1f783e4fadf3fd77550e10e1a616ee3e153139c3735f4ce9760684",
+"3d3fcb4f4e1f783e4fadf3fd77550e10e1a616ee3e153139c3735f4ce9760684"
+],
+"src/modules/cockpit/legacy/visadata.js": [
+"c9ea94173a7ff3f01e0a6ea9d6994035c145868d18f62911423aeb6ad42983e3",
+"c9ea94173a7ff3f01e0a6ea9d6994035c145868d18f62911423aeb6ad42983e3"
+],
+"src/modules/cockpit/server/auth.ts": [
+"a8c30875ba51d96d34bfc9ebb927c3fd0322b26c860c8df12d5f76c7c4768954",
+"1d5d794df58601433d62920c64190170b722e61a287a24fb2f0c96abdf435a19"
+],
+"src/modules/cockpit/server/db.ts": [
+"0fb9f92d21a7de85ce89efd3abbd72d0df819460f7c9e14e1a79ba27ce062697",
+"0fb9f92d21a7de85ce89efd3abbd72d0df819460f7c9e14e1a79ba27ce062697"
+],
+"src/modules/cockpit/server/env.ts": [
+"c213ec6343ef81865bac1d6b7d01c993b3eb947d4d33693e1445e381d9a50a46",
+"c213ec6343ef81865bac1d6b7d01c993b3eb947d4d33693e1445e381d9a50a46"
+],
+"src/modules/cockpit/server/http.ts": [
+"8b8853bf0e63d05d7636b21640f13f7a2e4b20dfb78ed00d2669178d55f2cd83",
+"8b8853bf0e63d05d7636b21640f13f7a2e4b20dfb78ed00d2669178d55f2cd83"
+],
+"src/modules/cockpit/server/intake.ts": [
+"358a3f166ab406253183991a5dbb9417ec823e0aa05b4f95e33f37a5697093de",
+"358a3f166ab406253183991a5dbb9417ec823e0aa05b4f95e33f37a5697093de"
+],
+"src/modules/cockpit/server/pages.ts": [
+"a4a0adcd15ea203930ae4a6d8f4b20c5e675b48ad504bb711b417e2b38155a6b",
+"a4a0adcd15ea203930ae4a6d8f4b20c5e675b48ad504bb711b417e2b38155a6b"
+],
+"src/modules/cockpit/server/permissions.ts": [
+"ae693068390dfc691c5a59fcdcda5f74ffddf95d581d87b72ddb10e37a92c90b",
+"ae693068390dfc691c5a59fcdcda5f74ffddf95d581d87b72ddb10e37a92c90b"
+],
+"src/modules/cockpit/server/records.ts": [
+"746fbb2a95695fce8a0d4a13b44ee5c5bd4dc5fbc0fdc08a83b3ee4edd0f6cf0",
+"1ececb5488485a12f037e71efcce47f27f118f333759c79b635eaee236d9f714"
+],
+"src/modules/cockpit/server/session.ts": [
+"c3593fe57db12ee5f595e1c60a3e07cea1dec071cc9df086e847d97b39f67d98",
+"c3593fe57db12ee5f595e1c60a3e07cea1dec071cc9df086e847d97b39f67d98"
+],
+"src/modules/cockpit/server/sms.ts": [
+"99e024c42317e722acf1905fbe84102b27d119e0773150b84969acad6aaabb0f",
+"99e024c42317e722acf1905fbe84102b27d119e0773150b84969acad6aaabb0f"
+],
+"src/modules/mytrips/adapter/bridge.js": [
+"2496aff56954bffbfc09002dd4c541c54001eaf06d9d9039d239c1bab52703d9"
+],
+"src/modules/mytrips/legacy/core.js": [
+"6fa37f677149678813a71eef74f35380c6a3b7ff0b98c534e18604e8930b8433"
+],
+"src/modules/mytrips/legacy/fonts.html": [
+"8fff1b94080c7863026d34c519bb2d82944b497198a44e9947dbcc0d068e510a"
+],
+"src/modules/mytrips/legacy/legacy.js": [
+"9848ef1a83f2af48c453f7dd7cf8b9fb1800de3ab4b2c4e2de74cec1150fc74e"
+],
+"src/modules/mytrips/legacy/mt.css": [
+"3418a87e59f7f88dcb7eed2a0b5679db49e8f8967ec5b3c6ae559dea151cd35a"
+],
+"src/modules/mytrips/legacy/ov.js": [
+"e50b6a183c4bae0b91b65a422b9aec3a3a21118bf03cb7370ed70663a47565ca"
+],
+"src/modules/mytrips/legacy/prototype-data.json": [
+"ae396b7598f082e59613c98099ea557ed2ffcf1a74461d7ff79fb15546683224"
+],
+"src/modules/mytrips/legacy/sprite-extra.svg": [
+"9cfd76ac45fd02c225639d3c83520a84a07fb1f4b4f95be2b815efa32ea26bf7"
+],
+"src/modules/mytrips/legacy/sprite.svg": [
+"9bdb4221175e5b0ff1e7f60100f12dfd9ad4949f5a39e64fab7743d349887311"
+],
+"src/modules/mytrips/legacy/ui.js": [
+"9e84fda9dc9265d158d31ddccb8820405fdf633b96078b921ea0445ffc4f4705"
+],
+"src/modules/mytrips/legacy/v10.js": [
+"c404bdc24283d25e81e3e405e9c37bb9f48177118ecdbeae75466e7d91fe407f"
+],
+"src/modules/mytrips/legacy/v9.js": [
+"bbdd257fa734dac1e14558d8ceff99c7146dcbf29e5bdea2ba274d059d100f22"
+],
+"src/modules/mytrips/server/auth.ts": [
+"f25ca81036873fe2677426b31810c7a8db7168a0523aa38c2e0d23ff04224a29"
+],
+"src/modules/mytrips/server/http.ts": [
+"ab81d9723f388d7606bb3fb4e490fee941234e22487d8be74a3d5dc5e11df96a"
+],
+"src/modules/mytrips/server/limit.ts": [
+"1b08cb492d337ae582652e3ed84a3f3d96fe67b06f685c538bc8c87ff7eb36f8"
+],
+"src/modules/mytrips/server/pages.ts": [
+"78a750fbe76d01a8134c47fcf3d5fe058786db9f73c910e823ea965fccf14526"
+],
+"src/modules/mytrips/server/project.ts": [
+"5fd916f4de0c06bdbf1d00991a255cb75438328a9cc71a4fe6bf18f4735b4664"
+],
+"src/modules/mytrips/server/store.ts": [
+"f554f8e578cf63b7e94993b80812012703533a414a849817f32235b4f72d4989"
+],
+"tests/cockpit/cockpit-records-2026-12-08.json": [
+"98cee3ba3cd3025f0e7848486f36fc58188139593205ca1e5349000a18a6b8bf"
+],
+"tests/cockpit/cockpit.cockpit.ts": [
+"253d562f809916efe0bb0c1dae5fe73f60f11e78d9f011b6e041cb5707d45d98",
+"253d562f809916efe0bb0c1dae5fe73f60f11e78d9f011b6e041cb5707d45d98"
+],
+"tests/cockpit/mytrips-data.check.ts": [
+"5d8289feb522d81ca27e319e4dfbe4b54820517265a0f28403a02105b32f6177"
+],
+"tests/cockpit/mytrips-parity.cockpit.ts": [
+"9847f5741aa199717b99dc297e997c26316faa4d0c33c294063b4dc144d860cd"
+],
+"tests/cockpit/mytrips.cockpit.ts": [
+"2c44cfabfc23d3fee0cc4e10c694a56ed53dd221dd23a2365ee787ebdb35e989"
+],
+"tests/cockpit/parity.cockpit.ts": [
+"bf04b165daeccbabaac842f4481820e37d49c16faa1ce0e8fa3dde2ca4166b3a",
+"bf04b165daeccbabaac842f4481820e37d49c16faa1ce0e8fa3dde2ca4166b3a"
+],
+"tests/cockpit/playwright.config.ts": [
+"d44f8a996cadfb9ab08bfc0d2a6cc3b35e7ddc001e9032a07fc91b699ed44e6e",
+"d44f8a996cadfb9ab08bfc0d2a6cc3b35e7ddc001e9032a07fc91b699ed44e6e"
+],
+"tsconfig.json": [
+"3788b07ed116c86731906ea869c55ad91ad57b3954bd9272c52de50121be26cf",
+"3788b07ed116c86731906ea869c55ad91ad57b3954bd9272c52de50121be26cf"
+]
+}
+}

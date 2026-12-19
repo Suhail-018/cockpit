@@ -1,0 +1,37 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#151a12);--bg2:light-dark(#f4f3ef,#1d2318);--card:light-dark(#ffffff,#20271b);--card2:light-dark(#ffffff,#262e20);
+--ink:light-dark(#252a1d,#f1ead9);--muted:light-dark(#6d6a5b,#b9b19c);--line:light-dark(rgba(30,30,20,.1),rgba(255,248,230,.1));
+--olive:light-dark(#545f2a,#8a9a4a);--olive-btn:#56612b;--forest:#2c3524;--forest2:#262e1f;--red:#c8203e;--red2:#a9152f;--gold:#c79a55;
+--sh:0 1px 2px rgba(20,20,10,.06),0 14px 40px -18px rgba(30,30,20,.28);--r:18px;
+--serif:"Playfair Display","Noto Serif Ethiopic",Georgia,serif;--sans:Outfit,"Noto Sans Ethiopic",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{width:min(1280px,90%);margin-inline:auto}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* buttons */
+.btn{--bh:46px;display:inline-flex;align-items:center;gap:10px;height:var(--bh);padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s,background .3s,color .3s}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 8px 22px -10px rgba(200,32,62,.8)}.btn.red:hover{background:var(--red2)}
+.btn.olive{background:var(--olive-btn);color:#fff;box-shadow:0 8px 22px -12px rgba(70,80,30,.9)}.btn.olive:hover{background:#465123}
+.btn.light{background:rgba(255,252,245,.88);color:#262a1d;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -10px rgba(40,30,10,.4)}.btn.light:hover{background:#fff}
+.btn.ghost{border:1px solid var(--line);background:var(--card2)}.btn.ghost:hover{border-color:var(--olive)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.ar{position:relative;width:14px;height:14px;overflow:hidden;flex:none}.ar svg{position:absolute;inset:0;width:14px;height:14px;transition:transform .45s var(--ease)}
+.ar svg+svg{transform:translate(-110%,110%)}:is(.btn,a,button):hover>.ar svg:first-child{transform:translate(110%,-110%)}:is(.btn,a,button):hover>.ar svg+svg{transform:none}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.chip.o{background:var(--olive-btn);color:#f6f1e2}.chip.r{background:var(--red);color:#fff}.chip.d{background:rgba(30,36,22,.82);color:#fff;backdrop-filter:blur(6px)}
+.chip.c{border:1px solid rgba(60,50,30,.18);background:rgba(255,250,240,.7);color:#3d3a2c}
+.sec{padding-block:clamp(44px,6vw,84px)}
+.kicker{font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--olive)}
+.heart{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .3s var(--ease)}
+.heart svg{width:22px;height:22px;fill:transparent;stroke:currentColor;stroke-width:1.7;transition:fill .25s}
+.heart[aria-pressed=true] svg{fill:var(--red);stroke:var(--red);animation:pop .45s var(--ease)}.heart:hover{transform:scale(1.1)}
+@keyframes pop{40%{transform:scale(1.35)}}

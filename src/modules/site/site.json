@@ -1,0 +1,1 @@
+{ "base": "/v3", "note": "Where the public site is mounted. It must match the folder app/(site)/<base>; scripts/site/build.mjs checks that." }

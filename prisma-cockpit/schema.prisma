@@ -1,0 +1,203 @@
+// Four Winds staff cockpit — its OWN database schema, kept apart from the app's.
+//
+// Non-destructive by design:
+//  - every table below lives in the Postgres schema "cockpit" (COCKPIT_DATABASE_URL ends with ?schema=cockpit);
+//  - this file has its own migrations folder (prisma-cockpit/migrations) and its own migration history table
+//    (cockpit._prisma_migrations), so the app's prisma/schema.prisma and its migrations are never read or changed;
+//    it sits outside the app's prisma/ folder, so a set-up that reads every .prisma file there never sees it;
+//  - it generates its own client (src/generated/cockpit-prisma), so model names here never clash with the app's.
+// The app's tables, data and migrations stay exactly as they are. See docs/cockpit/SAFETY.md.
+//
+// Phase 1 keeps the cockpit's records exactly as the screens shape them (one JSON document per record in
+// CockpitRecord). Phase 2 moves each collection into its own models (docs/cockpit/DATA-MODEL-TARGET.md).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/cockpit-prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum StaffRole {
+  MANAGER
+  SALES
+  OPERATIONS
+  FINANCE
+  VISA
+  CONTENT
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+}
+
+model Agency {
+  id        String   @id @default(cuid())
+  name      String
+  city      String   @default("Addis Ababa")
+  timezone  String   @default("Africa/Addis_Ababa")
+  currency  String   @default("ETB")
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  staff   Staff[]
+  records CockpitRecord[]
+  audit   AuditLog[]
+}
+
+/// A member of staff. `cockpitId` is the id the cockpit uses for this person (ruth, hana, …).
+model Staff {
+  id        String    @id @default(cuid())
+  agencyId  String
+  userId    String    @unique
+  cockpitId String
+  name      String
+  title     String
+  role      StaffRole
+  /// Team leads get manager rights inside their own area (the cockpit treats the sales lead this way).
+  isLead    Boolean   @default(false)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  lastSeenAt DateTime? @db.Timestamptz(3)
+
+  agency Agency @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([agencyId, cockpitId])
+  @@index([agencyId])
+}
+
+/// One cockpit record, stored exactly as the screens shape it. `collection` is one of the cockpit's 12
+/// collections (staff, journeys, leads, quotes, bookings, settings, suppliers, requests, flights, visas,
+/// content, portal). Deleting keeps a tombstone so every open screen hears about it.
+model CockpitRecord {
+  agencyId   String
+  collection String
+  id         String
+  /// Plain JSON, not JSONB: it keeps the key order the screens wrote, which some lists depend on.
+  data       Json      @db.Json
+  /// Insertion order, so records load in the order the desks created them (as the prototype does).
+  seq        Int       @default(autoincrement())
+  version    Int       @default(1)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime  @default(now()) @updatedAt @db.Timestamptz(3)
+  updatedBy  String?
+  deletedAt  DateTime? @db.Timestamptz(3)
+
+  agency Agency @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+
+  @@id([agencyId, collection, id])
+  @@index([agencyId, seq])
+  @@index([agencyId, updatedAt])
+  @@index([agencyId, collection])
+}
+
+/// Append-only: who changed which record, and what it looked like before and after.
+model AuditLog {
+  id         String      @id @default(cuid())
+  agencyId   String
+  actorType  String      @default("STAFF")
+  actorId    String?
+  action     AuditAction
+  collection String
+  recordId   String
+  before     Json?
+  after      Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+
+  agency Agency @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+
+  @@index([agencyId, collection, recordId, createdAt])
+}
+
+// ---------------------------------------------------------------- Better Auth (sign-in)
+
+model User {
+  id                  String    @id
+  name                String
+  email               String    @unique
+  emailVerified       Boolean   @default(false)
+  image               String?
+  phoneNumber         String?   @unique
+  phoneNumberVerified Boolean?
+  twoFactorEnabled    Boolean?  @default(false)
+  createdAt           DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime  @default(now()) @updatedAt @db.Timestamptz(3)
+
+  sessions   Session[]
+  accounts   Account[]
+  twoFactors TwoFactor[]
+  staff      Staff?
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime @db.Timestamptz(3)
+  token     String   @unique
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  ipAddress String?
+  userAgent String?
+  userId    String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz(3)
+  refreshTokenExpiresAt DateTime? @db.Timestamptz(3)
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime  @updatedAt @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @db.Timestamptz(3)
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model TwoFactor {
+  id                      String    @id
+  secret                  String
+  backupCodes             String
+  userId                  String
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0)
+  lockedUntil             DateTime? @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([secret])
+  @@index([userId])
+  @@map("twoFactor")
+}

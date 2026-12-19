@@ -1,0 +1,43 @@
+{
+  "name": "fourwinds-cockpit-preview",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Four Winds staff cockpit as a drop-in for the existing Next.js app. Everything it owns is fenced off: /cockpit URLs, its own sign-in, and its own database schema \"cockpit\". This package.json is only for running it on its own; when adding it to the app, scripts/cockpit/install.mjs adds the cockpit:* scripts below without changing anything that is already there.",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "npm run cockpit:build && next dev",
+    "build": "npm run cockpit:build && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "cockpit:build": "prisma generate --config prisma-cockpit/prisma.config.ts && node scripts/cockpit/build.mjs && node scripts/mytrips/build.mjs && node scripts/site/build.mjs",
+    "cockpit:db:check": "node scripts/cockpit/check-isolation.mjs",
+    "cockpit:db:deploy": "node scripts/cockpit/check-isolation.mjs && prisma migrate deploy --config prisma-cockpit/prisma.config.ts",
+    "cockpit:db:seed": "node scripts/cockpit/check-isolation.mjs && tsx prisma-cockpit/seed.ts",
+    "cockpit:db:fingerprint": "node scripts/cockpit/fingerprint.mjs",
+    "cockpit:test": "playwright test -c tests/cockpit"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-auth": "1.7.30",
+    "next": "16.5.1",
+    "pg": "^8.16.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "dotenv": "^17.2.0",
+    "prisma": "7.10.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

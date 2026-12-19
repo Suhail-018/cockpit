@@ -1,0 +1,109 @@
+{
+  "note": "The public site as published on claude.ai and approved. Each file here is byte-identical to the artifact version named; scripts/site/build.mjs refuses to build if one changes.",
+  "pages": {
+    "home": {
+      "title": "Home v3",
+      "artifact": "303493ab-967c-4dad-8499-e63c07c2025a",
+      "version": "1797177714-025e",
+      "link": "https://claude.ai/artifact/6xFZngSamw9suxjaet8bJH",
+      "short": "6xFZngSamw9suxjaet8bJH",
+      "path": "",
+      "sha256": "d72297467ef3d0a413c8f997349803071517f7260e339cb4d5ee8b05a0182b17",
+      "bytes": 239286
+    },
+    "journeys": {
+      "title": "Journeys",
+      "artifact": "24ad321f-79a8-41f8-9c6e-d3e5c62239ca",
+      "version": "1797175332-7b8f",
+      "link": "https://claude.ai/artifact/5XgUcq4Sj9iHeVawKnW5tM",
+      "short": "5XgUcq4Sj9iHeVawKnW5tM",
+      "path": "journeys",
+      "sha256": "7c17893298bbad281e4a3ab340f5e1f1c8e19865ab53cffa60e776fd97f35c89",
+      "bytes": 190936
+    },
+    "trip": {
+      "title": "UAE Circuit",
+      "artifact": "7d959b50-6053-4255-9b45-a64de57336f9",
+      "version": "1797175334-f898",
+      "link": "https://claude.ai/artifact/GWStptkrTQbW41tAUwG7N8",
+      "short": "GWStptkrTQbW41tAUwG7N8",
+      "path": "journeys/uae",
+      "sha256": "49688fa95cce35450adfc3ca7ab5a96695f20aeadae545d9c404be78b875350d",
+      "bytes": 276245
+    },
+    "reserve": {
+      "title": "Reserve",
+      "artifact": "658faf42-dc42-47e0-8bd5-c41d4964fe91",
+      "version": "1797175335-08e4",
+      "link": "https://claude.ai/artifact/DYPfCLuPrs6VEqeJpiHm6G",
+      "short": "DYPfCLuPrs6VEqeJpiHm6G",
+      "path": "reserve",
+      "sha256": "349f6a7e27267c4df76b457b8dfb9cf9575df1f0389e5e6638eac47175ad0d69",
+      "bytes": 191515
+    },
+    "plan": {
+      "title": "Plan",
+      "artifact": "f6870c30-5d97-498e-88cd-dd8071af798a",
+      "version": "1797175336-4c01",
+      "link": "https://claude.ai/artifact/XSeoFw9r3bzyY3Q5nRR1Mb",
+      "short": "XSeoFw9r3bzyY3Q5nRR1Mb",
+      "path": "plan",
+      "sha256": "0d08552e1c39b1612f9723051397c47592b7dc7de552f910de1fa861e6339a14",
+      "bytes": 168481
+    },
+    "explore": {
+      "title": "Explore",
+      "artifact": "6e4363c3-72ee-4ecc-8d4b-94dc72a4e9f9",
+      "version": "1797175338-19bf",
+      "link": "https://claude.ai/artifact/EciU7DNfMLhuGPfGZjWEYx",
+      "short": "EciU7DNfMLhuGPfGZjWEYx",
+      "path": "explore",
+      "sha256": "6d55efa9c672a02bf21cbd0ef67f669510ed8c2aa6cac2b485d9cc75f4f2a1c2",
+      "bytes": 180517
+    },
+    "visa": {
+      "title": "Visa Hub",
+      "artifact": "af193519-65bc-46bf-8567-e1c14dd64b2c",
+      "version": "1797175339-056a",
+      "link": "https://claude.ai/artifact/Nd569sLCwNTBoJNsrUDjqu",
+      "short": "Nd569sLCwNTBoJNsrUDjqu",
+      "path": "visa",
+      "sha256": "dd40feb4366811ffc83ad823e5390594fbfa7c1b1f578135f28a48ecd410b2b1",
+      "bytes": 299742
+    },
+    "flights": {
+      "title": "Flights",
+      "artifact": "7fb2261b-d403-4800-a661-171b072a512a",
+      "version": "1797175340-55fd",
+      "link": "https://claude.ai/artifact/Gma1aMLXkaaYxEyUZPx7MK",
+      "short": "Gma1aMLXkaaYxEyUZPx7MK",
+      "path": "flights",
+      "sha256": "88da06a3173eaa425c8830de487f3f2e59c7521627965dd6c184ac9a5eee5f82",
+      "bytes": 117678
+    },
+    "canton": {
+      "title": "Canton Fair 2027",
+      "artifact": "3632f1ca-9975-42e6-b00c-3b8544f87544",
+      "version": "1797175342-93a3",
+      "link": "https://claude.ai/artifact/7hBKjNSyrhTUDHzHFE3Dvs",
+      "short": "7hBKjNSyrhTUDHzHFE3Dvs",
+      "path": "canton-fair",
+      "sha256": "fb0a0c789a91027dd788e1b5ff5cca4722d141f11451513a4bc530c809f504cf",
+      "bytes": 64864
+    },
+    "about": {
+      "title": "About us",
+      "artifact": "e6224d63-cd9f-417b-91a6-3b0c66878c83",
+      "version": "1797175343-079a",
+      "link": "https://claude.ai/artifact/VREuVss3zUv68jwP28tqAr",
+      "short": "VREuVss3zUv68jwP28tqAr",
+      "path": "about",
+      "sha256": "6ea8cb236ce5bdef1eb4a88a14468ddf9cd57ce78d381c1f30619902e81f0198",
+      "bytes": 129079
+    }
+  },
+  "mytrips": {
+    "short": "CqkheBC82TWyeZ2N6rhRdP",
+    "path": "/my-trips"
+  }
+}

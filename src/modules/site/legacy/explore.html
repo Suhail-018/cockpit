@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore · Four Winds</title>
+<meta name="claude:search" content="Four Winds Explore: search destinations, a four-question getaway matcher, destination guides with visa, time zone, currency and best time for Ethiopian travellers, a map of routes from Addis Ababa with true distances, sourced travel facts and two playable quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=Noto+Sans+Ethiopic:wght@400;600&family=Noto+Serif+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, assured travel concierge from Addis Ababa: calm, premium, human
+   IDEA   a boarding-pass world: everything departs, lands, counts down and flies
+   PICTURE the Ethiopian highlands at golden hour with a live airliner crossing it
+   COLOUR+TYPE cream paper, olive and forest green, one crimson; Playfair Display + Outfit
+   LAYOUT exactly the supplied design: hero, quick bar, stories, map, rail, marquee, about, fair, services, planner, steps, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#151a12);--bg2:light-dark(#f4f3ef,#1d2318);--card:light-dark(#ffffff,#20271b);--card2:light-dark(#ffffff,#262e20);
+--ink:light-dark(#252a1d,#f1ead9);--muted:light-dark(#6d6a5b,#b9b19c);--line:light-dark(rgba(30,30,20,.1),rgba(255,248,230,.1));
+--olive:light-dark(#545f2a,#8a9a4a);--olive-btn:#56612b;--forest:#2c3524;--forest2:#262e1f;--red:#c8203e;--red2:#a9152f;--gold:#c79a55;
+--sh:0 1px 2px rgba(20,20,10,.06),0 14px 40px -18px rgba(30,30,20,.28);--r:18px;
+--serif:"Playfair Display","Noto Serif Ethiopic",Georgia,serif;--sans:Outfit,"Noto Sans Ethiopic",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{width:min(1280px,90%);margin-inline:auto}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* buttons */
+.btn{--bh:46px;display:inline-flex;align-items:center;gap:10px;height:var(--bh);padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s,background .3s,color .3s}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 8px 22px -10px rgba(200,32,62,.8)}.btn.red:hover{background:var(--red2)}
+.btn.olive{background:var(--olive-btn);color:#fff;box-shadow:0 8px 22px -12px rgba(70,80,30,.9)}.btn.olive:hover{background:#465123}
+.btn.light{background:rgba(255,252,245,.88);color:#262a1d;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -10px rgba(40,30,10,.4)}.btn.light:hover{background:#fff}
+.btn.ghost{border:1px solid var(--line);background:var(--card2)}.btn.ghost:hover{border-color:var(--olive)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.ar{position:relative;width:14px;height:14px;overflow:hidden;flex:none}.ar svg{position:absolute;inset:0;width:14px;height:14px;transition:transform .45s var(--ease)}
+.ar svg+svg{transform:translate(-110%,110%)}:is(.btn,a,button):hover>.ar svg:first-child{transform:translate(110%,-110%)}:is(.btn,a,button):hover>.ar svg+svg{transform:none}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.chip.o{background:var(--olive-btn);color:#f6f1e2}.chip.r{background:var(--red);color:#fff}.chip.d{background:rgba(30,36,22,.82);color:#fff;backdrop-filter:blur(6px)}
+.chip.c{border:1px solid rgba(60,50,30,.18);background:rgba(255,250,240,.7);color:#3d3a2c}
+.sec{padding-block:clamp(44px,6vw,84px)}
+.kicker{font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--olive)}
+.heart{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .3s var(--ease)}
+.heart svg{width:22px;height:22px;fill:transparent;stroke:currentColor;stroke-width:1.7;transition:fill .25s}
+.heart[aria-pressed=true] svg{fill:var(--red);stroke:var(--red);animation:pop .45s var(--ease)}.heart:hover{transform:scale(1.1)}
+@keyframes pop{40%{transform:scale(1.35)}}
+</style>
+<!-- seo -->
+<meta name="description" content="Destination guides for Ethiopian travellers: visa, time zone, currency and the best time to go, a map of routes from Addis Ababa, sourced travel facts and quizzes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Four Winds">
+<meta property="og:title" content="Destination guides for Ethiopian travellers · Four Winds">
+<meta property="og:description" content="Destination guides for Ethiopian travellers: visa, time zone, currency and the best time to go, a map of routes from Addis Ababa, sourced travel facts and quizzes.">
+<meta property="og:url" content="https://claude.ai/artifact/EciU7DNfMLhuGPfGZjWEYx">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claude.ai/artifact/6xFZngSamw9suxjaet8bJH"},{"@type":"ListItem","position":2,"name":"Explore","item":"https://claude.ai/artifact/EciU7DNfMLhuGPfGZjWEYx"}]},{"@type":"ItemList","name":"Destination guides for Ethiopian travellers","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"TouristDestination","name":"Dubai & UAE","description":"Souks and skylines, a desert safari and the Sheikh Zayed Grand Mosque — the closest big-city escape from Addis."}},{"@type":"ListItem","position":2,"item":{"@type":"TouristDestination","name":"Lalibela & Simien","description":"Walk among churches carved down into the rock, then up to the cliffs of the Simien Mountains."}},{"@type":"ListItem","position":3,"item":{"@type":"TouristDestination","name":"Paris & Europe","description":"Museums, the Seine and the Eiffel Tower, with a boutique hotel in the middle of it all."}},{"@type":"ListItem","position":4,"item":{"@type":"TouristDestination","name":"East Africa Safari","description":"Game drives across the Kenyan and Tanzanian savannah, with a tented lodge and all meals."}},{"@type":"ListItem","position":5,"item":{"@type":"TouristDestination","name":"Singapore & Canton Fair","description":"Marina Bay and Sentosa — or China’s biggest trade fair in Guangzhou, with registration help and interpreters."}},{"@type":"ListItem","position":6,"item":{"@type":"TouristDestination","name":"Mauritius & Zanzibar","description":"Turquoise lagoons, beachfront resorts and Stone Town’s spice-scented lanes."}}]}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ar" viewBox="0 0 14 14"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-pass" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16 13.8c2.6 0 4.5 2 4.5 4.7"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M12 2.5V6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.6 12 20 12 20z"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h2M12 14h2M8 17h2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="12.5" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M9 7.5v12.5M15 7.5v12.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M11 18.2h2"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><circle cx="12" cy="9" r="2.2"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></symbol>
+<symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V21M12 14.5l-1.5 3 1.5 3.5 1.5-3.5z"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="M20 4 3.5 11l7 2.5L13 20.5z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3.5L6 7.5h12l2 5V16M4 16h16M4 16v2.5h3V16M17 16v2.5h3V16"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/></symbol>
+<symbol id="w-sun" viewBox="0 0 24 24"><g stroke="#f6b93b" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g><circle cx="12" cy="12" r="4.6" fill="#fbc02d"/></symbol>
+<symbol id="w-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a3.7 3.7 0 0 0 .4-7.4A5.5 5.5 0 0 0 7 10.3a4.1 4.1 0 0 0 .5 8.2z" fill="#9dbbe3"/></symbol>
+<symbol id="w-moon" viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="#a48fe0"/></symbol>
+<symbol id="logo2" viewBox="0 0 40 40"><path d="m20 9.5 2.6 7.9 7.9 2.6-7.9 2.6L20 30.5l-2.6-7.9L9.5 20l7.9-2.6z" fill="#8f1428" transform="rotate(45 20 20)"/><path d="M20 1.5 23.6 16.4 38.5 20 23.6 23.6 20 38.5 16.4 23.6 1.5 20 16.4 16.4z" fill="#c8203e"/><path d="M20 1.5 23.6 16.4 20 20zM38.5 20 23.6 23.6 20 20zM20 38.5 16.4 23.6 20 20zM1.5 20 16.4 16.4 20 20z" fill="#e2566d"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l5.5-5.5"/></symbol>
+<symbol id="i-meal" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16.5 3c-1.9 1-3 3.4-3 6.5h3V21M16.5 3v18"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 18c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M5 15l-1.5-4h17L19 15M7 11V7h10v4M12 7V4"/></symbol>
+<symbol id="i-binoc" viewBox="0 0 24 24"><circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M10 15.5h4M4 14l2-8h3l1 6M20 14l-2-8h-3l-1 6"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M10 4V2.5h4V4M9 16h6"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+<symbol id="i-beach" viewBox="0 0 24 24"><path d="M3 20h18M12.5 20 9 9.5M3.5 10.5a8.5 8.5 0 0 1 15.5-3z"/><path d="M9 9.5c1-2.5 3.5-4 6-4.5"/></symbol>
+<symbol id="i-sun2" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M12 2.5v1.5M5.5 9H4M20 9h-1.5M7.2 4.2l1 1M16.8 4.2l-1 1M3 19c3-3 6-3 9-1s6 2 9-1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-moon2" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-pillar" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 9.5h14M6.5 9.5v8M10 9.5v8M14 9.5v8M17.5 9.5v8M4 20h16M5 17.5h14"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3zM15 9h5v8l-3-2.5h-6V13"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15zM5 19l7-7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#c8203e"/><g fill="#fff"><path d="M20 6.5 23.2 17 20 20z"/><path d="M33.5 20 23 23.2 20 20z"/><path d="M20 33.5 16.8 23 20 20z"/><path d="M6.5 20 17 16.8 20 20z"/></g><g fill="#fff" opacity=".55"><path d="m29.5 10.5-5.6 9.6L20 20z"/><path d="m29.5 29.5-9.6-5.6L20 20z"/><path d="m10.5 29.5 5.6-9.6L20 20z"/><path d="m10.5 10.5 9.6 5.6L20 20z"/></g><circle cx="20" cy="20" r="2.4" fill="#c8203e" stroke="#fff" stroke-width="1.4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.1-2.5 3.6M12 17.2h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5 5.7 16A8 8 0 1 1 8.3 18.5z"/><path d="M9.3 8.8c-.4 2.6 2.9 5.9 5.5 5.5l.7-1.4-1.8-.9-.8.7a3.6 3.6 0 0 1-1.6-1.6l.7-.8-.9-1.8z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5 4.3-.7 5.8-2.2 6.5-6.5zM18.5 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><circle cx="8" cy="6.5" r="2.6"/><circle cx="16.5" cy="9" r="2"/><path d="M3.5 19c.6-3.4 2.4-5.3 4.5-5.3s3.9 1.9 4.5 5.3M13 19c.4-2.5 1.8-4 3.5-4s3.1 1.5 3.5 4"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.6c0 1.6-2.4 1.9-2.4 3.4M12 16.2h.01"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+<symbol id="i-upl" viewBox="0 0 24 24"><path d="M12 15V4.5M7.5 9 12 4.5 16.5 9"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.9-2.3 2.6-3.4 4.5-3.4s3.6 1.1 4.5 3.4"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:light-dark(rgba(255,255,255,.94),rgba(26,32,22,.94));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .4s}
+.nav.solid{box-shadow:0 10px 30px -20px rgba(20,20,10,.35)}.nav.hide{transform:translateY(-105%)}
+.nav-in{height:64px;display:flex;align-items:center;gap:12px;position:relative}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto}.brand .star{width:34px;height:34px;transition:transform 1.2s var(--ease)}.brand:hover .star{transform:rotate(90deg)}
+.brand b{display:block;font-size:15.5px;font-weight:600;letter-spacing:.02em;line-height:1;white-space:nowrap}.brand small{display:block;font-size:8.5px;letter-spacing:.1em;opacity:.75;margin-top:3px}
+.links{display:flex;align-items:center;gap:2px;position:relative;padding:4px;border-radius:999px;background:var(--bg2);margin-right:auto}
+.links>a,.dd>button{position:relative;z-index:1;display:flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:14.5px;transition:color .25s}
+.links>a:hover,.dd>button:hover{color:var(--red)}
+.ind{position:absolute;z-index:0;top:4px;height:34px;border-radius:999px;background:var(--card2);box-shadow:0 1px 3px rgba(20,20,10,.14);transition:left .5s var(--ease),width .5s var(--ease)}
+.dd{position:relative}.dd ul{position:absolute;top:calc(100% + 12px);left:0;min-width:210px;list-style:none;margin:0;padding:8px;border-radius:14px;background:var(--card2);color:var(--ink);box-shadow:var(--sh);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.3s var(--ease)}
+.dd:hover ul,.dd:focus-within ul{opacity:1;visibility:visible;transform:none}
+.dd li a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:14px}.dd li a:hover{background:var(--bg2)}.dd li .ico{color:var(--red)}
+.tools{display:flex;align-items:center;gap:8px}
+.nsearch{position:relative;display:flex;align-items:center;gap:8px;width:210px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);transition:width .4s var(--ease),border-color .3s,box-shadow .3s}
+.nsearch:focus-within{width:260px;border-color:var(--red);box-shadow:0 0 0 4px rgba(200,32,62,.1)}.nsearch .ico{width:16px;height:16px;opacity:.6}
+.nsearch input{flex:1;border:0;outline:0;background:none;font:14.5px var(--sans);color:var(--ink);height:100%}
+.sugg{position:absolute;top:calc(100% + 10px);left:0;width:300px;list-style:none;margin:0;padding:6px;border-radius:16px;background:var(--card2);box-shadow:var(--sh);border:1px solid var(--line);z-index:6;display:none}
+.sugg.on{display:block}.sugg.up{top:auto;bottom:calc(100% + 8px)}.sugg li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer;font-size:14.5px}.sugg li[aria-selected=true],.sugg li:hover{background:var(--bg2)}
+.sugg img{width:40px;height:32px;border-radius:7px;object-fit:cover}.sugg small{display:block;color:var(--muted);font-size:12.5px}
+.tb{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card2);transition:background .25s,transform .3s var(--ease)}.tb:hover{background:var(--bg2)}.tb .ico{width:18px;height:18px}
+.tb .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1.5px solid var(--card2);animation:ping 2s infinite}.tb.read .dot{display:none}
+#bell.ringing .ico{animation:bell 1s var(--ease)}@keyframes bell{20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--ease)}.badge.on{transform:scale(1)}
+.menu{position:absolute;top:calc(100% + 10px);right:0;width:310px;padding:8px;border-radius:16px;background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.3s var(--ease);z-index:8}
+.menu.on{opacity:1;visibility:visible;transform:none}.menu h4{margin:6px 10px 8px;font-size:14px}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:11px;font-size:14px;line-height:1.35}.menu button:hover{background:var(--bg2)}.menu img,.menu .sv-ic{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none}.menu .sv-ic{display:grid;place-items:center;background:var(--bg2);color:var(--red)}.menu small{display:block;color:var(--muted);font-size:12.5px}
+.lang{height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:13.5px;font-weight:500;white-space:nowrap}.lang span{opacity:.45}
+.nav .btn{--bh:38px;font-size:14px;padding:0 16px}.nav .btn .ico{width:16px;height:16px;transition:transform .35s var(--ease)}.nav .btn:hover .ico{transform:translateX(3px)}
+.burger,#navSearch,#navSaved{display:none}.links>a,.dd>button{white-space:nowrap}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#e56a7d,var(--red))}
+.mnav{display:none}
+@media (max-width:1240px){.nsearch{display:none}#navSearch{display:grid}.nav.srch .nsearch{display:flex;position:absolute;top:72px;right:0;width:min(360px,100%);background:var(--card2);box-shadow:var(--sh)}.nav.srch .sugg{width:100%}}
+@media (max-width:1040px){.links{display:none}.burger{display:grid}.nav .btn{display:none}
+ .mnav{display:grid;gap:2px;position:absolute;top:72px;left:5%;right:5%;padding:10px;border-radius:16px;background:var(--card2);box-shadow:var(--sh);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.35s var(--ease)}
+ .mnav.open{opacity:1;visibility:visible;transform:none}.mnav a{padding:12px 14px;border-radius:10px;font-size:16px}.mnav a:hover{background:var(--bg2)}.mnav .btn{display:flex;justify-content:center;margin-top:6px}}
+@media (max-width:520px){.brand small{display:none}.lang{padding:0 10px}.tools{gap:6px}#navSaved{display:none}.brand b{font-size:14.5px}.menu{position:fixed;top:70px;left:5%;right:5%;width:auto}}
+</style>
+<header class="nav" id="nav">
+ <div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="Four Winds home"><svg class="star"><use href="#logo2"/></svg><span><b>FOUR WINDS</b><small>TRAVEL &amp; TOUR AGENCY</small></span></a>
+  <nav class="links" aria-label="Main">
+   <i class="ind" id="ind"></i>
+   <a href="#" data-route="home" data-spy="home" data-t="home">Home</a>
+   <div class="dd"><button data-spy="departing" aria-haspopup="true"><span data-t="journeys">Journeys</span></button>
+    <ul><li><a href="#" data-route="journeys"><svg class="ico"><use href="#i-plane"/></svg>All journeys</a></li><li><a href="#" data-route="explore"><svg class="ico"><use href="#i-compass"/></svg>Explore the map</a></li><li><a href="#" data-route="canton"><svg class="ico"><use href="#i-bank"/></svg><span class="fyear">Canton Fair</span></a></li><li><a href="#" data-route="plan"><svg class="ico"><use href="#i-users"/></svg>Custom trips</a></li></ul></div>
+   <a href="#" data-route="plan" data-spy="planner" data-t="plan">Plan a trip</a>
+   <a href="#" data-route="explore" data-spy="explore" data-t="explore">Explore</a>
+   <div class="dd"><button data-spy="visa" aria-haspopup="true"><span data-t="visa">Visa</span></button>
+    <ul><li><a href="#check" data-vgo="check"><svg class="ico"><use href="#i-pass"/></svg>Do I need a visa?</a></li><li><a href="#visa" data-vgo="visa"><svg class="ico"><use href="#i-file"/></svg>Visa &amp; travel updates</a></li><li><a href="#help" data-vgo="help"><svg class="ico"><use href="#i-check"/></svg>Apply with our visa team</a></li><li><a href="#track" data-vgo="track"><svg class="ico"><use href="#i-search"/></svg>Track an application</a></li></ul></div>
+   <a href="#" data-route="about" data-t="about">About</a>
+  </nav>
+  <div class="tools">
+   <form class="nsearch" id="qs" autocomplete="off" role="search"><svg class="ico"><use href="#i-search"/></svg><input id="qsi" placeholder="Search journeys..." aria-label="Search journeys" aria-autocomplete="list" aria-controls="sugg"><ul class="sugg" id="sugg" role="listbox"></ul></form>
+   <button class="tb" id="navSearch" aria-label="Search journeys"><svg class="ico"><use href="#i-search"/></svg></button>
+   <button class="tb" id="bell" aria-label="Updates" aria-expanded="false"><svg class="ico"><use href="#i-bell"/></svg><i class="dot"></i></button>
+   <button class="tb" id="navSaved" aria-label="Saved trips"><svg class="ico"><use href="#i-heart"/></svg><span class="badge" id="savedCount">0</span></button>
+   <button class="lang" id="lang" aria-label="Switch language"><b>EN</b> <span>/ አማ</span></button>
+   <a class="btn red mag" href="#" data-route="flights"><span data-t="book">Book a flight</span><svg class="ico"><use href="#i-right"/></svg></a>
+   <button class="tb burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="menu" id="bellMenu" role="menu"><h4>Updates</h4>
+   <button data-go="#visa"><img src="img/v-thailand.webp" alt=""><span>Visa alert<small>Check processing times before you book</small></span></button>
+   <button data-go="#canton"><img src="img/s1.webp" alt=""><span><span class="fyear">Canton Fair</span><small>37 of 40 Phase 1 seats left</small></span></button>
+   <button data-up="1"><img src="img/up-dubai.webp" alt=""><span>Dubai Shopping Festival<small>Your upcoming trip · 2 people</small></span></button>
+   <button data-saved="1"><span class="sv-ic"><svg class="ico"><use href="#i-heart"/></svg></span><span>Saved trips<small id="bellSaved">Tap a heart on any trip to keep it</small></span></button>
+  </div>
+ </div>
+ <i class="prog" id="prog"></i>
+ <div class="mnav" id="mnav">
+  <a href="#" data-route="home">Home</a><a href="#" data-route="journeys">Journeys</a><a href="#" data-route="plan">Plan a trip</a><a href="#" data-route="explore">Explore</a><a href="#" data-route="visa">Visa</a><a href="#" data-route="about">About</a><a href="#" id="mSaved">Saved trips</a>
+  <a class="btn red" href="#" data-route="flights">Book a flight<svg class="ico"><use href="#i-right"/></svg></a>
+ </div>
+</header>
+<style>
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(200,32,62,.5)}80%,100%{box-shadow:0 0 0 10px rgba(200,32,62,0)}}
+@keyframes hop{45%{transform:translateY(-6px)}}
+.inc-l{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 10px;padding-top:12px;border-top:1px dashed var(--line)}
+.inc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0}
+.inc li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:default}
+.inc .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 24%,transparent);transition:background .3s,color .3s}
+.inc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.inc small{font-size:10.8px;line-height:1.2;color:var(--muted);min-height:2.4em}
+.jc:hover .inc .ic{animation:hop .6s var(--ease) both;animation-delay:calc(var(--i)*70ms)}.inc li:hover .ic{background:var(--c);color:#fff}
+.md-inc{margin:0 0 18px;padding:14px 6px;border-radius:14px;background:var(--bg2)}
+</style>
+<style>
+/* ===================== EXPLORE ===================== */
+@keyframes up{from{transform:translateY(105%) rotate(3deg);opacity:0}}@keyframes fd{from{opacity:0;transform:translateY(18px)}}@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{40%{transform:scale(1.25)}}@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.xp [hidden]{display:none!important}
+.kick{display:inline-flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--red)}.kick i{width:44px;height:1.5px;background:var(--red);display:block}
+.xp{position:relative;overflow-x:clip}
+.xh{position:relative;padding:calc(92px + clamp(14px,2vw,24px)) 0 clamp(26px,3vw,40px)}
+.xh::before{content:"";position:absolute;right:-5%;top:20px;width:min(640px,50%);aspect-ratio:840/1060;background:url(img/map-dots.svg) center/contain no-repeat;opacity:.55;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 50%,transparent);mask:radial-gradient(closest-side,#000 50%,transparent)}
+:root[data-theme=dark] .xh::before{filter:brightness(.5) saturate(.8);opacity:.45}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .xh::before{filter:brightness(.5) saturate(.8);opacity:.45}}
+.crumb{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.crumb a:hover{color:var(--red)}.crumb [aria-current]{color:var(--ink);font-weight:500}.crumb .ico{width:13px;height:13px;opacity:.6}
+.xh-g{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(18px,2.4vw,30px)}
+.xp h1{font-size:clamp(46px,6vw,90px);line-height:.98;font-weight:500;letter-spacing:-.025em;margin:18px 0 18px}
+.xp h1 .ln{display:block;overflow:hidden;padding-bottom:.1em}.xp h1 .ln>span{display:inline-block;animation:up 1.1s var(--ease) both;animation-delay:var(--dl)}.xp h1 em{font-style:italic;color:var(--red);font-weight:500}
+.xp .lead{font-size:clamp(17px,1.35vw,19px);color:var(--muted);max-width:56ch;margin:0 0 22px;animation:fd 1s .45s var(--ease) both}
+.xs{position:relative;z-index:40;display:flex;align-items:center;gap:12px;height:62px;padding:0 10px 0 20px;border-radius:20px;border:1px solid light-dark(#dedad0,#3a4134);background:var(--card2);box-shadow:0 20px 40px -34px rgba(20,20,10,.5);animation:fd 1s .55s var(--ease) both;transition:border-color .3s,box-shadow .3s}
+.xs:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 8%,transparent),0 20px 40px -34px rgba(20,20,10,.5)}
+.xs>.ico{width:20px;height:20px;color:var(--muted)}.xs input{flex:1;height:100%;border:0;outline:0;background:none;color:var(--ink);font:16px var(--sans)}.xs input::-webkit-search-cancel-button{display:none}
+.xs kbd{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);font:12px var(--sans);color:var(--muted)}
+.xsl{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;border-radius:20px;background:var(--card2);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(20,20,10,.5);max-height:420px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.3s var(--ease)}
+.xsl.on{opacity:1;visibility:visible;transform:none}
+.xsl li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;cursor:pointer}.xsl li[aria-selected=true],.xsl li:hover{background:var(--bg2)}
+.xsl img{width:46px;height:38px;border-radius:10px;object-fit:cover;flex:none}.xsl b{display:block;font-weight:500;font-size:15px}.xsl small{display:block;font-size:12.5px;color:var(--muted)}
+.xsl .ty{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}.xsl .none{cursor:default;color:var(--muted);font-size:14px;padding:12px}
+.xsl mark{background:color-mix(in srgb,var(--red) 16%,transparent);color:inherit;border-radius:3px}
+.xq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;animation:fd 1s .65s var(--ease) both}.xq-chips span{font-size:13px;color:var(--muted);align-self:center}
+.xq-chips button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;transition:border-color .3s,color .3s}.xq-chips button:hover{border-color:var(--red);color:var(--red)}
+/* fact of the day */
+.fod{position:relative;border-radius:26px;overflow:hidden;background:var(--card2);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(20,20,10,.5);animation:fd 1s .5s var(--ease) both}
+.fod-im{position:relative;height:190px;overflow:hidden}.fod-im img{width:100%;height:100%;object-fit:cover;transition:transform 6s linear,opacity .5s}.fod:hover .fod-im img{transform:scale(1.06)}
+.fod-im .chip{position:absolute;left:14px;top:14px}
+.fod-b{padding:16px 20px 18px}.fod-b small{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.fod-b h3{font:500 22px/1.25 var(--serif);margin:6px 0 6px}.fod-b p{margin:0;font-size:14.5px;color:var(--muted)}
+.fod-a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.fod-a .rd{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14.5px;color:var(--red)}.fod-a .rd .ico{width:15px;height:15px;transition:transform .35s var(--ease)}.fod-a .rd:hover .ico{transform:translateX(4px)}
+.fod-a .dice{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;transition:border-color .3s}.fod-a .dice:hover{border-color:var(--ink)}.fod-a .dice .ico{width:16px;height:16px;transition:transform .6s var(--ease)}.fod-a .dice:hover .ico{transform:rotate(180deg)}
+.fod.sw .fod-b>*{animation:fd .5s var(--ease) both}
+/* matcher */
+.mq{position:relative;overflow:hidden;padding:clamp(20px,2.6vw,32px);border-radius:28px;border:1px solid color-mix(in srgb,var(--red) 22%,transparent);background:linear-gradient(135deg,light-dark(#fdf0ec,#2c221d),light-dark(#fffaf6,#22281d))}
+.mq::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:color-mix(in srgb,var(--red) 8%,transparent);pointer-events:none}
+.mq-h{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mq-h h2{font:500 clamp(26px,2.6vw,36px)/1.15 var(--serif)}.mq-h p{margin:6px 0 0;color:var(--muted)}
+.mq-n{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--card2);font-size:14px;font-weight:500;box-shadow:0 6px 16px -10px rgba(20,20,10,.4)}.mq-n i{width:8px;height:8px;border-radius:50%;background:#1d7a3c;animation:pl2 2s infinite}@keyframes pl2{50%{opacity:.3}}
+.mq-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.mq-rows{display:grid;gap:12px}
+.mq-r{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:center}.mq-r>b{font-weight:500;font-size:15.5px}
+.mq-r .chips{gap:7px}.mq .chip2{background:var(--card2);height:36px;font-size:14px}.mq .chip2[aria-pressed=true]{background:var(--ink);color:var(--card2)}
+.mq-side{display:grid;justify-items:end;gap:8px;text-align:right}.mq-side .btn{--bh:52px;padding:0 22px}.mq-side small{font-size:13px;color:var(--muted)}
+.mq-res{position:relative;margin-top:22px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--red) 18%,transparent);animation:fd .5s var(--ease) both}
+.mq-res .rw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.mrc{scroll-snap-align:start;display:flex;gap:12px;padding:10px;border-radius:18px;background:var(--card2);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s;animation:fd .5s calc(var(--i)*70ms) var(--ease) both}.mrc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.mrc img{width:86px;height:96px;border-radius:12px;object-fit:cover;flex:none}.mrc b{display:block;font:500 17px/1.2 var(--serif)}.mrc small{display:block;font-size:12.5px;color:var(--muted);margin:3px 0 6px}
+.mrc .pc2{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);font-size:12px;font-weight:700}.mrc .pr{display:block;margin-top:6px;font-size:14px;font-weight:600}
+.mq-res .rf2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.mq-res .rf2 p{margin:0;font-size:13.5px;color:var(--muted)}
+.pvt{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:var(--red)}.pvt .ico{width:16px;height:16px;transition:transform .35s var(--ease)}.pvt:hover .ico{transform:translateX(4px)}
+/* sections */
+.xsec{padding-top:clamp(46px,6vw,80px)}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}.sh h2{font:500 clamp(30px,3vw,44px)/1.1 var(--serif);margin-top:12px}.sh-p{margin:0;color:var(--muted);max-width:40ch}
+.rf{display:flex;flex-wrap:wrap;gap:6px}.rf button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:background .3s,color .3s,border-color .3s}.rf button:hover{border-color:var(--ink)}
+.rf button[aria-selected=true]{background:var(--ink);color:var(--card2);border-color:var(--ink)}.rf button small{margin-left:4px;opacity:.6}
+/* destination grid */
+.dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dc{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card2);border:1px solid var(--line);text-align:left;transition:transform .45s var(--ease),box-shadow .45s,opacity .4s;animation:fd .55s calc(var(--i)*60ms) var(--ease) both}
+.dc:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.dc-im{position:relative;height:190px;overflow:hidden}.dc-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}.dc:hover .dc-im img{transform:scale(1.07)}
+.dc-im .chip{position:absolute;left:12px;top:12px;height:26px;background:rgba(255,252,245,.92);color:#2a2a1f;font-size:12px}
+.dc-b{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}.dc-b .h3{display:block;font:500 20px/1.2 var(--sans)}.dc-b .p3{display:block;margin:6px 0 10px;font-size:14px;color:var(--muted);line-height:1.5}
+.dc-b .pt{display:flex;gap:8px;font-size:13.5px;line-height:1.45}.dc-b .pt .ico{width:16px;height:16px;color:#1d7a3c;margin-top:1px}
+.dc-b .go{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--red)}.dc-b .go .ico{width:15px;height:15px;transition:transform .35s var(--ease)}.dc:hover .go .ico{transform:translate(3px,-3px)}
+/* map card */
+.mapc{grid-column:span 2;order:99;position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:light-dark(#f6f3ea,#1c2218)}
+.mapc header{padding:18px 20px 0}.mapc h3{font:500 22px/1.2 var(--serif)}.mapc header p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.mapw{position:relative;flex:1;min-height:340px}.mapw svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapw svg *{vector-effect:non-scaling-stroke}.mapw .land{fill:light-dark(#e6dfcc,#2e3628);stroke:light-dark(#d4cab2,#3d4636);stroke-width:.8}
+.mapw .rg2{fill:none;stroke:light-dark(rgba(86,97,43,.35),rgba(200,210,160,.25));stroke-dasharray:3 5}.mapw .rgl{paint-order:stroke;stroke:light-dark(#f6f3ea,#1c2218);stroke-width:3px;font:600 calc(var(--u,1)*10px) var(--sans);fill:light-dark(#7d7a62,#9aa385);letter-spacing:.04em}
+.mapw .rt{fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);opacity:.75}
+.mapc.in .rt{animation:draw 1.6s calc(.3s + var(--i)*.12s) var(--ease) forwards}
+.mapw .rt.hi{stroke-width:3;opacity:1}.mapw .rt.dim{opacity:.18}
+.hub{fill:var(--red)}.hubr{fill:none;stroke:var(--red);animation:hubp 2.4s infinite;transform-box:fill-box;transform-origin:center}@keyframes hubp{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.pin{cursor:pointer}.pin circle{fill:#fff;stroke:var(--red);stroke-width:2.4;transition:r .3s}.pin:hover circle,.pin.hi circle{fill:var(--red)}
+.pin .pl{font:600 calc(var(--u,1)*12.5px) var(--sans);fill:var(--ink);paint-order:stroke;stroke:light-dark(#f6f3ea,#1c2218);stroke-width:4px;stroke-linejoin:round}
+.pin .pk{font:500 calc(var(--u,1)*10.5px) var(--sans);fill:var(--muted);paint-order:stroke;stroke:light-dark(#f6f3ea,#1c2218);stroke-width:4px}
+.pin.dim{opacity:.3}.pin:focus{outline:none}.pin:focus-visible circle{stroke-width:4}
+.hubl{font:700 calc(var(--u,1)*12px) var(--sans);fill:var(--red);paint-order:stroke;stroke:light-dark(#f6f3ea,#1c2218);stroke-width:4px}
+/* facts */
+.fg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:20px;border-radius:22px;border:1px solid var(--line);background:var(--card2);text-align:left;transition:transform .4s var(--ease),box-shadow .4s,border-color .4s;animation:fd .5s calc(var(--i)*50ms) var(--ease) both}
+.fc:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:transparent}
+.fc .ic{grid-row:span 3;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);transition:background .3s,color .3s}.fc:hover .ic{background:var(--ink);color:var(--card2)}.fc .ic .ico{width:22px;height:22px}
+.fc small{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}.fc b{font-size:17px;font-weight:500;line-height:1.3}.fc .p3{display:block;margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.fc .go{grid-column:2;margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}.fc:hover .go{color:var(--red)}.fc .go .ico{width:14px;height:14px}
+.fmore{margin-top:16px}
+/* quizzes */
+.qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card2);text-align:left;transition:transform .45s var(--ease),box-shadow .45s}
+.qc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.qc-im{position:relative;min-height:230px;overflow:hidden}.qc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.qc:hover .qc-im img{transform:scale(1.07)}
+.qc-im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,12,8,.6))}
+.play{position:absolute;z-index:1;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:600}.play i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);box-shadow:0 0 0 6px rgba(200,32,62,.3);transition:transform .4s var(--ease)}.qc:hover .play i{transform:scale(1.1)}
+.play i::before{content:"";margin-left:3px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.qc-b{display:flex;flex-direction:column;padding:20px}.qc-b .h3{display:block;font:500 24px/1.2 var(--serif)}.qc-b .p3{display:block;margin:8px 0 12px;color:var(--muted);font-size:14.5px}
+.qc-b .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.qc-b .meta span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--bg2);font-size:12.5px;font-weight:500}.qc-b .meta .ico{width:14px;height:14px}
+.qc-b .meta .best{background:color-mix(in srgb,#1d7a3c 12%,transparent);color:light-dark(#1d7a3c,#6fcf8f)}
+/* CTA */
+.cta3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;border-radius:24px;background:light-dark(#d8d4b8,#363d2a);transition:transform .4s var(--ease)}.cta3:hover{transform:translateY(-2px)}
+.cta3 b{display:block;font:500 clamp(22px,2.2vw,30px)/1.2 var(--serif)}.cta3 small{display:block;margin-top:4px;color:light-dark(#4e4d3a,#c5c0a8)}.cta3 .btn{--bh:52px;padding:0 22px}
+.xp>.xsec:last-child{padding-bottom:clamp(50px,6vw,90px)}
+/* overlays: modal + drawer */
+.xov{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:20px;background:rgba(18,22,14,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.4s var(--ease)}.xov.on{opacity:1;visibility:visible}
+.xmd{position:relative;width:min(760px,100%);max-height:calc(100svh - 40px);overflow:auto;border-radius:28px;background:var(--card2);color:var(--ink);box-shadow:0 50px 100px -40px rgba(0,0,0,.6);transform:translateY(30px) scale(.97);transition:transform .55s var(--ease);outline:0;overscroll-behavior:contain}
+.xov.on .xmd{transform:none}
+.xx{position:absolute;z-index:3;right:14px;top:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1d211b;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transition:transform .4s var(--ease)}.xx:hover{transform:rotate(90deg)}
+.dr2{place-items:stretch end;padding:0}
+.xds{position:relative;width:min(560px,100%);height:100%;overflow:auto;background:var(--card2);color:var(--ink);box-shadow:-40px 0 80px -40px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .6s var(--ease);outline:0;overscroll-behavior:contain}
+.xov.on .xds{transform:none}
+/* fact reader */
+.fr-im{position:relative;height:240px}.fr-im img{width:100%;height:100%;object-fit:cover}.fr-im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,12,8,.55))}
+.fr-im .chip{position:absolute;z-index:1;left:20px;bottom:16px}
+.fr-b{padding:22px clamp(20px,3vw,32px) 26px}.fr-b small.k{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.fr-b h2{font:500 clamp(26px,2.6vw,34px)/1.15 var(--serif);margin:6px 0 12px}.fr-b>p{margin:0;font-size:16.5px;line-height:1.7}
+.src{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.src .rv2{display:inline-flex;align-items:center;gap:6px;color:light-dark(#1d7a3c,#6fcf8f);font-weight:500}.src .rv2 .ico{width:16px;height:16px}
+.src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px}.src a .ico{width:13px;height:13px}
+.relj{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--red) 30%,transparent);background:color-mix(in srgb,var(--red) 4%,var(--card2))}
+.relj img{width:84px;height:64px;border-radius:12px;object-fit:cover}.relj small{display:block;font-size:12px;color:var(--muted)}.relj b{display:block;font:500 18px/1.2 var(--serif)}.relj span.p{font-size:13.5px;color:var(--red);font-weight:600}
+.relj a{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--red);white-space:nowrap}.relj a .ico{width:15px;height:15px}
+.ask{margin-top:18px;padding:18px;border-radius:20px;background:var(--bg2)}.ask h3{font:500 21px/1.2 var(--serif)}.ask>p{margin:4px 0 12px;font-size:14px;color:var(--muted)}
+.ask-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ask .fx input,.ask .fx select{background:var(--card2)}
+.ask-f{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}.ask-f .btn{--bh:48px}.ask-f .hint{margin:0;font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:center}.ask-f .hint .ico{width:15px;height:15px;color:var(--red)}
+.ask .pxw{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 8px 0 16px;border-radius:14px;border:1px solid light-dark(#dedad0,#3a4134);background:var(--card2)}.ask .pxw span{font-size:15px;color:var(--muted)}.ask .stp button{width:36px;height:36px}
+.ask-done{text-align:center}.ask-done pre{text-align:left;white-space:pre-wrap;margin:10px 0;padding:14px;border-radius:14px;background:var(--card2);font:14px/1.6 var(--sans)}
+.fr-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.fr-nav button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:border-color .3s}.fr-nav button:hover{border-color:var(--ink)}.fr-nav .ico{width:15px;height:15px}
+/* guide drawer */
+.gd-im{position:relative;height:280px}.gd-im img{width:100%;height:100%;object-fit:cover}.gd-im::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,8,.1),rgba(10,12,8,.78))}
+.gd-im div{position:absolute;z-index:1;left:24px;right:24px;bottom:20px;color:#fff}.gd-im small{font-size:11.5px;font-weight:600;letter-spacing:.14em;opacity:.85}.gd-im h2{font:500 36px/1.1 var(--serif);margin-top:6px}
+.gd-b{padding:20px 24px 28px}.gd-b>p{margin:0 0 16px;font-size:16px;line-height:1.6}
+.qf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qf2 div{padding:12px 14px;border-radius:16px;background:var(--bg2)}.qf2 .w{grid-column:1/-1}
+.qf2 small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.qf2 small .ico{width:14px;height:14px}.qf2 b{display:block;margin-top:3px;font-size:15px;font-weight:500}
+.qf2 .visa{background:color-mix(in srgb,#c79a55 16%,var(--bg2))}.qf2 .visa em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
+.gd-b h3{font:500 21px/1.2 var(--serif);margin:24px 0 10px}
+.gfl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gfl button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);text-align:left;transition:border-color .3s,background .3s}.gfl button:hover{border-color:var(--ink);background:var(--bg2)}
+.gfl .ico{width:18px;height:18px;color:var(--red)}.gfl b{font-weight:500;font-size:15px}.gfl small{display:block;font-size:12.5px;color:var(--muted)}.gfl .ch{margin-left:auto;color:var(--muted)}
+.gjl{display:grid;gap:10px}.gj{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;border:1px solid var(--line);transition:border-color .3s,transform .35s var(--ease)}.gj:hover{border-color:var(--red);transform:translateX(3px)}
+.gj img{width:96px;height:72px;border-radius:12px;object-fit:cover;flex:none}.gj b{display:block;font:500 18px/1.2 var(--serif)}.gj small{display:block;font-size:13px;color:var(--muted);margin-top:2px}.gj .p{font-weight:600;color:var(--red);font-size:14px}
+.gd-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.gd-cta .btn{--bh:50px;flex:1 1 200px;justify-content:center}
+/* quiz player */
+.qp{padding:26px clamp(20px,3vw,34px) 28px}
+.qp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);padding-right:46px}.qp-top b{color:var(--ink);font-weight:600}
+.qp-bar{height:6px;border-radius:6px;background:var(--line);margin:10px 0 18px;overflow:hidden}.qp-bar i{display:block;height:100%;width:var(--p);border-radius:6px;background:var(--red);transition:width .6s var(--ease)}
+.qp-im{height:260px;border-radius:20px;overflow:hidden;margin-bottom:16px}.qp-im img{width:100%;height:100%;object-fit:cover;animation:qzi .8s var(--ease)}@keyframes qzi{from{transform:scale(1.08);opacity:.4}}
+.qp h2{font:500 clamp(22px,2.2vw,28px)/1.25 var(--serif);margin:0 0 14px;animation:fd .5s var(--ease) both}
+.qo{display:grid;gap:8px}.qo button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 16px;border-radius:16px;border:1.5px solid light-dark(#e3ded3,#373e31);text-align:left;font-size:15.5px;transition:border-color .3s,background .3s,transform .3s var(--ease);animation:fd .45s calc(var(--i)*60ms) var(--ease) both}
+.qo button:not(:disabled):hover{border-color:var(--ink);transform:translateX(3px)}.qo kbd{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;border:1px solid var(--line);font:600 12px var(--sans);color:var(--muted)}
+.qo button.ok{border-color:#1d7a3c;background:color-mix(in srgb,#1d7a3c 10%,var(--card2))}.qo button.ok kbd{background:#1d7a3c;border-color:#1d7a3c;color:#fff}
+.qo button.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card2));animation:shk .4s}.qo button.no kbd{background:var(--red);border-color:var(--red);color:#fff}
+.qo button:disabled{cursor:default}.qo button:disabled:not(.ok):not(.no){opacity:.55}
+.qx{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg2);font-size:14.5px;animation:fd .4s var(--ease) both}.qx .ico{flex:none;margin-top:2px}.qx.ok .ico{color:#1d7a3c}.qx.no .ico{color:var(--red)}.qx b{font-weight:600}
+.qp-f{display:flex;justify-content:flex-end;margin-top:16px}.qp-f .btn{--bh:50px}
+.qend{text-align:center;padding:10px 0}.sc{position:relative;width:150px;height:150px;margin:0 auto 14px}.sc svg{width:100%;height:100%;transform:rotate(-90deg)}.sc circle{fill:none;stroke-width:10}.sc .bg{stroke:var(--line)}.sc .fg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1.4s var(--ease)}
+.sc b{position:absolute;inset:0;display:grid;place-content:center;font:500 42px/1 var(--serif)}.sc b small{display:block;font:500 13px var(--sans);color:var(--muted);margin-top:4px}
+.qend h2{font:500 30px/1.2 var(--serif);margin:0 0 6px}.qend>p{color:var(--muted);margin:0 auto 18px;max-width:44ch}.qend .row2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.qend .btn{--bh:48px}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf 2.2s var(--ease) forwards}@keyframes cf{to{transform:translate(var(--x),560px) rotate(var(--r));opacity:0}}
+@media (max-width:1100px){.dg{grid-template-columns:repeat(3,minmax(0,1fr))}.mapc{grid-column:span 3}.fg2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.xh-g{grid-template-columns:1fr}.fod{max-width:560px}.mq-g{grid-template-columns:1fr}.mq-side{justify-items:start;text-align:left}.mq-r{grid-template-columns:1fr;gap:8px}.qg{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .xp h1{font-size:clamp(42px,12vw,58px)}.xh .hm{display:none}.xs{height:56px;padding-left:16px}.xs kbd{display:none}.xs input{font-size:15px}
+ .dg{grid-template-columns:minmax(0,1fr)}.mapc{grid-column:auto}.mapw{min-height:300px}.dc-im{height:200px}
+ .mq{padding:18px 16px;border-radius:22px}.mq-r .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.mq-r .chips::-webkit-scrollbar{display:none}.mq .chip2{flex:none}
+ .mq-side .btn{width:100%;justify-content:center}.mq-side{justify-items:stretch}
+ .rf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.rf::-webkit-scrollbar{display:none}.rf button{flex:none}
+ .fg2{grid-template-columns:minmax(0,1fr)}.qc{grid-template-columns:minmax(0,1fr)}.qc-im{min-height:180px}
+ .cta3{padding:18px}.cta3 .btn{width:100%;justify-content:center}
+ .xov{padding:0;place-items:end center}.xmd{width:100%;max-height:94svh;border-radius:26px 26px 0 0;transform:translateY(100%)}
+ .dr2{place-items:end stretch}.xds{width:100%;height:94svh;border-radius:26px 26px 0 0;transform:translateY(100%)}
+ .gd-im{height:220px}.gd-im h2{font-size:30px}.gd-b{padding:18px 16px 24px}.qf2{grid-template-columns:1fr}.ask-g{grid-template-columns:minmax(0,1fr)}
+ .qp-im{height:200px}.fr-im{height:200px}
+}
+
+.qf2 .visa .vhl{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:13.5px;font-weight:500;color:var(--red)}.qf2 .visa .vhl .ico{width:14px;height:14px;transition:transform .3s var(--ease)}.qf2 .visa .vhl:hover .ico{transform:translateX(3px)}
+
+</style>
+<!-- ===================== EXPLORE ===================== -->
+<main class="xp" data-sec id="top">
+ <section class="xh"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#" data-route="home">Home</a><svg class="ico"><use href="#i-chev"/></svg><span aria-current="page">Explore</span></nav>
+  <div class="xh-g">
+   <div>
+    <span class="chip o" style="animation:fd .8s .05s var(--ease) both">INTERACTIVE DISCOVERY<span class="hm"> · FROM ADDIS ABABA TO THE WORLD</span></span>
+    <h1><span class="ln"><span style="--dl:.1s">Explore destinations,</span></span><span class="ln"><span style="--dl:.22s">facts &amp; <em>discovery</em></span></span></h1>
+    <p class="lead">Destination guides written for Ethiopian travellers, sourced travel facts, a map of where we fly and quizzes to test yourself — then plan the trip.</p>
+    <form class="xs" id="xs" role="search" autocomplete="off"><svg class="ico"><use href="#i-search"/></svg><input id="xq" type="search" placeholder="Search a country, landmark or theme — e.g. Dubai, Lalibela, safari, Canton Fair" aria-label="Search Explore" aria-autocomplete="list" aria-controls="xsl"><kbd>/</kbd><ul class="xsl" id="xsl" role="listbox"></ul></form>
+    <div class="xq-chips" id="xqc"></div>
+   </div>
+   <article class="fod" id="fod" aria-live="polite"></article>
+  </div></div></section>
+
+ <section class="wrap" id="match"><div class="mq rv">
+  <div class="mq-h"><div><h2>Find your ideal getaway in 4 questions</h2><p>Tap your answers — the matches update as you go.</p></div><span class="mq-n" id="mqN"></span></div>
+  <div class="mq-g">
+   <div class="mq-rows" id="mqRows"></div>
+   <div class="mq-side"><button class="btn red mag" type="button" id="mqGo">See matched journeys<span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span></button><small id="mqS"></small></div>
+  </div>
+  <div class="mq-res" id="mqRes" hidden></div>
+ </div></section>
+
+ <section class="wrap xsec" id="regions">
+  <div class="sh rv"><div><span class="kick"><i></i>DESTINATION GUIDES</span><h2>Explore by region &amp; style</h2></div><div class="rf" id="rf" role="tablist" aria-label="Filter by region"></div></div>
+  <div class="dg" id="dg">
+   <article class="mapc rv" id="mapc"><header><h3>Where Four Winds flies from Addis Ababa</h3><p>Straight lines are the shortest routes — distances to scale.</p></header><div class="mapw" id="mapw"></div></article>
+  </div>
+ </section>
+
+ <section class="wrap xsec" id="facts">
+  <div class="sh rv"><div><span class="kick"><i></i>DID YOU KNOW?</span><h2>Travel facts &amp; insights</h2></div><div class="rf" id="ff" role="tablist" aria-label="Filter facts"></div></div>
+  <div class="fg2" id="fg2"></div><button class="pvt fmore" type="button" id="fmore"></button>
+ </section>
+
+ <section class="wrap xsec" id="quizzes">
+  <div class="sh rv"><div><span class="kick"><i></i>QUIZZES</span><h2>Test your travel know-how</h2></div><p class="sh-p">Two short quizzes. Your best score is kept on this device.</p></div>
+  <div class="qg" id="qg"></div>
+ </section>
+
+ <section class="wrap xsec"><a class="cta3 rv" href="#" data-route="plan"><span><b>Inspired to explore? Design your journey in about two minutes.</b><small>Six quick questions, honest matches and a tailor-made quote from our Addis Ababa team.</small></span><span class="btn red">Start the trip planner<span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span></span></a></section>
+</main>
+<div class="xov" id="xov" aria-hidden="true"><div class="xmd" id="xmd" role="dialog" aria-modal="true" aria-labelledby="xmT" tabindex="-1"></div></div>
+<div class="xov dr2" id="xdr" aria-hidden="true"><aside class="xds" id="xds" role="dialog" aria-modal="true" aria-labelledby="xdT" tabindex="-1"></aside></div>
+
+
+<!-- ===================== FOOTER ===================== -->
+<style>
+.ft{position:relative;overflow:hidden;background:var(--forest2);color:#efe8d6;padding:clamp(44px,5vw,64px) 0 26px}
+.ft-g{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:28px;position:relative;z-index:1}
+.ft h2{font-size:clamp(30px,3vw,42px);color:#f6f0e0;margin-bottom:24px;line-height:1.12}
+.sub{display:flex;gap:10px;flex-wrap:wrap;max-width:420px}.sub input{flex:1 1 200px;height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:16px var(--sans);outline:0;transition:border-color .3s}
+.sub input:focus{border-color:rgba(255,255,255,.55)}.sub input::placeholder{color:rgba(239,232,214,.55)}.sub input.bad{border-color:#f0788b;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sub .btn{background:#f6f0e0;color:#262a1d}.sub-msg{font-size:13.5px;min-height:20px;margin-top:10px;color:rgba(239,232,214,.8)}
+.ft h4{margin:6px 0 14px;font-size:15px;font-weight:600}.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.ft li a,.ft li{font-size:14.5px;color:rgba(239,232,214,.7);transition:color .25s}.ft li a:hover{color:#fff}
+.ft-b{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.12);margin-top:clamp(40px,7vw,110px);padding-top:20px;font-size:13.5px;color:rgba(239,232,214,.7);flex-wrap:wrap}
+.soc{display:flex;gap:6px}.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}.soc a:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}.soc svg{width:19px;height:19px;fill:currentColor}
+.wm{position:absolute;left:0;right:0;bottom:-.17em;font:600 clamp(110px,19vw,300px)/1 var(--serif);color:rgba(255,255,255,.045);white-space:nowrap;text-align:right;padding-right:2vw;pointer-events:none;will-change:transform}
+@media (max-width:900px){.ft-g{grid-template-columns:1fr 1fr}.ft-g>:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft" data-sec id="contact">
+ <div class="wm" id="wm">Four Winds</div>
+ <div class="wrap ft-g">
+  <div><h2>Where will the<br>winds take you?</h2>
+   <form class="sub" id="sub" novalidate><input type="email" id="subI" placeholder="Enter your email" aria-label="Email address"><button class="btn mag" type="submit">Subscribe<svg class="ico" style="width:16px"><use href="#i-right"/></svg></button></form>
+   <div class="sub-msg" id="subM" aria-live="polite"></div></div>
+  <div><h4>Journeys</h4><ul><li><a href="#departing">Departing soon</a></li><li><a href="#" data-route="explore">Explore the map</a></li><li><a href="#" data-route="canton">Canton Fair</a></li><li><a href="#" data-route="plan">Group trips</a></li></ul></div>
+  <div><h4>Support</h4><ul><li><a href="#steps">How it works</a></li><li><a href="#" data-route="visa">Visa Hub</a></li><li><a href="#" data-open="advisor">Talk to an advisor</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="#" data-soon>Terms of service</a></li><li><a href="#" data-soon>Privacy policy</a></li><li><a href="#" data-soon>Refund policy</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li>Addis Ababa, Ethiopia</li><li><a href="#" data-open="advisor">Send an enquiry</a></li></ul></div>
+ </div>
+ <div class="wrap ft-b">
+  <div class="soc">
+   <a href="#" data-soon aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
+   <a href="#" data-soon aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+   <a href="#" data-soon aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17.9 7.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.8 6.6 2.7 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6z" fill-rule="evenodd"/></svg></a>
+   <a href="#" data-soon aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.6 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.8l3.3-15.4c.3-1.3-.5-1.9-1.4-1.5zM8.4 14l9.5-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4z"/></svg></a>
+   <a href="#" data-soon aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+  </div>
+  <span>© 2026 Four Winds Travel &amp; Tour Company</span>
+ </div>
+</footer>
+
+<!-- ===================== OVERLAYS ===================== -->
+<style>
+.ov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(18,22,14,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.4s var(--ease)}
+.ov.on{opacity:1;visibility:visible}
+.md{position:relative;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:24px;background:var(--card2);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:translateY(30px) scale(.97);transition:transform .5s var(--ease)}
+.ov.on .md{transform:none}
+.md-h{position:relative;height:170px;overflow:hidden}.md-h img{width:100%;height:100%;object-fit:cover}.md-h::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,14,8,.7))}
+.md-h h3{position:absolute;z-index:1;left:24px;bottom:16px;right:60px;color:#fff;font:500 24px/1.2 var(--sans)}.md-h small{display:block;font-size:14px;opacity:.85;font-weight:400;margin-top:4px}
+.md-b{padding:22px 24px 24px}.md-b>p{margin:0 0 16px;color:var(--muted)}
+.x{position:absolute;z-index:3;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:#262a1d;display:grid;place-items:center;transition:transform .3s var(--ease)}.x:hover{transform:rotate(90deg)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
+.fl{display:grid;gap:6px;font-size:13.5px;color:var(--muted)}.fl input,.fl select{height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--sans);outline:0;width:100%}
+.fl input:focus,.fl select:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(84,95,42,.12)}
+.stepper{display:flex;align-items:center;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.stepper button{width:48px;height:100%;font-size:20px}.stepper b{flex:1;text-align:center;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0;padding-top:16px;border-top:1px dashed var(--line)}.tot b{font-size:22px;color:var(--red);font-variant-numeric:tabular-nums}
+.md .btn.red{width:100%;justify-content:center;height:52px}
+.done{text-align:center;padding:8px 0}.done svg.big{width:64px;height:64px;color:var(--olive);margin:0 auto 10px}.done svg.big *{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .9s var(--ease) forwards}.done svg.big path{animation-delay:.35s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done pre{text-align:left;white-space:pre-wrap;background:var(--bg2);padding:14px;border-radius:12px;font:14px/1.5 var(--sans);margin:14px 0}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.done .btn{width:auto!important}
+/* ===================== CONCIERGE SHEETS: customise this trip + ask a question ===================== */
+.cxo{padding:24px}
+.cx{position:relative;display:flex;flex-direction:column;width:min(1060px,100%);height:min(800px,calc(100svh - 48px));border-radius:28px;background:var(--card2);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 60px 120px -40px rgba(0,0,0,.6);overflow:hidden;transform:translateY(40px) scale(.96);opacity:.4;transition:transform .65s var(--ease),opacity .45s}
+.ov.on .cx{transform:translateY(var(--dy,0px));opacity:1}.cx.drag{transition:none}
+.cx.ask{width:min(720px,100%);height:auto;max-height:calc(100svh - 48px)}
+.cx [hidden]{display:none!important}.cx:focus{outline:0}
+.grab{display:none}
+.cx-hd{display:flex;align-items:center;gap:14px;padding:18px 18px 16px 22px;border-bottom:1px solid var(--line);flex:none}
+.cust .cx-hd{border:0;padding-bottom:8px}
+.cx-th{position:relative;flex:none}.cx-th img{display:block;width:56px;height:56px;border-radius:16px;object-fit:cover}
+.cx-th i{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;border:2.5px solid var(--card2)}.cx-th i .ico{width:13px;height:13px;stroke-width:2}
+.cx-hd h2{font:500 clamp(24px,2.2vw,30px)/1.1 var(--serif);margin:0;letter-spacing:-.01em}
+.cx-hd p{margin:5px 0 0;font-size:14px;color:var(--muted)}.cx-hd p b{color:var(--ink);font-weight:500}
+.cx-x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .45s var(--ease),background .3s,border-color .3s}.cx-x:hover{transform:rotate(90deg);background:var(--bg2);border-color:transparent}
+.cx-steps{display:flex;gap:10px;padding:6px 22px 16px;border-bottom:1px solid var(--line);flex:none}
+.cx-steps button{flex:1;display:grid;gap:9px;text-align:left;font-size:13px;color:var(--muted);transition:color .3s}
+.cx-steps i{position:relative;height:4px;border-radius:4px;background:light-dark(#e8e5dc,#343a2d);overflow:hidden}
+.cx-steps i::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.cx-steps .on i::after,.cx-steps .dn i::after{transform:none}.cx-steps .dn i::after{background:var(--ink);opacity:.75}
+.cx-steps .ss{display:none}.cx-steps .on{color:var(--ink);font-weight:500}.cx-steps .dn{color:var(--ink)}.cx-steps b{font-weight:inherit}
+.cx.fin .cx-steps{display:none}
+.cx-bd{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.cx.ask .cx-bd{grid-template-columns:minmax(0,1fr)}
+.cx-main{overflow:auto;padding:24px 28px 30px;overscroll-behavior:contain;scrollbar-width:thin}
+.cx-aside{border-left:1px solid var(--line);background:var(--bg2);padding:22px;overflow:auto;scrollbar-width:thin}
+.cx-ft{flex:none;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 24px;border-top:1px solid var(--line);background:var(--card2)}
+.cx-ft .hint{display:flex;align-items:center;gap:8px;margin:0 auto 0 0;font-size:13.5px;color:var(--muted)}.cx-ft .hint .ico{width:16px;height:16px;color:var(--red)}.cx-ft .hint.ok .ico{color:#1d7a3c}
+.cx-ft .btn{--bh:50px;padding:0 22px}.cx-ft .btn.red{background:var(--red);color:#fff;box-shadow:0 14px 26px -14px rgba(200,32,62,.8)}.cx-ft .btn.red:hover{background:var(--red2)}
+.cx-ft .btn.red.dim{opacity:.5;box-shadow:none}.cx-ft .btn .ico{width:17px;height:17px}
+/* panes */
+.pane{display:none}.pane.on{display:block;animation:pIn .5s var(--ease) both}.pane.on.back{animation-name:pInB}
+@keyframes pIn{from{opacity:0;transform:translateX(26px)}}@keyframes pInB{from{opacity:0;transform:translateX(-26px)}}
+.q{font:500 clamp(24px,2.3vw,30px)/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}.qs{margin:0 0 20px;color:var(--muted);font-size:15px}
+.lbl3{display:block;margin:20px 0 9px;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.fnote{margin:10px 0 0;font-size:13px;color:var(--muted)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{position:relative;display:grid;gap:5px;justify-items:start;align-content:start;padding:14px 14px 13px;border-radius:18px;border:1px solid var(--line);background:var(--card2);text-align:left;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s,background .3s}
+.ov.on .tile{animation:tIn .55s calc(var(--i)*45ms + .12s) var(--ease) both}@keyframes tIn{from{opacity:0;transform:translateY(12px)}}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:4px;background:var(--bg2);border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}.tile .ic .ico{width:19px;height:19px}
+.tile b{font-size:15px;font-weight:500}.tile small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.tile::after{content:"";position:absolute;right:11px;top:11px;width:20px;height:20px;border-radius:50%;border:1.5px solid light-dark(#d6d2c6,#454c3c);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.tile[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 4%,var(--card2));box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 11%,transparent)}
+.tile[aria-pressed=true] .ic{background:var(--red);border-color:var(--red);color:#fff}
+.tile[aria-pressed=true]::after{border-color:var(--red);transform:scale(1.05);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* detail panels */
+.dets{display:grid;gap:12px;margin-top:16px}.dets:empty{display:none}
+.det{padding:16px 18px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card2);animation:dIn .55s var(--ease) both;transform-origin:top center}
+@keyframes dIn{from{opacity:0;transform:translateY(-10px) scale(.98)}}.det.out{animation:dOut .28s var(--ease) forwards}@keyframes dOut{to{opacity:0;transform:scale(.97)}}
+.det-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:500;font-size:16px}
+.det-h .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--red);color:#fff}.det-h .ic .ico{width:16px;height:16px}
+.det-x{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background .3s,color .3s}.det-x:hover{background:var(--bg2);color:var(--red)}.det-x .ico{width:15px;height:15px}
+.det .lbl3:first-child{margin-top:0}.det>.seg+.g2,.det>.seg+div{margin-top:12px}
+.dempty{display:flex;align-items:center;gap:10px;margin-top:16px;padding:16px 18px;border-radius:18px;border:1.5px dashed light-dark(#dcd8cc,#3d4436);color:var(--muted);font-size:14.5px}.dempty .ico{color:var(--red)}
+/* floating-label fields */
+.fx{position:relative;display:block}
+.fx input,.fx textarea,.fx select{width:100%;height:58px;padding:24px 44px 8px 16px;border-radius:14px;border:1px solid light-dark(#dedad0,#3a4134);background:var(--card);color:var(--ink);font:16px var(--sans);outline:0;transition:border-color .25s,box-shadow .25s,background .25s;-webkit-appearance:none;appearance:none}
+.fx select{padding-right:30px;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") right 8px center/16px no-repeat}
+.fx textarea{height:auto;min-height:118px;padding-top:28px;resize:none;line-height:1.55;display:block}
+.fx input[type=date]{padding-right:14px}
+.fx span{position:absolute;left:17px;top:19px;font-size:16px;color:var(--muted);pointer-events:none;transform-origin:left top;transition:transform .28s var(--ease),color .28s}
+.fx input:focus+span,.fx input:not(:placeholder-shown)+span,.fx textarea:focus+span,.fx textarea:not(:placeholder-shown)+span,.fx.fix span{transform:translateY(-11px) scale(.76)}
+.fx :focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 8%,transparent)}
+.fx :focus+span{color:var(--ink)}
+.fx:hover :not(:focus){border-color:light-dark(#c9c4b6,#4b5342)}
+.fx .ok{position:absolute;right:15px;top:19px;width:20px;height:20px;color:#1d7a3c;opacity:0;transform:scale(.4);transition:opacity .3s,transform .45s var(--ease);pointer-events:none}
+.fx.good .ok{opacity:1;transform:none}.fx.bad .ok{opacity:0}
+.fx.bad input,.fx.bad textarea{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,32,62,.1);background:color-mix(in srgb,var(--red) 3%,var(--card))}
+.fx em{display:block;font-style:normal;font-size:12.5px;color:var(--red);margin:6px 2px 0}.fx em:empty{display:none}
+.fx .cnt{position:absolute;right:14px;bottom:10px;font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.fx.ta .ok{top:16px}
+.ph{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px}
+/* segmented control with sliding thumb */
+.seg{position:relative;display:inline-flex;max-width:100%;padding:4px;border-radius:999px;background:light-dark(#efede6,#252b20);isolation:isolate;overflow-x:auto;scrollbar-width:none;vertical-align:top}.seg::-webkit-scrollbar{display:none}
+.seg .th{position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--card2);box-shadow:0 1px 2px rgba(20,20,10,.08),0 6px 14px -6px rgba(20,20,10,.3);transition:transform .5s var(--ease),width .5s var(--ease)}
+.seg button{flex:none;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14.5px;color:var(--muted);white-space:nowrap;transition:color .3s}
+.seg button:hover{color:var(--ink)}.seg button[aria-checked=true]{color:var(--ink);font-weight:500}.seg .ico{width:16px;height:16px}
+.seg.full{display:flex}.seg.full button{flex:1 1 0}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{height:38px;padding:0 14px 0 11px;border-radius:999px;border:1px solid light-dark(#dedad0,#3a4134);display:inline-flex;align-items:center;gap:6px;font-size:14px;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.chip2:hover{border-color:var(--ink)}.chip2:active{transform:scale(.96)}.chip2 .ico{width:15px;height:15px;opacity:.7}
+.chip2[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card2)}.chip2[aria-pressed=true] .ico{opacity:1}
+/* steppers + switches */
+.ctr>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.ctr>div:first-child{padding-top:0}.ctr>div:last-child{border:0;padding-bottom:0}
+.ctr b{display:block;font-weight:500}.ctr small{font-size:13px;color:var(--muted)}
+.stp{display:flex;align-items:center;gap:6px}.stp button{width:40px;height:40px;border-radius:50%;border:1px solid light-dark(#dedad0,#3a4134);display:grid;place-items:center;font-size:20px;line-height:1;transition:border-color .3s,background .3s}.stp button:hover:not(:disabled){border-color:var(--ink);background:var(--bg2)}.stp button:disabled{opacity:.3;cursor:not-allowed}
+.stp output{min-width:30px;text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.lenrow{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}.lenl{font:500 22px var(--serif)}
+.sw{position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:15px;padding:6px 0}.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{position:relative;width:44px;height:26px;border-radius:999px;background:light-dark(#d9d5ca,#3d4436);transition:background .3s;flex:none}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .4s var(--ease)}
+.sw input:checked+i{background:var(--red)}.sw input:checked+i::after{transform:translateX(18px)}.sw input:focus-visible+i{outline:2px solid var(--red);outline-offset:3px}
+.cks{display:grid;margin-top:14px}
+/* budget */
+.bud{padding:16px 18px 18px;border-radius:20px;border:1px solid var(--line)}.bud .sw{padding:0}
+.bud-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bud-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:18px}.bud-v output{font:500 clamp(32px,3vw,42px)/1 var(--serif);font-variant-numeric:tabular-nums}.bud-v small{font-size:14px;color:var(--muted)}
+.rngw{position:relative;padding:20px 0 30px}
+.rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;border-radius:6px;outline:0;background:linear-gradient(var(--red),var(--red)) 0 0/var(--p,50%) 100% no-repeat,light-dark(#e6e3da,#3a4033)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--red);box-shadow:0 6px 14px -4px rgba(200,32,62,.55);cursor:grab;transition:transform .25s var(--ease)}
+.rng:active::-webkit-slider-thumb{transform:scale(1.15);cursor:grabbing}.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(200,32,62,.18)}
+.rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+.tick{position:absolute;top:32px;translate:-50% 0;display:grid;justify-items:center;font-size:11.5px;color:var(--muted);white-space:nowrap;pointer-events:none}.tick i{width:2px;height:9px;border-radius:2px;background:var(--ink);opacity:.45;margin-bottom:3px}
+.bud-m{display:flex;gap:8px;margin:0;font-size:14px;color:var(--muted)}.bud-m .ico{width:16px;height:16px;flex:none;margin-top:2px;color:var(--red)}
+/* summary card (aside) */
+.sumc{border-radius:22px;background:var(--card2);box-shadow:0 1px 2px rgba(20,20,10,.05),0 26px 50px -30px rgba(20,20,10,.4);overflow:hidden}
+.sm-im{position:relative;height:132px}.sm-im img{width:100%;height:100%;object-fit:cover}.sm-im::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,8,.25),rgba(10,12,8,.82))}
+.sm-im div{position:absolute;z-index:1;left:16px;right:16px;bottom:12px;color:#fff}.sm-im small{font-size:10.5px;font-weight:600;letter-spacing:.16em;opacity:.85}.sm-im b{display:block;font:500 25px/1.1 var(--serif);margin:3px 0 2px}.sm-im span{font-size:12.5px;opacity:.9}
+.sm-dep{padding:14px 16px 4px}.sm-dep span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.sm-dep select{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") right 10px center/16px no-repeat;color:var(--ink);padding:0 32px 0 12px;font:15px var(--sans);-webkit-appearance:none;appearance:none;cursor:pointer}
+.smdl{margin:0;padding:10px 16px 14px;display:grid;gap:9px}.smdl div{display:flex;justify-content:space-between;gap:12px;font-size:14px}.smdl dt{color:var(--muted)}.smdl dd{margin:0;font-weight:500;text-align:right}.smdl .est dd{color:var(--red)}
+.smdl dd.fl{animation:flash .7s var(--ease)}@keyframes flash{from{color:var(--red);transform:scale(1.06)}}
+.sm-cut{position:relative;border-top:2px dashed var(--line);margin:0 14px}.sm-cut::before,.sm-cut::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg2)}.sm-cut::before{left:-24px}.sm-cut::after{right:-24px}
+.sm-ch{padding:14px 16px 6px}.sm-ch>small{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--red)}
+.smul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:11px}.smul li{display:flex;gap:10px;align-items:flex-start;font-size:14px}.smul li .ico{width:16px;height:16px;color:var(--red);margin-top:2px}
+.smul b{display:block;font-weight:500}.smul small{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.smul li.nw{animation:fd .45s var(--ease) both}
+.sm-none{margin:10px 0 4px;font-size:13.5px;color:var(--muted)}
+.sm-note{display:flex;gap:8px;margin:0;padding:10px 16px 16px;font-size:12.5px;color:var(--muted)}.sm-note .ico{width:15px;height:15px;flex:none;color:#1d7a3c;margin-top:1px}
+.rev{display:none}
+/* ask: quick questions + instant answers */
+.qchip{border-color:transparent;background:var(--bg2)}.qchip:hover{border-color:var(--line)}.qchip .ico{color:var(--red);opacity:1}
+.kb:empty{display:none}.kb{margin-top:12px;padding:14px;border-radius:18px;background:light-dark(#f1f6ec,#1f261b);border:1px solid color-mix(in srgb,#1d7a3c 22%,transparent)}
+.kb-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600;color:light-dark(#1d7a3c,#6fcf8f)}.kb-h .ico{width:16px;height:16px}
+.kbc{padding:12px 14px;border-radius:14px;background:var(--card2);animation:fd .45s calc(var(--i)*90ms) var(--ease) both}.kbc+.kbc{margin-top:8px}
+.kbc b{display:block;font-weight:500}.kbc p{margin:4px 0 10px;font-size:14px;color:var(--muted)}
+.kb-a{display:flex;flex-wrap:wrap;gap:6px 18px}.kb-a button{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500}.kb-a .ico{width:15px;height:15px}
+.kb-a .yes{color:light-dark(#1d7a3c,#6fcf8f)}.kb-a .go{color:var(--ink)}.kb-a .go:hover{color:var(--red)}
+.sep{display:flex;align-items:center;gap:12px;margin:26px 0 14px;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.cx.ask .pane>.lbl3:first-child{margin-top:0}
+/* state toggles */
+.cx:not([data-via=Email]) .only-mail,.cx:not([data-via=Telegram]) .only-tg,.cx:not([data-via=Phone]) .only-call,.cx[data-dmode=flex] .only-fixed,.cx[data-dmode=fixed] .only-flex,.cx[data-bud="0"] .only-bud,.cx[data-lenx="0"] .only-lenx{display:none}
+.only-mail,.only-tg{margin-top:12px}
+/* done */
+.cx-done{max-width:540px;margin:0 auto;padding:18px 4px 8px;text-align:center;animation:fd .6s var(--ease) both}
+.cx-done .big{display:block;width:78px;height:78px;margin:0 auto 14px;fill:none;stroke:#1d7a3c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cx-done .big circle{stroke-dasharray:150;stroke-dashoffset:150;animation:draw 1s var(--ease) forwards}.cx-done .big path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .55s var(--ease) forwards}
+.cx-done h3{font:500 clamp(26px,2.6vw,34px)/1.15 var(--serif);margin:0 0 10px}.cx-done>p{margin:0 auto 18px;max-width:46ch;color:var(--muted)}
+.tkt{text-align:left;white-space:pre-wrap;margin:0;padding:18px 20px;border-radius:18px;background:var(--bg2);border:1.5px dashed light-dark(#dcd8cc,#3d4436);font:14px/1.6 var(--sans);max-height:250px;overflow:auto}
+.nxt{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left;counter-reset:n}
+.nxt li{padding:14px;border-radius:16px;border:1px solid var(--line);counter-increment:n;animation:fd .5s calc(.6s + var(--i)*.1s) var(--ease) both}
+.nxt li::before{content:counter(n);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:600;margin-bottom:8px}.nxt b{display:block;font-weight:500}.nxt span{font-size:13px;color:var(--muted)}
+.fq.hl{animation:hl 2.4s var(--ease)}@keyframes hl{0%,40%{box-shadow:0 0 0 3px var(--red)}}
+@media (max-width:980px){.cx-bd{grid-template-columns:minmax(0,1fr)}.cx-aside{display:none}.rev{display:block;margin-top:22px}
+ .rev .sumc{box-shadow:none;border:1px solid var(--line)}.rev .sm-im{height:96px}.rev .sm-cut::before,.rev .sm-cut::after{background:var(--card2);border:1px solid var(--line)}}
+@media (max-width:760px){
+ .cxo{padding:0;place-items:end center}
+ .cx,.cx.ask{width:100%;height:auto;max-height:94svh;border-radius:26px 26px 0 0;transform:translateY(100%);opacity:1}
+ .cx.cust{height:94svh}
+ .grab{display:block;flex:none;width:100%;height:22px;touch-action:none;cursor:grab;position:relative}.grab::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:light-dark(#d6d2c6,#454c3c)}
+ .cx-hd{padding:2px 14px 12px 16px;gap:12px;touch-action:none}.cust .cx-hd{padding-bottom:6px}
+ .cx-th img{width:44px;height:44px;border-radius:13px}.cx-th i{width:22px;height:22px;right:-5px;bottom:-5px}.cx-th i .ico{width:11px;height:11px}
+ .cx-hd h2{font-size:23px}.cx-hd p{font-size:13px;margin-top:3px}.cx-x{width:40px;height:40px}
+ .cx-steps{padding:4px 16px 12px;gap:8px}.cx-steps b{font-size:12.5px}.cx-steps .sl{display:none}.cx-steps .ss{display:inline}
+ .cx-main{padding:18px 16px 22px}
+ .q{font-size:24px}.qs{font-size:14.5px;margin-bottom:16px}
+ .tiles{gap:8px}.tile{justify-items:center;text-align:center;padding:12px 4px 10px;border-radius:16px;gap:3px}.tile small{display:none}.tile b{font-size:12.5px;line-height:1.2}
+ .tile .ic{width:36px;height:36px;border-radius:11px;margin-bottom:3px}.tile .ic .ico{width:17px;height:17px}.tile::after{right:6px;top:6px;width:16px;height:16px;background-size:10px}
+ .det{padding:14px 14px 16px;border-radius:18px}.g2{grid-template-columns:minmax(0,1fr)}
+ .seg button{height:38px;padding:0 11px;font-size:13.5px;gap:6px}.seg .ico{width:15px;height:15px}
+ .seg.ovf{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+ .cx-ft{flex-wrap:wrap;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+ .cx-ft .hint{order:-1;width:100%;font-size:12.5px}.cx-ft .hint:empty{display:none}.cx-ft .btn{flex:1;justify-content:center;--bh:50px;padding:0 14px}
+ .cx-ft .btn.ghost{flex:0 0 auto}
+ .nxt{grid-template-columns:minmax(0,1fr)}.nxt li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.nxt li::before{grid-row:1/3;margin:0}
+}
+@media (max-width:380px){.tile b{font-size:11.5px}.ph{grid-template-columns:100px minmax(0,1fr)}}
+
+/* story viewer */
+.sv-ov{background:rgba(10,12,8,.88)}
+.stv{position:relative;width:min(400px,100%);aspect-ratio:9/16;max-height:calc(100svh - 32px);border-radius:22px;overflow:hidden;background:#111;color:#fff;transform:scale(.92);transition:transform .5s var(--ease)}
+.ov.on .stv{transform:none}.stv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb2 6s linear both}@keyframes kb2{to{transform:scale(1.12)}}
+.stv::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 50%,rgba(0,0,0,.75))}
+.bars{position:absolute;z-index:2;left:12px;right:12px;top:12px;display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}.bars i b{display:block;height:100%;background:#fff;transform-origin:0;transform:scaleX(0)}
+.bars i.d b{transform:none}.bars i.a b{animation:fill 6s linear forwards}.stv.pause .bars i.a b{animation-play-state:paused}
+.stv-h{position:absolute;z-index:2;left:14px;top:26px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500}.stv-h svg{width:30px;height:30px}.stv-h small{opacity:.7;font-weight:400}
+.stv-b{position:absolute;z-index:2;left:20px;right:20px;bottom:24px}.stv-b h3{font-size:28px;margin-bottom:8px;color:#fff}.stv-b p{margin:0 0 16px;opacity:.92}
+.tapL,.tapR{position:absolute;z-index:1;top:0;bottom:0;width:35%}.tapL{left:0}.tapR{right:0}
+.stv .x{top:22px;background:rgba(255,255,255,.18);color:#fff}
+/* drawer */
+.dr{position:fixed;z-index:85;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card2);color:var(--ink);box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);transform:translateX(105%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.dr.on{transform:none}.dr header{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 12px}.dr h3{font-size:26px}.dr .x{position:static;background:var(--bg2);color:var(--ink)}
+.dr ul{list-style:none;margin:0;padding:8px 22px 22px;overflow:auto;display:grid;gap:12px}.dr li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);cursor:pointer;animation:fd .5s var(--ease) both}
+.dr li img{width:72px;height:60px;border-radius:10px;object-fit:cover}.dr li small{display:block;color:var(--muted)}.dr .empty{padding:20px 22px;color:var(--muted)}
+.toast{position:fixed;z-index:95;left:50%;bottom:24px;translate:-50% 0;visibility:hidden;padding:12px 18px;border-radius:14px;background:#262e1f;color:#f3eddc;font-size:14.5px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transform:translateY(calc(100% + 40px));transition:transform .5s var(--ease),visibility .5s;max-width:calc(100% - 32px)}
+.toast.on{transform:none;visibility:visible}
+</style>
+<div class="ov" id="ov" aria-hidden="true"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mdT" id="md"></div></div>
+<div class="ov sv-ov" id="sov" aria-hidden="true"><div class="stv" id="stv" role="dialog" aria-modal="true" aria-label="Stories"></div></div>
+<aside class="dr" id="dr" aria-label="Saved trips" aria-hidden="true"><header><h3>Saved trips</h3><button class="x" id="drX" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></header><ul id="drL"></ul></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const AR='<span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span>';
+/* Canton Fair: next spring session, Phase 1 (expected 15–19 April 2027, Guangzhou UTC+8) */
+const FAIR={year:2027,start:new Date('2027-04-15T09:00:00+08:00')};
+$$('.fyear').forEach(e=>e.textContent='Canton Fair '+FAIR.year);
+/* Paste the real addresses here; empty ones show a 'goes live soon' note */
+const two=n=>String(n).padStart(2,'0');
+/* Page routes — in the repo these become real routes (/, /journeys …) */
+const ROUTES={canton:'https://claude.ai/artifact/7hBKjNSyrhTUDHzHFE3Dvs',about:'https://claude.ai/artifact/VREuVss3zUv68jwP28tqAr',flights:'https://claude.ai/artifact/Gma1aMLXkaaYxEyUZPx7MK',home:'https://claude.ai/artifact/6xFZngSamw9suxjaet8bJH',journeys:'https://claude.ai/artifact/5XgUcq4Sj9iHeVawKnW5tM',detail:'https://claude.ai/artifact/GWStptkrTQbW41tAUwG7N8',book:'https://claude.ai/artifact/DYPfCLuPrs6VEqeJpiHm6G',plan:'https://claude.ai/artifact/XSeoFw9r3bzyY3Q5nRR1Mb',explore:'https://claude.ai/artifact/EciU7DNfMLhuGPfGZjWEYx',visa:'https://claude.ai/artifact/Nd569sLCwNTBoJNsrUDjqu'};
+const LINKS={appStore:'',googlePlay:'',telegram:'',instagram:'',tiktok:'',youtube:'',facebook:'',x:''};
+
+/* ---------- journeys data (edit freely; migrates to the CMS/API later) ---------- */
+const AREAS={me:'Middle East',eu:'Europe',ea:'East Africa',asia:'Asia & China',io:'Indian Ocean',et:'Ethiopia'};
+const STYLES={trade:['Trade fairs','i-badge'],city:['City breaks','i-bank'],beach:['Beach & islands','i-beach'],nature:['Safari & nature','i-binoc'],culture:['Culture & heritage','i-pillar']};
+/* inclusion catalogue: label, icon, colour */
+const INC={flight:['Flights','i-plane','#1e88e5'],flightR:['Return flights','i-plane','#1e88e5'],flightD:['Direct flights','i-plane','#1e88e5'],flightReg:['Regional flights','i-plane','#1e88e5'],flightDom:['Domestic flights','i-plane','#1e88e5'],airT:['Air ticket','i-plane','#1e88e5'],
+ hotel5:['5★ hotel','i-bed','#7e57c2'],hotel5b:['5★ + breakfast','i-bed','#7e57c2'],hotel5w:['5★ waterfront','i-bed','#7e57c2'],hotel4b:['4★ boutique','i-bed','#7e57c2'],hotel4biz:['4★ business','i-bed','#7e57c2'],
+ resort5:['5★ beachfront','i-beach','#00a5bd'],resort:['Beach resort','i-beach','#00a5bd'],lodgeT:['Tented lodge','i-leaf','#5f8f22'],ecolodge:['Eco-lodges','i-leaf','#5f8f22'],
+ visa:['Visa','i-pass','#e5394f'],visaT:['Tourist visa','i-pass','#e5394f'],visaC:['Chinese visa','i-pass','#e5394f'],visaA:['Visa help','i-pass','#e5394f'],
+ transfer:['Transfers','i-car','#f57c00'],transferG:['Guided transfers','i-car','#f57c00'],meals:['Meals','i-meal','#d99a00'],mealsAll:['All meals','i-meal','#d99a00'],breakfast:['Breakfast','i-meal','#d99a00'],
+ desert:['Desert safari','i-sun2','#ef6c00'],mosque:['Grand Mosque','i-pillar','#00897b'],tickets:['Louvre & Eiffel','i-ticket','#d81b60'],guide:['City guide','i-guide','#00a38a'],guides:['Expert guides','i-guide','#00a38a'],
+ drives:['Game drives','i-binoc','#5f8f22'],island:['Island tour','i-compass','#00a38a'],sentosa:['Sentosa Island','i-compass','#00a38a'],walk:['Heritage walk','i-pillar','#8d6e63'],unesco:['UNESCO sites','i-pillar','#8d6e63'],
+ badge:['Fair registration','i-badge','#546e7a'],interp:['Interpreters','i-chat','#3949ab'],spice:['Spice tour','i-compass','#00a38a']};
+const J=[
+ {id:'dubai',name:'Dubai & Middle East Escape',region:'Middle East · Dubai, Abu Dhabi & Desert Safari',area:'me',styles:['city'],nights:5,price:99999,basis:'Twin-sharing basis',code:'DXB',badge:['Popular','#c8203e'],
+  desc:'Five nights between Dubai’s skyline and the dunes, with a 5★ luxury hotel, a desert safari and the Grand Mosque in Abu Dhabi.',inc:['flight','hotel5','desert','mosque','visaA'],imgs:['j-dubai','feat-dubai','c-dubai']},
+ {id:'uae',name:'UAE Circuit',region:'Middle East · Abu Dhabi · Dubai · Ras Al Khaimah',area:'me',styles:['city','culture'],nights:null,price:117999,code:'AUH',dep:'2026-12-20',seats:24,
+  desc:'From the Sheikh Zayed Mosque to Burj Khalifa and the mountains of Ras Al Khaimah — a complete UAE circuit.',inc:['flightR','hotel5b','visaT'],imgs:['j-uae','dubai-big','s3']},
+ {id:'china',name:'Discover China',region:'Asia · Guangzhou, China',area:'asia',styles:['city','culture'],nights:7,price:178999,code:'CAN',dep:'2027-01-10',seats:20,
+  desc:'Seven nights in Guangzhou with a 5-star hotel, flights, visa and guided transfers — ideal for sightseeing and shopping.',inc:['flight','hotel5','visaC','transferG'],imgs:['j-china','canton','t-canton']},
+ {id:'mauritius',name:'Mauritius Getaway',region:'Indian Ocean · Mauritius',area:'io',styles:['beach'],nights:5,price:null,code:'MRU',dep:'2026-12-08',seats:16,
+  desc:'A five-night island escape with 5-star beachfront accommodation, meals and a guided island tour.',inc:['airT','resort5','meals','island'],imgs:['j-mauritius','s4']},
+ {id:'paris',name:'Paris & Western Europe',region:'Europe · Paris Essentials & Seine River',area:'eu',styles:['city','culture'],nights:4,price:78995,basis:'Twin-sharing basis',code:'CDG',badge:['Cultural tour','#6d4c41'],
+  desc:'Four nights in Paris with a boutique hotel, entry to the Louvre and the Eiffel Tower, and a city guide by the Seine.',inc:['flightD','hotel4b','tickets','guide'],imgs:['j-paris','c-paris','t-paris']},
+ {id:'safari',name:'East Africa Safari',region:'East Africa · Kenya, Tanzania & Savannah',area:'ea',styles:['nature'],nights:5,price:null,basis:'Tailored group rates',code:'NBO',badge:['Wildlife & nature','#5f7f22'],
+  desc:'Game drives across the Kenyan and Tanzanian savannah, with regional flights, a luxury tented lodge and all meals.',inc:['flightReg','lodgeT','drives','mealsAll'],imgs:['j-safari','c-safari','t-safari']},
+ {id:'singapore',name:'Singapore & Marina Bay',region:'Asia · Marina Bay, Sentosa & City Exploration',area:'asia',styles:['city','beach'],nights:5,price:85000,basis:'Twin-sharing basis',code:'SIN',badge:['City escape','#1565c0'],
+  desc:'Marina Bay views from a 5★ waterfront stay, a day on Sentosa Island and a cultural heritage walk.',inc:['flight','hotel5w','sentosa','walk'],imgs:['j-singapore','c-singapore']},
+ {id:'lalibela',name:'Lalibela & Simien Highlands',region:'Ethiopia · Historical Route & Trekking',area:'et',styles:['culture','nature'],nights:6,price:48500,basis:'All-inclusive domestic',code:'LLI',badge:['Domestic heritage','#8d6e63'],
+  desc:'Rock-hewn churches and the high Simien escarpment, with domestic flights, eco-lodges and local expert guides.',inc:['flightDom','ecolodge','guides','unesco'],imgs:['j-lalibela']},
+ {id:'canton',name:'Canton Fair Business Package',region:'China · Guangzhou Trade Fair Expo',area:'asia',styles:['trade'],nights:7,price:145000,basis:'Group business rates',code:'CAN',event:'2027-04-15',badge:['Trade fair','#37474f'],
+  desc:'Seven nights in Guangzhou for Phase 1 of the Canton Fair, with fair registration help, a business hotel and interpreters available.',inc:['flight','badge','hotel4biz','interp'],imgs:['j-canton','canton','s1']},
+ {id:'zanzibar',name:'Zanzibar Island Escape',region:'East Africa · Zanzibar, Tanzania',area:'ea',styles:['beach'],nights:null,price:null,code:'ZNZ',
+  desc:'Turquoise water, Stone Town and the spice farms — priced on request for your dates and group size.',inc:['flight','resort','transfer','breakfast','spice'],imgs:['hero2-m','s4']}];
+const COVER={dubai:'feat-dubai',uae:'dubai-big',china:'j-china',mauritius:'j-mauritius',paris:'c-paris',safari:'c-safari',singapore:'c-singapore',lalibela:'j-lalibela',canton:'canton',zanzibar:'hero2-m'};
+const T=Object.fromEntries(J.map(j=>[j.id,{...j,img:`img/${j.imgs[0]}.webp`}]));
+const INCS=Object.fromEntries(J.map(j=>[j.id,j.inc]));
+const chipOf=t=>t.nights?t.nights+' Nights':'Flexible';
+function incHTML(id,cls=''){return `<ul class="inc ${cls}" aria-label="What's included">${(INCS[id]||[]).slice(0,5).map((k,i)=>{const [l,ic,c]=INC[k];return `<li style="--c:${c};--i:${i}" title="${l}"><span class="ic"><svg><use href="#${ic}"/></svg></span><small>${l}</small></li>`}).join('')}</ul>`}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'],MS=MONTHS.map(m=>m.slice(0,3));
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const daysTo=d=>Math.round((d-TODAY)/864e5);
+function depOf(j){if(j.event){const d=pd(j.event);return daysTo(d)>=0?{d,ev:true}:null}if(!j.dep)return null;const d=pd(j.dep);return daysTo(d)>=0?{d}:null}
+function depTxt(j){const o=depOf(j);if(!o)return {t:'Flexible dates · on request',s:''};const n=daysTo(o.d),dm=`${o.d.getDate()} ${MS[o.d.getMonth()]}`;
+ if(o.ev)return {t:`Fair opens ${dm} ${o.d.getFullYear()}`,s:`in ${n} days`};return {t:n===0?'Departs today':`${dm} departure`,s:n===0?'':n===1?'tomorrow':`in ${n} days`}}
+const priceTxt=j=>j.price?fmt(j.price)+' Br':'On request';
+const img=n=>`img/${n}.webp`;
+const FOCUS={'j-canton':'74% 50%','j-singapore':'60% 50%','j-dubai':'45% 50%'};const fo=n=>FOCUS[n]?` style="object-position:${FOCUS[n]}"`:'';
+
+/* ---------- saved (per-viewer) ---------- */
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('fw-saved')||'[]'))}catch(e){}
+const persist=()=>{try{localStorage.setItem('fw-saved',JSON.stringify([...saved]))}catch(e){}};
+function syncHearts(){$$('[data-like]').forEach(b=>b.setAttribute('aria-pressed',saved.has(b.dataset.like)));const c=$('#savedCount');c.textContent=saved.size;c.classList.toggle('on',saved.size>0);const bs=$('#bellSaved');if(bs)bs.textContent=saved.size?`${saved.size} trip${saved.size>1?'s':''} saved`:'Tap a heart on any trip to keep it';renderDrawer()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.like;
+ saved.has(id)?saved.delete(id):saved.add(id);persist();syncHearts();toast(saved.has(id)?`Saved ${T[id]?T[id].name:'trip'} ♥`:'Removed from saved')},true);
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+$$('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('This link goes live with the full site.')}));
+
+/* ---------- language ---------- */
+const LANG={en:{greet:'Hello, Explorer',sub:'Ready for your next adventure from Addis Ababa?',home:'Home',journeys:'Journeys',plan:'Plan a trip',explore:'Explore',visa:'Visa',about:'About',book:'Book a flight',find:'Find journeys',srch:'Search journeys...'},
+ am:{greet:'ሰላም፣ ተጓዥ',sub:'ከአዲስ አበባ ለሚቀጥለው ጀብዱዎ ዝግጁ ነዎት?',home:'መነሻ',journeys:'ጉዞዎች',plan:'ጉዞ ያቅዱ',explore:'ያስሱ',visa:'ቪዛ',about:'ስለ እኛ',book:'በረራ ይያዙ',find:'ጉዞዎችን ይፈልጉ',srch:'ጉዞዎችን ይፈልጉ...'}};
+let lang='en';
+function setLang(l){lang=l;const d=LANG[l];document.documentElement.lang=l;$$('[data-t]').forEach(e=>{if(d[e.dataset.t])e.textContent=d[e.dataset.t]});$('#qsi').placeholder=d.srch;
+ $('#lang').innerHTML=l==='en'?'<b>EN</b> <span>/ አማ</span>':'<span>EN /</span> <b>አማ</b>';requestAnimationFrame(placeInd)}
+$('#lang').addEventListener('click',()=>{setLang(lang==='en'?'am':'en');toast(lang==='am'?'አማርኛ — key sections translated':'English')});
+
+/* ---------- nav: scroll state, progress, spy indicator, bell, search ---------- */
+const nav=$('#nav'),ind=$('#ind');let lastY=0,cur='explore';
+function placeInd(){const a=$(`.links [data-spy="${cur}"]`);if(!a||!ind)return;const r=a.getBoundingClientRect(),p=a.closest('.links').getBoundingClientRect();ind.style.left=(r.left-p.left)+'px';ind.style.width=r.width+'px'}
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const map={results:'departing',contact:'about'};cur=map[e.target.id]||cur;placeInd()}})},{rootMargin:'-45% 0px -50% 0px'});
+$$('[data-sec]').forEach(s=>spy.observe(s));addEventListener('resize',placeInd);setTimeout(placeInd,300);
+$('#burger').addEventListener('click',e=>{const m=$('#mnav'),o=!m.classList.contains('open');m.classList.toggle('open',o);e.currentTarget.setAttribute('aria-expanded',o)});
+$$('#mnav a').forEach(a=>a.addEventListener('click',()=>$('#mnav').classList.remove('open')));
+$('#navSearch').addEventListener('click',e=>{e.stopPropagation();const o=nav.classList.toggle('srch');if(o)setTimeout(()=>$('#qsi').focus(),60)});
+document.addEventListener('click',e=>{if(!e.target.closest('#qs,#navSearch'))nav.classList.remove('srch')});
+const bell=$('#bell'),bm=$('#bellMenu');
+bell.addEventListener('click',e=>{e.stopPropagation();const o=bm.classList.toggle('on');bell.setAttribute('aria-expanded',o);bell.classList.add('read')});
+document.addEventListener('click',e=>{if(!e.target.closest('#bellMenu,#bell')){bm.classList.remove('on');bell.setAttribute('aria-expanded',false)}});
+setTimeout(()=>{bell.classList.add('ringing');setTimeout(()=>bell.classList.remove('ringing'),1100)},2800);
+bm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bm.classList.remove('on');if(b.dataset.go)go(b.dataset.go);if(b.dataset.up)openTrip('dubai',{pax:2,month:10});if(b.dataset.saved)openDr()});
+$$('[data-go]').forEach(b=>{if(!b.closest('#bellMenu'))b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(b.dataset.go)})});
+
+/* ---------- scroll-linked motion ---------- */
+const wm=$('#wm'),FINE=matchMedia('(pointer:fine)').matches;
+function frame(){const y=scrollY,h=innerHeight;
+ $('#prog').style.setProperty('--p',Math.min(1,y/(document.documentElement.scrollHeight-h)));
+ nav.classList.toggle('solid',y>8);nav.classList.toggle('hide',y>h&&y>lastY+2&&!$('#mnav').classList.contains('open')&&!nav.classList.contains('srch')&&!bm.classList.contains('on'));if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+ if(!RM){const fb=wm.parentElement.getBoundingClientRect();if(fb.top<h)wm.style.transform=`translateX(${(fb.top-h)*.15}px)`}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ---------- reveal + counters ---------- */
+function count(el){const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now(),d=1600;if(RM){el.textContent=to+suf;return}
+ (function st(t){const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=v+suf;if(k<1)requestAnimationFrame(st)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');$$('[data-count]',t).forEach(count);if(t.dataset.count)count(t);io.unobserve(t)}),{threshold:.18});
+$$('.rv,#jStats').forEach(e=>io.observe(e));
+
+/* ---------- magnetic + ripple ---------- */
+if(matchMedia('(pointer:fine)').matches&&!RM)document.addEventListener('pointermove',e=>{const b=e.target.closest('.mag');$$('.mag.m').forEach(x=>{if(x!==b){x.classList.remove('m');x.style.transform=''}});
+ if(!b)return;const r=b.getBoundingClientRect();b.classList.add('m');b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,i=document.createElement('span');i.className='rip';
+ i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(i);setTimeout(()=>i.remove(),700)});
+
+/* ---------- quick search ---------- */
+const DEST=J.map(j=>({k:j.id,n:j.name,s:j.region,img:img(j.imgs[0])}));
+const qi=$('#qsi'),sg=$('#sugg');let si=-1,sres=[];
+function showS(){const q=qi.value.trim().toLowerCase();sres=DEST.filter(d=>!q||(d.n+' '+d.s).toLowerCase().includes(q)).slice(0,6);si=-1;
+ sg.innerHTML=sres.length?sres.map((d,i)=>`<li role="option" id="sg${i}" data-i="${i}"><img src="${d.img}" alt=""><div>${esc(d.n)}<small>${esc(d.s)}</small></div></li>`).join(''):'<li>No match — try the 60s planner</li>';sg.classList.add('on');const qr=$('#qs').getBoundingClientRect();sg.classList.toggle('up',innerHeight-qr.bottom<330&&qr.top>330)}
+function pickD(d){sg.classList.remove('on');qi.value='';nav.classList.remove('srch');if(d.k==='uae')scrollTo({top:0,behavior:RM?'auto':'smooth'});else location.href=ROUTES.journeys}
+qi.addEventListener('focus',showS);qi.addEventListener('input',showS);
+qi.addEventListener('keydown',e=>{if(!sg.classList.contains('on')||!sres.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+sres.length)%sres.length;$$('li',sg).forEach((l,i)=>l.setAttribute('aria-selected',i===si));qi.setAttribute('aria-activedescendant','sg'+si)}else if(e.key==='Escape')sg.classList.remove('on')});
+sg.addEventListener('pointerdown',e=>{const l=e.target.closest('li[data-i]');if(l){e.preventDefault();pickD(sres[+l.dataset.i])}});
+qi.addEventListener('blur',()=>setTimeout(()=>sg.classList.remove('on'),150));
+$('#qs').addEventListener('submit',e=>{e.preventDefault();if(si>=0&&sres[si])return pickD(sres[si]);showS();if(sres.length&&qi.value.trim())pickD(sres[0]);else{location.href=ROUTES.journeys}});
+function go(sel){const el=$(sel);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'});else location.href=sel==='#visa'&&ROUTES.visa?ROUTES.visa+'?go=visa':ROUTES.home+sel}
+
+/* ---------- footer subscribe ---------- */
+$('#sub').addEventListener('submit',e=>{e.preventDefault();const i=$('#subI'),v=i.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#subM').textContent='Please enter a valid email address.';return}
+ i.classList.remove('bad');$('#subM').textContent=`Thanks — ${v} is noted. Newsletter sign-ups open when the site launches.`;i.value=''});
+
+/* ---------- overlays ---------- */
+let lastF;function openOv(o){lastF=document.activeElement;o.classList.add('on');o.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('button,input,select',o)?.focus({preventScroll:true}),60)}
+function closeOv(){md.classList.remove('wide');$$('.ov.on').forEach(o=>{o.classList.remove('on');o.setAttribute('aria-hidden','true')});$('#dr').classList.remove('on');document.body.style.overflow='';stv.innerHTML='';lastF?.focus?.({preventScroll:true})}
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOv()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOv();if($('#sov').classList.contains('on')){if(e.key==='ArrowRight')story(sIdx+1);if(e.key==='ArrowLeft')story(sIdx-1)}});
+const md=$('#md'),MON=MONTHS,stv=$('#stv');
+function openTrip(id,o={}){const t=T[id];if(!t)return;let pax=o.pax||2;
+ md.innerHTML=`<div class="md-h"><img src="${t.img}" alt=""><h3 id="mdT">${esc(t.name)}<small>${esc(t.region)} · ${esc(chipOf(t))}</small></h3></div><button class="x" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+ <form class="md-b" id="mf"><p>Pick your month and travellers — we'll send a written quote with everything included.</p>${incHTML(t.id,'md-inc')}
+ <div class="fg"><label class="fl">Travel month<select name="month">${MON.map((m,i)=>`<option ${i===(o.month??TODAY.getMonth())?'selected':''}>${m} ${i>=new Date().getMonth()?new Date().getFullYear():new Date().getFullYear()+1}</option>`).join('')}</select></label>
+ <div class="fl">Travellers<div class="stepper"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><b id="pax">${pax}</b><button type="button" data-d="1" aria-label="More travellers">+</button></div></div>
+ <label class="fl">Full name<input name="name" required autocomplete="name"></label><label class="fl">Phone<input name="phone" required type="tel" autocomplete="tel" placeholder="+251"></label></div>
+ <div class="tot"><span>Estimated total</span><b id="tot"></b></div><button class="btn red" type="submit">Request this trip${AR}</button></form>`;
+ const upd=()=>{$('#pax',md).textContent=pax;$('#tot',md).textContent=t.price?fmt(t.price*pax)+' Br':'Quoted on request'};upd();
+ $$('[data-d]',md).forEach(b=>b.onclick=()=>{pax=Math.max(1,Math.min(20,pax+ +b.dataset.d));upd();$('#tot',md).animate([{transform:'scale(1.12)'},{transform:'none'}],300)});
+ bindForm(()=>`Trip: ${t.name} (${t.region})\nMonth: ${md.querySelector('select').value}\nTravellers: ${pax}\nEstimate: ${t.price?fmt(t.price*pax)+' Br':'on request'}`);openOv($('#ov'))}
+function openForm(kind,topic){const F={flight:{h:'Book a flight',s:'From Addis Ababa (ADD)',img:'img/h1.webp'},visa:{h:'Visa assistance',s:'Tell us where you are going',img:'img/h2.webp'},advisor:{h:'Talk to an advisor',s:topic||'A real person replies, not a bot',img:'img/team.webp'}}[kind];
+ md.innerHTML=`<div class="md-h"><img src="${F.img}" alt=""><h3 id="mdT">${F.h}<small>${esc(F.s)}</small></h3></div><button class="x" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+ <form class="md-b" id="mf"><div class="fg">${kind==='flight'?`<label class="fl">From<input name="from" value="Addis Ababa (ADD)"></label><label class="fl">To<input name="to" required list="dl" placeholder="City or airport"></label><label class="fl">Departure<input name="date" type="date" required></label><label class="fl">Return<input name="ret" type="date"></label>`:
+ kind==='visa'?`<label class="fl w">Destination country<input name="country" required value="${esc(kind==='visa'&&topic||'')}" placeholder="e.g. UAE, France, China"></label><label class="fl">Travel month<select name="month">${MON.map(m=>`<option>${m}</option>`).join('')}</select></label><label class="fl">Passport holders<input name="pax" type="number" min="1" value="1"></label>`:
+ `<label class="fl w">I need help with<input name="topic" value="${esc(topic||'')}" placeholder="Hotels, transfers, a custom trip…"></label>`}
+ <label class="fl">Full name<input name="name" required autocomplete="name"></label><label class="fl">Phone<input name="phone" required type="tel" placeholder="+251" autocomplete="tel"></label></div>
+ <datalist id="dl">${J.map(t=>`<option value="${esc(t.name.split(' /')[0])}">`).join('')}<option value="Istanbul"><option value="Nairobi"></datalist>
+ <div style="height:18px"></div><button class="btn red" type="submit">${kind==='flight'?'Search fares':'Send request'}${AR}</button></form>`;
+ const fd=md.querySelector('[name=date]');if(fd){const d=new Date();d.setDate(d.getDate()+14);fd.value=`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`}
+ bindForm(()=>[...new FormData($('#mf',md))].filter(([,v])=>v).map(([k,v])=>`${k[0].toUpperCase()+k.slice(1)}: ${v}`).join('\n'));openOv($('#ov'))}
+function bindForm(sum){$('.x',md).onclick=closeOv;const f=$('#mf',md);f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const txt=`Four Winds request\n${sum()}\nName: ${f.name.value}\nPhone: ${f.phone.value}`;
+ f.outerHTML=`<div class="md-b done"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7 5.3-5.5"/></svg><h3 style="font-size:26px">Your request is ready</h3>
+ <p style="color:var(--muted);margin:8px 0 0">This preview isn't connected to the booking inbox yet, so nothing has been sent. Copy the details below to share with a Four Winds advisor.</p><pre>${esc(txt)}</pre>
+ <div class="row"><button class="btn red" id="cp"><svg class="ico"><use href="#i-copy"/></svg>Copy details</button><button class="btn ghost" id="cl">Done</button></div></div>`;
+ $('#cp',md).onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.currentTarget.lastChild.textContent='Copied';toast('Request copied')}catch(err){toast('Copy is blocked here — select the text instead')}};$('#cl',md).onclick=closeOv})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openForm(b.dataset.open)}});
+
+/* ---------- saved drawer ---------- */
+function renderDrawer(){const L=$('#drL'),items=[...saved].filter(id=>T[id]);L.innerHTML=items.length?items.map(id=>`<li data-id="${id}"><img src="${T[id].img}" alt=""><div><b>${esc(T[id].name)}</b><small>${esc(T[id].region)}</small></div></li>`).join(''):'<p class="empty">Tap the heart on any trip to keep it here.</p>'}
+const openDr=e=>{e&&e.preventDefault();$('#mnav').classList.remove('open');renderDrawer();$('#dr').classList.add('on');$('#dr').setAttribute('aria-hidden','false')};$('#navSaved').addEventListener('click',openDr);$('#mSaved').addEventListener('click',openDr);$('#drX').addEventListener('click',closeOv);
+$('#drL').addEventListener('click',e=>{const l=e.target.closest('li');if(l){closeOv();openTrip(l.dataset.id)}});
+const mxy=(lat,lon)=>[118+(lon-38.7)*1.61,144-(lat-9)*1.65];
+/* ---------- discovery data: destinations, facts, quizzes, match scoring (shared by Plan a trip and Explore; in the repo this comes from the CMS/API) ---------- */
+const COV={dubai:'feat-dubai',uae:'j-uae',china:'j-china',mauritius:'j-mauritius',paris:'c-paris',safari:'p-safari2',singapore:'c-singapore',lalibela:'p-lal',canton:'j-canton',zanzibar:'hero2-m'};
+const JLINK=id=>id==='uae'?ROUTES.detail:ROUTES.journeys;
+/* destinations: distance is the great-circle distance from Addis Ababa (computed); visa lines checked December 2026 */
+const DSTS=[
+ {id:'uae',name:'Dubai & UAE',area:'me',img:'feat-dubai',city:'dubai',chip:'5–7 nights · City & culture',styles:['city','culture','honey'],
+  blurb:'Souks and skylines, a desert safari and the Sheikh Zayed Grand Mosque — the closest big-city escape from Addis.',
+  point:'One hour ahead of Addis Ababa — almost no jet lag.',tz:'+1 h (UTC+4)',cur:'UAE dirham (AED)',best:'November – March, the cooler months',
+  visa:'Visa needed before travel — we arrange it with your package',journeys:['dubai','uae']},
+ {id:'ethiopia',name:'Lalibela & Simien',area:'et',img:'p-lal',city:'lalibela',chip:'6 nights · Heritage & trekking',styles:['culture','nature'],
+  blurb:'Walk among churches carved down into the rock, then up to the cliffs of the Simien Mountains.',
+  point:'A UNESCO World Heritage Site, reached by a short domestic flight.',tz:'Same time zone',cur:'Ethiopian birr (ETB)',best:'October – March, the dry season',
+  visa:'No visa — a domestic trip',journeys:['lalibela']},
+ {id:'europe',name:'Paris & Europe',area:'eu',img:'c-paris',city:'paris',chip:'4 nights · Art & architecture',styles:['city','culture','honey'],
+  blurb:'Museums, the Seine and the Eiffel Tower, with a boutique hotel in the middle of it all.',
+  point:'Schengen visa guidance from the Four Winds visa team.',tz:'−2 h in winter, −1 h in summer',cur:'Euro (EUR)',best:'April – June and September – October',
+  visa:'Schengen visa needed before travel — apply early',journeys:['paris']},
+ {id:'eastafrica',name:'East Africa Safari',area:'ea',img:'p-safari2',city:'nairobi',chip:'5 nights · Wilderness & wildlife',styles:['nature'],
+  blurb:'Game drives across the Kenyan and Tanzanian savannah, with a tented lodge and all meals.',
+  point:'Same time zone as Addis Ababa — no jet lag.',tz:'Same time zone',cur:'Kenyan shilling (KES) · Tanzanian shilling (TZS)',best:'July – October for the migration',
+  visa:'Kenya: no visa or eTA for up to 90 days · Tanzania: e-Visa before travel',journeys:['safari']},
+ {id:'asia',name:'Singapore & Canton Fair',area:'asia',img:'c-singapore',city:'singapore',chip:'5–7 nights · Trade & modernity',styles:['city','trade'],
+  blurb:'Marina Bay and Sentosa — or China’s biggest trade fair in Guangzhou, with registration help and interpreters.',
+  point:'Canton Fair packages include fair registration help.',tz:'+5 h (UTC+8)',cur:'Singapore dollar (SGD) · Chinese yuan (CNY)',best:'Canton Fair: April and October sessions',
+  visa:'Singapore: visa-free up to 30 days, plus the SG Arrival Card · China: visa before travel',journeys:['singapore','canton','china']},
+ {id:'islands',name:'Mauritius & Zanzibar',area:'io',img:'j-mauritius',city:'mauritius',chip:'5 nights · Beach & islands',styles:['beach','honey'],
+  blurb:'Turquoise lagoons, beachfront resorts and Stone Town’s spice-scented lanes.',
+  point:'Mauritius gives Ethiopian passports a visa on arrival.',tz:'Mauritius +1 h · Zanzibar same time zone',cur:'Mauritian rupee (MUR) · Tanzanian shilling (TZS)',best:'Mauritius May – December · Zanzibar June – October',
+  visa:'Mauritius: visa on arrival · Zanzibar: Tanzanian visa and local travel insurance',journeys:['mauritius','zanzibar']}];
+const DESTI=Object.fromEntries(DSTS.map(d=>[d.id,d]));
+/* facts: each is sourced; "Reviewed by Four Winds" means our team checked it against the source */
+const FACTS=[
+ {id:'lalibela-churches',dest:'ethiopia',cat:'Heritage',ic:'i-pillar',img:'p-lal',title:'Lalibela’s churches were carved down into solid rock',
+  short:'Eleven medieval churches were cut from the living rock in the 13th century — and they are still used for worship.',
+  body:'The eleven churches of Lalibela were hewn downwards out of monolithic blocks of rock in the 13th century, conceived as a “New Jerusalem”. UNESCO listed them as a World Heritage Site in 1978, and they remain a place of pilgrimage and devotion today.',
+  src:['UNESCO World Heritage Centre','https://whc.unesco.org/en/list/18/'],j:'lalibela'},
+ {id:'simien-walia',dest:'ethiopia',cat:'Nature',ic:'i-leaf',img:'p-lal',title:'The Walia ibex lives nowhere else on Earth',
+  short:'This wild mountain goat is found only in the Simien Mountains, alongside gelada and the Ethiopian wolf.',
+  body:'The Simien Mountains were inscribed as a UNESCO World Heritage Site in 1978. The park protects the Walia ibex, a wild mountain goat found nowhere else in the world, as well as the gelada and the Ethiopian wolf.',
+  src:['UNESCO World Heritage Centre','https://whc.unesco.org/en/list/9/'],j:'lalibela'},
+ {id:'ethiopian-calendar',dest:'ethiopia',cat:'Culture',ic:'i-cal',img:'p-when',title:'Ethiopia’s year has 13 months',
+  short:'Twelve months of 30 days, then Pagume — a short month of five or six days.',
+  body:'The Ethiopian calendar has twelve months of 30 days each, followed by Pagume, a thirteenth month of five days (six in a leap year). New Year, Enkutatash, usually falls on 11 September, and the Ethiopian year runs about seven to eight years behind the Gregorian one.',
+  src:['Wikipedia — Ethiopian calendar','https://en.wikipedia.org/wiki/Ethiopian_calendar'],j:'lalibela'},
+ {id:'coffee-origin',dest:'ethiopia',cat:'Culture',ic:'i-leaf',img:'p-who',title:'Arabica coffee comes from Ethiopia',
+  short:'The coffee plant behind most of the world’s coffee is native to the forests of southwestern Ethiopia.',
+  body:'Coffea arabica — the species behind most of the coffee drunk worldwide — is native to the highland forests of southwestern Ethiopia. The coffee ceremony, with fresh roasting and three rounds of cups, is still part of everyday hospitality.',
+  src:['Wikipedia — Coffea arabica','https://en.wikipedia.org/wiki/Coffea_arabica'],j:'lalibela'},
+ {id:'canton-1957',dest:'asia',cat:'Events',ic:'i-badge',img:'j-canton',title:'The Canton Fair has run in Guangzhou since 1957',
+  short:'China’s oldest and largest trade fair meets twice a year, in three phases each spring and autumn.',
+  body:'The China Import and Export Fair — the Canton Fair — was first held in the spring of 1957 in Guangzhou. It now runs every spring and autumn, each session split into three product-focused phases. The spring session usually opens in mid-April.',
+  src:['China Import and Export Fair','https://www.cantonfair.org.cn/'],j:'canton'},
+ {id:'singapore-arrival',dest:'asia',cat:'Practical',ic:'i-pass',img:'c-singapore',title:'Singapore asks every visitor for an arrival card',
+  short:'Submit the SG Arrival Card online before you land — it’s free on the official ICA site.',
+  body:'Singapore requires visitors to submit the SG Arrival Card online before arriving, through the Immigration & Checkpoints Authority. Use the official site — it is free there — and keep your passport valid for at least six months.',
+  src:['Immigration & Checkpoints Authority, Singapore','https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card'],j:'singapore'},
+ {id:'burj-828',dest:'uae',cat:'Landmarks',ic:'i-bank',img:'feat-dubai',title:'Burj Khalifa stands 828 metres tall',
+  short:'The world’s tallest building since it opened in 2010 — taller than two Eiffel Towers stacked.',
+  body:'At 828 metres, Burj Khalifa in Dubai has been the tallest building in the world since it opened in 2010. Observation decks sit high up the tower; tickets are not part of most packages, so book them ahead.',
+  src:['Burj Khalifa','https://www.burjkhalifa.ae/'],j:'dubai'},
+ {id:'uae-time',dest:'uae',cat:'Practical',ic:'i-timer',img:'t-mosque',title:'The UAE is just one hour ahead of Addis',
+  short:'Gulf Standard Time is UTC+4, so a Dubai trip barely moves your body clock.',
+  body:'The UAE keeps Gulf Standard Time (UTC+4) all year, one hour ahead of Addis Ababa. With no daylight-saving changes, it is one of the easiest long weekends from Ethiopia.',
+  src:['timeanddate.com — Gulf Standard Time','https://www.timeanddate.com/time/zones/gst'],j:'uae'},
+ {id:'eiffel-1889',dest:'europe',cat:'Landmarks',ic:'i-pillar',img:'c-paris',title:'The Eiffel Tower was built for a world’s fair',
+  short:'It went up for the 1889 Exposition Universelle in Paris — and was meant to be temporary.',
+  body:'Gustave Eiffel’s company built the tower for the 1889 Exposition Universelle in Paris. It was intended to stand for only twenty years, but its use for radio saved it, and it is now the symbol of the city.',
+  src:['La tour Eiffel — official site','https://www.toureiffel.paris/en'],j:'paris'},
+ {id:'eat-timezone',dest:'eastafrica',cat:'Practical',ic:'i-timer',img:'p-safari2',title:'No jet lag on an East Africa safari',
+  short:'Nairobi and Zanzibar share Addis Ababa’s time zone — East Africa Time, UTC+3.',
+  body:'Kenya, Tanzania and Ethiopia all keep East Africa Time (UTC+3), so a safari or a Zanzibar beach week starts without any time change at all.',
+  src:['timeanddate.com — East Africa Time','https://www.timeanddate.com/time/zones/eat'],j:'safari'},
+ {id:'zanzibar-insurance',dest:'islands',cat:'Practical',ic:'i-shield',img:'hero2-m',title:'Zanzibar requires its own travel insurance',
+  short:'Since October 2024 every visitor needs a policy from the Zanzibar Insurance Corporation.',
+  body:'Since 1 October 2024, all visitors to Zanzibar must hold mandatory travel insurance from the Zanzibar Insurance Corporation. It is separate from your Tanzanian visa — our team adds it to Zanzibar packages.',
+  src:['Wikipedia — Visa policy of Tanzania','https://en.wikipedia.org/wiki/Visa_policy_of_Tanzania'],j:'zanzibar'},
+ {id:'dodo',dest:'islands',cat:'Nature',ic:'i-leaf',img:'j-mauritius',title:'The dodo lived only on Mauritius',
+  short:'The flightless bird was found nowhere else and was gone by the late 17th century.',
+  body:'The dodo was a flightless bird found only on Mauritius. It was extinct by the late 17th century, within a century of sailors arriving, and it now appears on the Mauritian coat of arms.',
+  src:['Wikipedia — Dodo','https://en.wikipedia.org/wiki/Dodo'],j:'mauritius'}];
+const FCAT=['All','Heritage','Nature','Landmarks','Culture','Events','Practical'];
+/* quizzes */
+const QZ=[
+ {id:'guess',title:'Guess the destination',sub:'Five photos, five places we fly to. How well do you know them?',img:'feat-dubai',
+  qs:[{img:'feat-dubai',q:'Which city is this?',o:['Doha','Dubai','Abu Dhabi','Singapore'],a:1,x:'That’s Dubai — the needle-like tower is Burj Khalifa, 828 metres tall.'},
+   {img:'p-lal',q:'Where in Ethiopia were churches carved down into the rock like this?',o:['Aksum','Gondar','Lalibela','Harar'],a:2,x:'Lalibela — eleven churches hewn from the rock in the 13th century.'},
+   {img:'c-paris',q:'Which city is this?',o:['Paris','Brussels','Lyon','Vienna'],a:0,x:'Paris — the Eiffel Tower was built for the 1889 world’s fair.'},
+   {img:'j-canton',q:'This skyline hosts China’s biggest trade fair. Which city?',o:['Shanghai','Guangzhou','Shenzhen','Beijing'],a:1,x:'Guangzhou — home of the Canton Fair since 1957.'},
+   {img:'c-singapore',q:'Which city is this?',o:['Kuala Lumpur','Hong Kong','Singapore','Dubai'],a:2,x:'Singapore — Marina Bay, with its famous three-tower hotel.'}]},
+ {id:'know',title:'Know before you go',sub:'Six quick questions on time zones, visas and local secrets.',img:'p-when',
+  qs:[{q:'Which of these cities shares Addis Ababa’s time zone?',o:['Dubai','Nairobi','Paris','Singapore'],a:1,x:'Nairobi — Kenya, Tanzania and Ethiopia all keep East Africa Time (UTC+3).'},
+   {q:'How many months are there in the Ethiopian calendar?',o:['12','13','14','10'],a:1,x:'Thirteen — twelve of 30 days, then Pagume with five or six.'},
+   {q:'Which animal lives only in Ethiopia’s Simien Mountains?',o:['Mountain gorilla','Snow leopard','Walia ibex','Okapi'],a:2,x:'The Walia ibex — a wild mountain goat found nowhere else.'},
+   {q:'How tall is Burj Khalifa?',o:['541 m','632 m','828 m','1,000 m'],a:2,x:'828 metres — the world’s tallest building since 2010.'},
+   {q:'What do visitors to Zanzibar need besides a Tanzanian visa?',o:['A Kenyan eTA','Zanzibar travel insurance','A Schengen visa','Nothing else'],a:1,x:'Mandatory travel insurance from the Zanzibar Insurance Corporation, since October 2024.'},
+   {q:'Where is the Canton Fair held?',o:['Shanghai','Beijing','Guangzhou','Hong Kong'],a:2,x:'Guangzhou — twice a year, in spring and autumn.'}]}];
+/* honest match scoring: only the questions you answered count; each criterion is shown as a reason */
+const STY={beach:'Beach & islands',city:'City & shopping',trade:'Trade fairs',culture:'Culture & history',nature:'Nature & safari',honey:'Honeymoon'};
+const JSTY=j=>{const s=new Set(j.styles);if(j.styles.includes('beach')||['mauritius','zanzibar','uae','paris'].includes(j.id))s.add('honey');return [...s]};
+const LENS={short:[2,4,'Long weekend'],week:[5,8,'About a week'],long:[9,13,'9–13 nights'],xl:[14,30,'Two weeks+']};
+function matchOf(j,P){let got=0,max=0;const why=[],miss=[];
+ const sty=P.styles||[];if(sty.length){max+=35;const hit=JSTY(j).filter(s=>sty.includes(s));if(hit.length){got+=35;why.push(STY[hit[0]])}else miss.push('Different style')}
+ const ar=P.areas||[];if(ar.length&&!ar.includes('any')){max+=25;if(ar.includes(j.area)){got+=25;why.push(AREAS[j.area])}else miss.push('Other region')}
+ const LR=P.lenR||(P.len&&LENS[P.len]);if(LR){max+=15;const [a,b,l]=LR;if(!j.nights){got+=10;why.push('Flexible length')}else if(j.nights>=a&&j.nights<=b){got+=15;why.push(l)}else if(j.nights>=a-2&&j.nights<=b+2){got+=8;why.push(`${j.nights} nights`)}else miss.push(`${j.nights} nights`)}
+ if(P.budget){max+=15;if(!j.price){got+=8;why.push('Priced on request')}else if(j.price<=P.budget){got+=15;why.push('Within budget')}else if(j.price<=P.budget*1.15){got+=7;why.push('Just over budget')}else miss.push('Over budget')}
+ const mo=P.months||[];if(mo.length&&!mo.includes('flex')){max+=10;const o=depOf(j);if(!o){got+=7;why.push('Dates on request')}else if(mo.includes(`${o.d.getFullYear()}-${o.d.getMonth()}`)){got+=10;why.push('Departs in your month')}else{got+=3;miss.push('Fixed date')}}
+ const pct=max?Math.round(got/max*100):null;return {pct,why,miss}}
+function rank(P){return J.map(j=>({j,...matchOf(j,P)})).sort((a,b)=>(b.pct??0)-(a.pct??0)||((a.j.price||9e9)-(b.j.price||9e9)))}
+
+/* ---------- explore: search, fact of the day, 4-question matcher, destination guides, route map, facts, quizzes ---------- */
+{
+const MAP={"W":1000,"H":620,"land":"M440,500L441,508L442,511L442,514L441,515L439,512L437,514L438,518L438,521L436,522L436,528L433,535L430,543L426,555L423,564L420,571L415,572L410,575L406,573L402,571L400,568L400,562L398,557L397,553L399,549L401,547L401,545L404,541L405,537L404,534L403,530L402,524L404,521L405,517L408,517L412,515L414,514L417,514L420,511L425,507L427,504L427,501L429,502L433,497L433,494L435,491L437,493L439,496ZM804,640L804,638L805,633L807,628L807,622L807,620L806,616L808,610L807,603L807,599L808,603L809,595L811,598L812,601L813,597L812,590L812,587L812,585L814,580L816,578L817,574L818,569L822,563L821,570L825,564L830,562L834,558L840,556L842,555L844,556L849,553L853,553L854,551L856,550L859,551L866,549L870,545L873,540L878,536L879,532L880,527L885,520L886,528L889,526L888,521L891,517L893,519L895,512L899,507L901,504L905,502L905,500L908,501L908,498L911,497L914,496L918,500L920,506L924,506L928,507L927,501L932,494L935,491L934,488L937,483L942,479L945,480L950,478L951,473L946,470L950,468L954,470L956,474L961,477L963,476L967,479L971,476L973,477L974,475L977,480L974,486L971,490L969,490L969,495L967,500L964,505L964,508L967,514L970,516L970,516L964,537L957,558L950,578L942,598L934,618L924,637L923,640L804,640ZM879,464L876,464L868,458L874,456L877,459L879,461ZM902,461L896,464L896,463L896,459L899,454L906,449L907,447L912,445L916,444L918,442L921,443L918,446L912,451L906,454ZM862,446L864,448L868,447L870,451L862,453L858,455L855,455L857,450L860,449ZM893,443L892,448L883,452L874,451L875,448L880,446L883,448L888,447ZM805,440L817,440L818,436L830,439L832,444L841,445L848,450L841,453L835,451L829,451L823,451L817,450L810,448L805,447L803,448L791,446L790,443L785,443L789,435L797,434L802,437L804,437ZM967,416L964,423L963,416L964,412L966,408L967,411ZM920,396L918,400L914,399L912,395L919,393ZM940,389L943,396L937,393L932,393L929,394L924,395L925,389L933,387ZM985,437L984,437L985,435L985,435ZM988,406L987,404L975,397L970,397L960,389L958,395L956,396L954,392L954,388L949,384L956,379L960,378L959,376L950,378L948,372L942,372L939,367L947,363L950,359L960,361L961,364L961,364L964,380L971,385L975,373L982,365L987,363L989,364L989,364L989,386ZM904,353L900,363L896,366L890,366L880,368L875,371L874,378L880,384L883,380L895,374L894,379L892,378L889,384L884,388L891,399L890,402L895,412L895,418L892,421L890,418L893,410L886,414L885,412L886,409L881,404L881,395L877,399L878,409L878,422L874,423L872,421L873,413L872,404L870,405L868,399L870,393L870,386L872,372L873,368L878,360L883,362L891,361L898,359L903,351ZM926,350L926,359L923,359L923,365L926,369L924,371L921,365L918,353L918,346L920,342L921,347L925,347ZM788,434L781,435L775,429L767,424L765,419L760,414L757,408L751,398L746,393L743,387L741,381L735,377L731,371L726,368L719,361L718,357L722,357L731,357L738,363L743,367L747,370L753,377L759,376L765,381L769,387L774,389L772,396L776,398L778,398L779,403L781,408L786,408L789,412L788,422ZM859,360L867,366L860,369L858,375L859,383L853,390L854,399L852,412L851,409L844,414L841,409L837,409L834,407L826,411L824,407L820,408L815,408L813,397L810,395L807,389L805,382L805,375L809,369L813,371L818,368L818,361L821,359L828,356L831,348L834,342L836,339L840,333L844,326L846,319L848,318L852,321L853,325L857,326L863,327L863,331L859,332L860,336L856,340L854,349L860,356ZM900,287L902,293L903,298L903,307L899,298L897,304L900,310L899,315L891,312L888,306L889,301L885,298L884,302L881,303L877,309L876,307L877,299L880,295L882,291L885,294L889,290L889,286L893,284L891,277L897,280L898,284ZM631,364L626,366L623,361L621,352L622,340L627,344L630,348L634,355L634,362ZM882,276L880,279L880,286L879,289L874,284L874,281L875,278L874,273L877,271L878,277L880,267ZM852,295L846,306L847,299L850,292L853,285L853,276L856,283L854,289ZM866,267L870,268L874,266L874,270L873,275L870,279L869,275L868,270ZM886,256L890,265L885,264L886,267L889,272L887,275L885,269L883,269L880,264L884,264L883,260L878,255L883,253ZM861,257L861,265L858,262L853,257L858,255ZM844,213L848,214L849,211L850,212L851,216L855,221L856,229L854,233L855,240L859,246L862,246L864,244L872,246L873,250L876,252L877,256L871,254L867,250L867,254L862,250L857,254L854,253L853,249L854,246L852,245L852,249L848,245L846,242L843,234L846,236L842,223L841,214ZM784,237L780,242L775,242L773,235L774,231L779,226L783,225L785,228L784,232ZM828,179L829,187L823,181L820,176L819,167L820,159L823,159L825,165ZM828,46L830,48L832,54L829,54L829,57L831,63L827,63L824,60L823,53L825,52L824,47ZM349,196L345,198L345,199L345,200L340,202L337,201L336,199L339,199L339,199L340,197L344,197ZM292,192L295,195L299,195L303,195L302,196L305,196L304,198L297,198L297,197L291,195ZM253,172L250,177L250,179L249,182L245,179L243,178L237,174L238,170L244,172L249,172ZM227,148L228,153L225,161L223,161L221,162L219,160L221,153L221,149L224,150ZM812,-20L812,-19L818,-9L826,-2L826,-2L830,4L835,7L838,14L838,24L833,32L836,46L831,46L826,41L822,49L821,57L817,62L825,63L832,79L832,84L828,83L824,75L820,76L815,72L816,66L814,60L815,52L813,45L818,35L822,32L813,15L818,15L815,2L814,-2L806,-13L798,-19L797,-20L812,-20ZM230,143L227,147L225,146L225,141L227,139L231,137ZM12,-20L9,-18L8,-20L12,-20ZM187,61L178,62L173,59L180,54L182,47L190,44L195,42L198,43L199,49L195,52L193,56ZM270,62L266,67L263,62L263,60L270,59ZM223,28L215,33L219,33L223,35L219,39L213,43L216,45L216,54L218,56L217,64L216,66L220,69L218,73L215,74L215,78L210,80L205,78L198,77L196,76L192,78L189,76L185,77L184,75L193,71L197,71L191,67L192,65L197,64L196,60L199,56L204,59L207,56L207,51L203,48L203,46L206,44L206,42L202,44L205,38L206,35L211,29L216,25L219,27ZM421,159L424,164L426,164L428,165L424,166L424,171L423,173L421,175L422,178L424,182L429,183L433,186L440,187L448,184L448,183L447,179L446,172L442,170L443,166L440,166L440,161L445,162L449,159L445,156L443,153L439,154L439,159L437,155L437,154L438,151L436,149L431,147L428,142L425,140L425,138L429,139L429,134L433,133L437,133L437,127L435,123L431,124L427,123L422,126L418,128L416,132L412,133L408,140L412,145L412,149L418,156ZM763,-20L765,-15L766,-7L765,-4L760,-5L761,4L763,7L762,8L763,12L764,15L769,19L769,23L769,24L770,28L769,31L770,34L772,37L772,39L775,38L779,39L789,44L794,47L801,55L803,61L801,65L800,71L797,75L794,71L790,65L783,60L785,56L777,53L774,53L775,55L774,56L773,55L772,55L770,55L768,51L768,50L767,49L765,44L764,44L761,45L758,45L755,51L755,57L752,62L752,57L749,55L748,48L743,47L742,52L742,60L743,66L740,69L740,74L746,77L750,75L752,78L757,78L757,70L763,69L765,67L769,70L765,77L766,82L764,89L766,95L773,96L780,101L787,106L793,109L797,115L795,119L799,122L803,122L806,129L808,136L806,138L807,148L809,161L809,172L805,183L801,193L796,197L794,202L791,200L790,205L784,212L779,215L780,224L777,226L774,221L774,217L766,218L764,220L759,229L757,238L757,243L764,250L772,258L779,261L784,266L790,279L793,293L789,299L784,306L780,314L774,323L771,318L772,313L766,310L761,310L758,306L753,299L747,297L742,299L742,293L737,294L738,302L737,314L736,320L738,326L742,325L745,331L747,338L751,341L755,341L759,345L760,345L764,349L768,354L769,359L768,362L769,365L770,369L773,371L776,377L776,380L771,381L765,376L757,371L756,368L752,363L751,357L748,354L748,348L746,345L743,343L742,339L738,336L734,333L734,337L732,333L732,329L733,321L731,316L732,310L729,306L728,298L725,295L721,287L718,278L714,273L711,277L705,284L702,284L698,283L698,274L695,268L689,261L689,258L685,258L679,253L677,250L676,247L674,244L670,240L665,241L666,244L666,248L663,248L662,249L660,249L658,249L658,251L654,252L648,255L649,260L647,265L640,271L635,280L632,285L627,290L627,294L625,296L620,299L617,300L616,305L619,314L620,319L618,326L620,337L617,338L615,343L617,345L611,348L610,353L608,355L601,349L597,340L594,334L592,331L588,325L585,317L584,313L577,305L573,293L570,285L568,277L566,271L559,276L554,276L546,269L548,266L546,264L538,259L534,258L531,254L526,250L516,252L507,253L499,255L488,254L482,253L476,253L472,245L470,244L465,246L460,249L453,248L447,243L441,242L437,236L432,228L430,229L426,228L424,230L421,230L422,233L422,234L424,239L426,244L429,245L430,247L434,250L435,252L434,254L435,256L437,258L438,260L439,262L438,257L439,254L441,253L443,255L443,258L442,262L443,264L444,264L445,266L449,265L454,264L457,264L461,260L465,256L468,251L469,249L470,250L470,252L469,254L470,258L473,262L477,265L481,265L485,266L488,269L489,271L492,272L492,273L490,277L489,279L487,281L485,286L483,286L482,287L481,290L482,295L482,295L479,295L475,298L475,301L474,303L470,303L468,304L468,307L465,309L462,309L458,311L456,311L451,313L450,316L450,318L445,321L435,324L430,329L427,329L426,329L422,332L418,333L413,333L412,334L410,335L409,336L408,338L405,337L403,338L399,338L397,334L397,331L396,329L395,325L393,322L395,322L394,319L395,318L394,315L393,313L392,311L391,308L388,306L385,301L383,296L379,292L376,291L373,285L372,280L372,277L369,270L366,267L363,266L361,263L362,261L360,258L358,257L356,252L353,247L350,243L347,243L348,239L349,237L349,235L349,234L348,236L346,241L345,244L343,245L342,243L339,240L336,231L335,232L337,238L340,245L344,254L346,258L348,261L353,268L352,269L352,273L358,279L359,280L361,286L360,288L361,294L363,301L365,303L368,305L372,312L373,318L377,321L385,327L388,330L392,334L393,336L396,338L398,340L398,342L394,344L397,345L399,347L400,349L403,352L406,352L412,350L418,349L424,347L427,346L429,345L432,345L434,345L437,344L440,343L443,341L445,341L445,342L445,346L445,349L444,352L442,358L440,365L436,374L431,383L426,390L419,398L413,404L403,410L398,415L391,422L389,425L388,427L384,429L382,432L380,432L379,437L377,439L376,443L373,445L370,453L371,457L375,459L375,460L373,464L373,466L373,469L375,473L378,479L380,480L381,483L381,489L381,495L382,504L383,507L381,512L378,516L375,520L369,522L362,525L355,532L353,533L349,538L346,539L346,543L349,548L350,552L350,554L351,553L351,559L350,562L351,563L351,566L348,568L343,570L336,574L334,576L334,578L336,579L335,582L334,587L333,592L332,595L328,598L327,599L325,602L323,605L320,610L314,616L310,620L306,623L301,625L298,626L297,627L294,627L291,628L285,627L281,628L279,627L273,630L269,631L266,634L263,634L260,632L259,632L256,629L256,630L255,628L254,625L252,620L253,619L253,614L248,609L245,603L245,603L239,595L235,590L232,586L230,580L228,575L225,565L224,558L223,554L220,552L217,546L213,539L211,535L206,528L205,524L204,519L205,514L206,508L207,505L208,499L210,497L213,493L215,490L215,485L215,481L213,479L211,475L210,471L210,470L212,468L210,461L208,457L205,453L206,452L205,450L203,445L198,438L192,431L188,425L184,419L184,416L186,414L187,410L189,405L188,404L190,397L191,392L189,387L186,386L185,383L184,382L184,380L177,382L175,382L172,383L167,382L164,378L163,373L159,368L154,368L149,368L144,368L138,369L129,372L125,374L119,375L114,373L111,372L107,371L103,370L96,371L91,372L85,374L84,374L82,373L76,369L71,363L66,359L63,354L61,353L57,350L54,345L54,343L54,337L52,333L50,330L48,328L47,327L47,323L46,322L45,320L42,317L40,316L39,313L39,312L37,311L37,309L37,303L39,300L37,294L35,291L38,290L42,286L44,283L44,279L47,276L49,269L50,262L51,259L52,255L52,252L49,248L51,245L52,242L55,241L57,237L58,235L61,231L66,227L68,227L71,223L72,219L75,216L80,214L85,208L89,207L94,207L100,204L103,203L109,198L111,190L115,185L117,181L122,178L128,176L133,175L139,169L142,166L145,167L147,170L152,171L157,174L159,174L165,172L171,172L175,170L180,169L189,170L197,171L199,173L205,171L210,172L212,174L215,174L222,173L225,174L224,177L229,176L229,177L226,180L225,183L226,184L224,190L220,192L220,196L223,196L224,200L226,201L231,204L234,204L238,205L244,209L246,215L251,217L258,220L263,224L266,223L269,220L268,215L270,212L275,210L278,209L285,211L287,214L289,214L291,215L296,216L297,219L304,219L309,221L314,223L317,224L321,222L323,221L328,220L332,221L333,224L335,222L339,224L343,225L346,223L348,221L347,221L349,218L350,213L351,212L351,212L353,207L356,202L356,202L355,197L357,195L355,192L357,190L354,190L350,189L346,192L338,192L334,189L328,189L327,191L323,192L319,188L313,188L311,181L307,178L310,173L307,170L314,164L321,165L324,160L333,161L339,158L345,156L353,156L361,161L368,163L374,162L378,163L384,159L385,157L383,152L381,150L378,150L376,148L370,142L365,140L361,136L364,135L368,130L365,128L372,125L372,124L368,125L364,125L361,127L357,128L353,130L353,134L355,135L360,135L359,137L354,138L347,142L345,140L346,137L341,135L342,134L346,132L345,131L338,129L338,127L334,127L332,131L328,135L328,137L325,138L324,137L322,144L319,147L317,151L318,155L318,157L323,159L321,161L316,161L313,163L309,166L308,163L308,161L305,161L302,160L296,161L299,165L296,166L294,166L292,162L290,164L291,167L293,170L291,172L293,175L296,177L295,180L291,178L292,182L289,182L290,188L286,187L283,184L281,179L281,175L280,172L278,168L278,166L277,166L277,164L275,162L275,159L276,155L277,153L276,152L275,151L274,149L273,147L269,145L266,142L262,139L260,134L261,134L259,131L260,129L257,127L255,130L254,128L255,125L255,125L256,125L253,123L248,125L248,128L247,130L247,133L251,137L252,143L256,148L260,149L261,151L259,152L263,154L266,157L270,161L270,162L269,164L266,161L262,159L260,163L263,166L261,169L259,169L256,174L253,174L254,172L255,169L257,168L256,164L255,161L253,159L252,157L249,155L248,152L244,151L241,148L238,143L236,139L236,132L234,131L231,128L229,129L225,131L223,131L218,134L209,130L202,130L200,134L199,138L193,141L186,141L185,143L181,146L177,150L178,154L174,156L172,160L168,161L162,165L156,163L151,162L148,163L145,165L143,164L142,161L142,157L137,155L135,156L133,154L130,154L133,149L134,145L132,144L132,141L134,137L137,135L139,133L141,129L143,127L143,124L144,122L146,117L146,114L154,112L159,115L165,116L169,119L173,120L180,122L184,119L190,107L188,99L187,95L182,90L183,86L189,86L196,90L198,83L200,87L212,85L215,80L219,80L223,79L226,78L233,70L240,69L243,70L244,69L247,69L247,71L251,69L251,66L252,62L252,59L255,52L256,51L258,49L261,50L263,48L267,47L265,51L263,52L263,54L265,55L263,58L262,57L258,60L258,64L257,66L260,68L260,70L264,70L267,69L270,72L271,75L275,73L282,72L287,70L291,72L291,74L294,74L296,72L302,70L302,65L303,60L306,57L310,55L312,60L315,60L317,56L318,52L316,53L315,50L315,47L320,46L324,45L328,47L332,47L336,44L333,40L327,40L320,42L314,42L313,39L310,36L312,30L312,25L315,21L319,18L327,12L330,11L330,9L326,5L321,6L317,10L316,14L310,18L302,22L297,30L298,35L300,39L295,45L291,46L287,56L283,61L278,60L275,64L270,64L271,58L270,50L271,41L270,37L260,42L255,42L252,38L254,31L260,17L264,14L275,11L284,7L293,0L304,-10L310,-13L320,-19L321,-20L351,-20L351,-20L352,-19L348,-18L350,-14L353,-16L357,-12L364,-10L375,-3L377,-0L377,3L374,6L369,8L356,3L354,4L359,8L358,18L362,20L365,21L365,18L363,16L366,13L373,17L376,16L374,11L380,5L383,5L386,7L387,3L385,-0L386,-3L383,-7L391,-6L393,-2L390,-1L390,1L393,3L397,2L397,-2L402,-5L411,-11L413,-11L411,-7L414,-7L416,-10L421,-11L424,-14L428,-11L430,-15L426,-18L426,-20L438,-20L438,-20L439,-19L451,-15L451,-19L450,-20L464,-20L464,-20L464,-17L464,-7L468,-7L467,-10L469,-12L468,-15L469,-19L468,-20L763,-20Z","center":[371.0305229669763,361.3804417252836],"kmPx":0.05565336319243724,"cities":{"add":{"n":"Addis Ababa","x":371,"y":361.4,"km":0},"lalibela":{"n":"Lalibela","x":372.5,"y":342.5,"km":340},"dubai":{"n":"Dubai","x":464.4,"y":257.6,"km":2508},"abudhabi":{"n":"Abu Dhabi","x":459.8,"y":262.7,"km":2385},"paris":{"n":"Paris","x":213,"y":94,"km":5581},"nairobi":{"n":"Nairobi","x":358.7,"y":424.9,"km":1163},"zanzibar":{"n":"Zanzibar","x":373.5,"y":455.1,"km":1684},"guangzhou":{"n":"Guangzhou","x":787,"y":197.3,"km":8035},"singapore":{"n":"Singapore","x":773.6,"y":380.3,"km":7241},"mauritius":{"n":"Mauritius","x":484.5,"y":542,"km":3832}}};
+const ic=(n,c='ico')=>`<svg class="${c}"><use href="#${n}"/></svg>`;
+const digits=s=>String(s).replace(/\D/g,'');
+const fdate=d=>`${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()}`;
+const CITY2DEST={dubai:'uae',paris:'europe',nairobi:'eastafrica',zanzibar:'islands',guangzhou:'asia',singapore:'asia',mauritius:'islands',lalibela:'ethiopia'};
+const KM=d=>{const cs=Object.entries(CITY2DEST).filter(([,v])=>v===d.id).map(([k])=>MAP.cities[k].km);return cs.length?cs.map(k=>fmt(Math.round(k/10)*10)+' km').join(' · '):''};
+let best={};try{best=JSON.parse(localStorage.getItem('fw-quiz')||'{}')||{}}catch(e){}
+
+/* ---- overlays ---- */
+const xov=$('#xov'),xmd=$('#xmd'),xdr=$('#xdr'),xds=$('#xds');let back=null;
+const lock=o=>{document.body.style.overflow=o?'hidden':''};
+function openM(html,after){back=back||document.activeElement;xmd.innerHTML=`<button class="xx" type="button" data-x aria-label="Close">${ic('i-close')}</button>`+html;xmd.scrollTop=0;xov.classList.add('on');xov.setAttribute('aria-hidden','false');lock(true);setTimeout(()=>xmd.focus({preventScroll:true}),60);after&&after()}
+function openD(html){back=back||document.activeElement;xds.innerHTML=`<button class="xx" type="button" data-x aria-label="Close">${ic('i-close')}</button>`+html;xds.scrollTop=0;xdr.classList.add('on');xdr.setAttribute('aria-hidden','false');lock(true);setTimeout(()=>xds.focus({preventScroll:true}),60)}
+function closeX(){[xov,xdr].forEach(o=>{o.classList.remove('on');o.setAttribute('aria-hidden','true')});lock(false);clearTimeout(qT);back?.focus?.({preventScroll:true});back=null}
+[xov,xdr].forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))closeX()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(xov.classList.contains('on')||xdr.classList.contains('on'))){e.stopPropagation();closeX()}},true);
+[xmd,xds].forEach(m=>m.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=$$('a[href],button:not([disabled]),input,select,textarea',m).filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}));
+
+/* ---- fact reader with quick enquiry ---- */
+const ASK={name:'',code:'+251',phone:'',pax:2};
+function factHTML(f){const d=DESTI[f.dest],j=J.find(x=>x.id===f.j),i=FACTS.indexOf(f);
+ return `<div class="fr-im"><img src="img/${f.img}.webp" alt=""><span class="chip r">${esc(f.cat)}</span></div><div class="fr-b"><small class="k">${esc(d.name)}</small><h2 id="xmT">${esc(f.title)}</h2><p>${esc(f.body)}</p>
+ <div class="src"><span class="rv2">${ic('i-check')}Reviewed by Four Winds</span><span>Source: <a href="${f.src[1]}" target="_blank" rel="noopener">${esc(f.src[0])}${ic('i-ext')}</a></span></div>
+ ${j?`<div class="relj"><img src="img/${COV[j.id]||j.imgs[0]}.webp" alt=""><span><small>Related journey</small><b>${esc(j.name)}</b><span class="p">${j.price?fmt(j.price)+' Br':'Price on request'}</span></span><a href="${JLINK(j.id)}">View journey${ic('i-right')}</a></div>`:''}
+ <div class="ask" id="ask">${askForm(d)}</div>
+ <div class="fr-nav"><button type="button" data-fact="${FACTS[(i-1+FACTS.length)%FACTS.length].id}">${ic('i-left')}Previous fact</button><button type="button" data-fact="${FACTS[(i+1)%FACTS.length].id}">Next fact${ic('i-right')}</button></div></div>`}
+const askForm=d=>`<h3>Dreaming of ${esc(d.name)}?</h3><p>Tell our advisors what you have in mind — we’ll shape a trip around it. Asking is free.</p>
+ <div class="ask-g"><label class="fx" data-w="a.name"><input data-a="name" placeholder=" " value="${esc(ASK.name)}" autocomplete="name" maxlength="80"><span>Full name</span>${ic('i-tick','ico ok')}<em></em></label>
+ <div class="ph"><label class="fx fix"><select data-a="code" aria-label="Country code">${[['+251','ET'],['+971','AE'],['+254','KE'],['+44','UK'],['+1','US']].map(([c,n])=>`<option value="${c}" ${c===ASK.code?'selected':''}>${c} ${n}</option>`).join('')}</select><span>Code</span></label><label class="fx" data-w="a.phone"><input data-a="phone" type="tel" inputmode="tel" placeholder=" " value="${esc(ASK.phone)}" autocomplete="tel-national" maxlength="18"><span>Phone number</span>${ic('i-tick','ico ok')}<em></em></label></div>
+ <div class="pxw"><span>Travellers</span><div class="stp"><button type="button" data-ap="-1" aria-label="Fewer travellers">−</button><output id="apx">${ASK.pax}</output><button type="button" data-ap="1" aria-label="More travellers">+</button></div></div></div>
+ <div class="ask-f"><button class="btn red" type="button" data-asksend="${d.id}">Send to an advisor${ic('i-send')}</button><p class="hint" id="askH"></p></div>`;
+const phoneOk=()=>{const x=digits(ASK.phone);return ASK.code==='+251'?/^[79]\d{8}$/.test(x.replace(/^0/,'')):x.length>=6&&x.length<=12};
+const vA=(k,show)=>{const w=$(`.fx[data-w="a.${k}"]`);if(!w)return;const ok=k==='name'?ASK.name.trim().length>=2:phoneOk();if(show)w.classList.add('t');const t=w.classList.contains('t');w.classList.toggle('good',ok);w.classList.toggle('bad',!ok&&t);$('em',w).textContent=!ok&&t?(k==='name'?'Add your name':ASK.code==='+251'?'9 digits, e.g. 911 234 567':'Enter a valid phone number'):''};
+function askSend(did){const d=DESTI[did];vA('name',true);vA('phone',true);if(ASK.name.trim().length<2||!phoneOk()){$('#askH').innerHTML=`${ic('i-help')}Add your name and a valid phone number`;($(`.fx.bad input`,xmd)||$('[data-a=name]')).focus();return}
+ const txt=`Four Winds — enquiry from Explore\nDestination: ${d.name}\nTravellers: ${ASK.pax}\nName: ${ASK.name.trim()}\nPhone: ${ASK.code} ${ASK.phone.trim()}`;
+ $('#ask').innerHTML=`<div class="ask-done"><h3>Your enquiry is ready</h3><p style="color:var(--muted);margin:6px 0 0;font-size:14px">This preview isn’t connected to the Four Winds inbox yet, so nothing has been sent. Copy it to share with an advisor.</p><pre>${esc(txt)}</pre><button class="btn red" type="button" data-cp="${esc(txt)}">${ic('i-copy')}Copy enquiry</button></div>`}
+const openFact=id=>{const f=FACTS.find(x=>x.id===id);if(f)openM(factHTML(f))};
+
+/* ---- destination guide drawer ---- */
+function openGuide(id){const d=DESTI[id];if(!d)return;const fs=FACTS.filter(f=>f.dest===id),js=d.journeys.map(k=>J.find(j=>j.id===k)).filter(Boolean);
+ openD(`<div class="gd-im"><img src="img/${d.img}.webp" alt=""><div><small>${esc(AREAS[d.area]).toUpperCase()} · DESTINATION GUIDE</small><h2 id="xdT">${esc(d.name)}</h2></div></div>
+ <div class="gd-b"><p>${esc(d.blurb)}</p>
+ <div class="qf2"><div><small>${ic('i-plane')}From Addis Ababa</small><b>${KM(d)||'—'}</b></div><div><small>${ic('i-timer')}Time difference</small><b>${esc(d.tz)}</b></div>
+  <div><small>${ic('i-card')}Currency</small><b>${esc(d.cur)}</b></div><div><small>${ic('i-sun2')}Best time to go</small><b>${esc(d.best)}</b></div>
+  <div class="w visa"><small>${ic('i-pass')}Visa for Ethiopian passports</small><b>${esc(d.visa)}</b><em>Checked December 2026 — rules change, so we confirm with your quote.</em>${ROUTES.visa&&d.id!=='ethiopia'?`<a class="vhl" href="${ROUTES.visa}${{uae:'?to=uae',europe:'?to=schengen'}[d.id]||'?go=where'}">Entry rules in the Visa Hub${ic('i-right')}</a>`:''}</div></div>
+ ${fs.length?`<h3>Did you know?</h3><ul class="gfl">${fs.map(f=>`<li><button type="button" data-fact="${f.id}">${ic(f.ic)}<span><b>${esc(f.title)}</b><small>${esc(f.cat)}</small></span>${ic('i-right','ico ch')}</button></li>`).join('')}</ul>`:''}
+ <h3>Journeys here</h3><div class="gjl">${js.map(j=>{const t=depTxt(j);return `<a class="gj" href="${JLINK(j.id)}"><img src="img/${COV[j.id]||j.imgs[0]}.webp" alt=""><span><b>${esc(j.name)}</b><small>${j.nights?j.nights+' nights':'Flexible length'} · ${esc(t.t)}</small><span class="p">${j.price?fmt(j.price)+' Br per person':'Price on request'}</span></span></a>`}).join('')}</div>
+ <div class="gd-cta"><a class="btn red" href="${ROUTES.plan}">Plan a trip here${AR}</a><button class="btn ghost" type="button" data-visa="${esc(d.name)}">${ic('i-pass')}Ask our visa team</button></div></div>`)}
+
+/* ---- search ---- */
+const IDX=[...DSTS.map(d=>({t:'Guide',n:d.name,s:AREAS[d.area]+' · '+d.chip,img:d.img,k:d.name+' '+d.blurb+' '+AREAS[d.area]+' '+d.styles.map(s=>STY[s]).join(' '),go:()=>openGuide(d.id)})),
+ ...FACTS.map(f=>({t:'Fact',n:f.title,s:f.cat+' · '+DESTI[f.dest].name,img:f.img,k:f.title+' '+f.short+' '+f.cat,go:()=>openFact(f.id)})),
+ ...QZ.map(q=>({t:'Quiz',n:q.title,s:q.qs.length+' questions',img:q.img,k:q.title+' '+q.sub+' quiz trivia',go:()=>openQuiz(q.id)})),
+ ...J.map(j=>({t:'Journey',n:j.name,s:j.region,img:COV[j.id]||j.imgs[0],k:j.name+' '+j.region+' '+j.desc,go:()=>{location.href=JLINK(j.id)}}))];
+const xq=$('#xq'),xsl=$('#xsl');let sres=[],si=-1;
+const hl=(s,q)=>{const e=esc(s);if(!q)return e;const i=e.toLowerCase().indexOf(q.toLowerCase());return i<0?e:e.slice(0,i)+'<mark>'+e.slice(i,i+q.length)+'</mark>'+e.slice(i+q.length)};
+function sugg(){const q=xq.value.trim(),ql=q.toLowerCase(),ws=ql.split(/\s+/).filter(Boolean);
+ sres=(ws.length?IDX.map(x=>{const h=(x.n+' '+x.k).toLowerCase();const sc=ws.reduce((a,w)=>a+(x.n.toLowerCase().includes(w)?3:h.includes(w)?1:-99),0);return {x,sc}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc).map(r=>r.x):IDX.filter(x=>x.t==='Guide')).slice(0,7);si=-1;
+ xsl.innerHTML=sres.length?sres.map((r,i)=>`<li role="option" id="xs${i}" data-i="${i}" aria-selected="false"><img src="img/${r.img}.webp" alt=""><span><b>${hl(r.n,q)}</b><small>${esc(r.s)}</small></span><span class="ty">${r.t}</span></li>`).join(''):`<li class="none">Nothing found for “${esc(q)}” — try the trip planner, or ask an advisor.</li>`;xsl.classList.add('on')}
+const pick=r=>{xsl.classList.remove('on');xq.blur();r.go()};
+xq.addEventListener('focus',sugg);xq.addEventListener('input',sugg);xq.addEventListener('blur',()=>setTimeout(()=>xsl.classList.remove('on'),160));
+xq.addEventListener('keydown',e=>{if(!sres.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+sres.length)%sres.length;$$('li[data-i]',xsl).forEach((l,i)=>l.setAttribute('aria-selected',i===si));xq.setAttribute('aria-activedescendant','xs'+si);$(`#xs${si}`).scrollIntoView({block:'nearest'})}else if(e.key==='Escape'){xsl.classList.remove('on')}});
+xsl.addEventListener('pointerdown',e=>{const l=e.target.closest('li[data-i]');if(l){e.preventDefault();pick(sres[+l.dataset.i])}});
+$('#xs').addEventListener('submit',e=>{e.preventDefault();if(!sres.length)sugg();const r=sres[Math.max(0,si)];if(r)pick(r)});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!xov.classList.contains('on')&&!xdr.classList.contains('on')){e.preventDefault();xq.focus()}});
+const mqS=matchMedia('(max-width:760px)'),ph=()=>{xq.placeholder=mqS.matches?'Search Dubai, Lalibela, safari…':'Search a country, landmark or theme — e.g. Dubai, Lalibela, safari, Canton Fair'};ph();mqS.addEventListener('change',ph);
+$('#xqc').innerHTML='<span>Popular:</span>'+['Dubai','Lalibela','Safari','Canton Fair','Visa'].map(w=>`<button type="button" data-q="${w}">${w}</button>`).join('');
+$('#xqc').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;xq.value=b.dataset.q;xq.focus();sugg()});
+
+/* ---- fact of the day ---- */
+const doy=Math.floor((TODAY-new Date(TODAY.getFullYear(),0,0))/864e5);let fi=doy%FACTS.length;
+function fod(sw){const f=FACTS[fi],el=$('#fod');el.innerHTML=`<div class="fod-im"><img src="img/${f.img}.webp" alt=""><span class="chip d">${sw?'Another fact':'Fact of the day'}</span></div><div class="fod-b"><small>${esc(f.cat)} · ${esc(DESTI[f.dest].name)}</small><h3>${esc(f.title)}</h3><p>${esc(f.short)}</p>
+ <div class="fod-a"><button type="button" class="rd" data-fact="${f.id}">Read the fact${ic('i-right')}</button><button type="button" class="dice" id="dice">${ic('i-dice')}Another one</button></div></div>`;el.classList.toggle('sw',!!sw);
+ $('#dice').onclick=()=>{fi=(fi+1+Math.floor(Math.random()*(FACTS.length-1)))%FACTS.length;fod(true)}}
+fod();
+
+/* ---- 4-question matcher ---- */
+const MQ={vibe:[],len:'',who:'',when:''};
+const VIBE=[['culture','Culture & heritage','i-pillar'],['city','City & shopping','i-bank'],['nature','Wildlife & safari','i-binoc'],['beach','Relaxation & beach','i-beach'],['trade','Business & trade','i-badge']];
+const LENQ=[['3-5','3–5 nights',[3,5,'3–5 nights']],['6-8','6–8 nights',[6,8,'6–8 nights']],['9-12','9–12 nights',[9,12,'9–12 nights']],['14','2 weeks+',[14,30,'Two weeks+']]];
+const WHOQ=[['solo','Solo'],['couple','Couple'],['family','Family with kids'],['group','Group of friends']];
+const mk=(y,m)=>`${y}-${m}`;
+const WHENQ=[['30','Next 30 days',()=>{const a=new Date(TODAY),b=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+30);return [mk(a.getFullYear(),a.getMonth()),mk(b.getFullYear(),b.getMonth())]}],
+ ['dj','Dec – Jan',()=>{const y=TODAY.getMonth()===11||TODAY.getMonth()<1?TODAY.getFullYear()-(TODAY.getMonth()<1?1:0):TODAY.getFullYear();return [mk(y,11),mk(y+1,0)]}],
+ ['fm','Feb – Mar',()=>{const y=TODAY.getFullYear()+(TODAY.getMonth()>2?1:0);return [mk(y,1),mk(y,2)]}],['am','Apr – May',()=>{const y=TODAY.getFullYear()+(TODAY.getMonth()>4?1:0);return [mk(y,3),mk(y,4)]}],['any','Anytime',()=>['flex']]];
+const ROWS=[['What’s your travel vibe?','vibe',VIBE.map(v=>[v[0],v[1],v[2]]),true],['How long is your journey?','len',LENQ],['Who are you travelling with?','who',WHOQ],['When do you want to go?','when',WHENQ]];
+$('#mqRows').innerHTML=ROWS.map(([q,k,opts,multi])=>`<div class="mq-r"><b>${q}</b><div class="chips" role="group" aria-label="${q}">${opts.map(o=>`<button type="button" class="chip2" data-mq="${k}" data-v="${o[0]}" aria-pressed="false">${o[2]&&typeof o[2]==='string'?ic(o[2]):''}${o[1]}</button>`).join('')}</div></div>`).join('');
+const mqP=()=>{const l=LENQ.find(x=>x[0]===MQ.len),w=WHENQ.find(x=>x[0]===MQ.when);const st=[...MQ.vibe];if(MQ.who==='couple'&&!st.length)st.push('honey');return {styles:st,lenR:l?l[2]:null,months:w?w[2]():[]}};
+function mqUpd(){const P=mqP(),R=rank(P),any=MQ.vibe.length||MQ.len||MQ.when,good=R.filter(r=>(r.pct??0)>=70).length;
+ $('#mqN').innerHTML=any?`<i></i>${good} strong match${good===1?'':'es'} of ${J.length} journeys`:`<i></i>${J.length} journeys from Addis Ababa`;
+ $('#mqS').textContent=any?`Best fit right now: ${R[0].j.name} · ${R[0].pct??'—'}%`:'Pick at least one answer';if(!$('#mqRes').hidden)mqRes()}
+function mqRes(){const R=rank(mqP()).slice(0,6),box=$('#mqRes');box.hidden=false;
+ box.innerHTML=`<div class="rw">${R.map((r,i)=>{const j=r.j;return `<a class="mrc" href="${JLINK(j.id)}" style="--i:${i}"><img src="img/${COV[j.id]||j.imgs[0]}.webp" alt=""><span><span class="pc2">${r.pct??'—'}${r.pct===null?'':'%'} match</span><b>${esc(j.name)}</b><small>${j.nights?j.nights+' nights':'Flexible'} · ${esc(r.why.slice(0,2).join(' · ')||AREAS[j.area])}</small><span class="pr">${j.price?fmt(j.price)+' Br':'On request'}</span></span></a>`}).join('')}</div>
+ <div class="rf2"><p>${MQ.who?`Travelling as: ${esc(WHOQ.find(w=>w[0]===MQ.who)[1])}. `:''}Scores count only the questions you answered.</p><a class="pvt" href="${ROUTES.plan}">Refine in the trip planner${ic('i-right')}</a></div>`}
+$('#mqRows').addEventListener('click',e=>{const b=e.target.closest('[data-mq]');if(!b)return;const k=b.dataset.mq,v=b.dataset.v;
+ if(k==='vibe')MQ.vibe=MQ.vibe.includes(v)?MQ.vibe.filter(x=>x!==v):[...MQ.vibe,v];else MQ[k]=MQ[k]===v?'':v;
+ $$(`[data-mq="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',k==='vibe'?MQ.vibe.includes(x.dataset.v):MQ[k]===x.dataset.v));mqUpd()});
+$('#mqGo').onclick=()=>{mqRes();$('#mqRes').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};
+mqUpd();
+
+/* ---- destination grid + region filter ---- */
+const RF=['all',...[...new Set(DSTS.map(d=>d.area))]];
+$('#rf').innerHTML=RF.map(a=>`<button type="button" role="tab" data-rf="${a}" aria-selected="${a==='all'}">${a==='all'?'All regions':AREAS[a]}</button>`).join('');
+$('#dg').insertAdjacentHTML('afterbegin',DSTS.map((d,i)=>`<button type="button" class="dc" data-guide="${d.id}" data-area="${d.area}" style="--i:${i}"><span class="dc-im"><img src="img/${d.img}.webp" alt="" loading="lazy"><span class="chip">${esc(d.chip)}</span></span>
+ <span class="dc-b"><span class="h3">${esc(d.name)}</span><span class="p3">${esc(d.blurb)}</span><span class="pt">${ic('i-check')}<span>${esc(d.point)}</span></span><span class="go">Explore destination${ic('i-ar')}</span></span></button>`).join(''));
+$('#rf').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b)return;const a=b.dataset.rf;$$('[data-rf]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ $$('.dc').forEach(c=>c.hidden=a!=='all'&&c.dataset.area!==a);mapHi(a==='all'?null:DSTS.filter(d=>d.area===a).map(d=>d.id))});
+
+/* ---- route map (azimuthal equidistant, centred on Addis Ababa) ---- */
+const VB=[150,50,720,530],C=MAP.center,kp=MAP.kmPx;
+const LBL={dubai:['end',-10,-4],paris:['start',10,4],nairobi:['end',-10,4],zanzibar:['start',10,6],guangzhou:['end',-10,-8],singapore:['end',-10,4],mauritius:['start',10,4],lalibela:['start',10,-6]};
+const pts=Object.entries(MAP.cities).filter(([k])=>CITY2DEST[k]);
+$('#mapw').innerHTML=`<svg viewBox="${VB.join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of routes from Addis Ababa"><path class="land" d="${MAP.land}"/>
+ ${[2000,4000,6000,8000].map(r=>`<circle class="rg2" cx="${C[0]}" cy="${C[1]}" r="${r*kp}"/>${r<4000?'':`<text class="rgl" data-r="${r}" text-anchor="middle" x="${C[0]-r*kp*.94}" y="${C[1]+r*kp*.34}">${fmt(r)} km</text>`}`).join('')}
+ ${pts.map(([k,c],i)=>{const L=Math.hypot(c.x-C[0],c.y-C[1]);return `<path class="rt" data-rt="${CITY2DEST[k]}" d="M${C[0]} ${C[1]}L${c.x} ${c.y}" style="--L:${L.toFixed(0)};--i:${i}"/>`}).join('')}
+ <circle class="hubr" cx="${C[0]}" cy="${C[1]}" r="6"/><circle class="hub" cx="${C[0]}" cy="${C[1]}" r="6"/><text class="hubl" x="${C[0]-12}" y="${C[1]+20}" text-anchor="end">ADDIS ABABA</text>
+ ${pts.map(([k,c])=>{const [an,dx,dy]=LBL[k];return `<g class="pin" tabindex="0" role="button" data-city="${k}" data-guide="${CITY2DEST[k]}" data-pin="${CITY2DEST[k]}" aria-label="${esc(c.n)}, ${fmt(c.km)} kilometres from Addis Ababa"><circle cx="${c.x}" cy="${c.y}" r="6"/><text class="pl" x="${c.x+dx}" y="${c.y+dy}" text-anchor="${an}">${esc(c.n)}</text><text class="pk" x="${c.x+dx}" y="${c.y+dy+14}" text-anchor="${an}">${fmt(Math.round(c.km/10)*10)} km</text></g>`}).join('')}</svg>`;
+/* fit every pin into the card, whatever its shape; text and dots keep their on-screen size */
+const fitMap=()=>{const w=$('#mapw'),r=w.getBoundingClientRect();if(!r.width||!r.height)return;const a=r.width/r.height;let [x0,y0,vw,vh]=[150,46,700,550];if(vw/vh<a){const nw=vh*a;x0-=(nw-vw)/2;vw=nw}else{const nh=vw/a;y0-=(nh-vh)/2;vh=nh}
+ const sv=$('svg',w),u=vw/r.width;sv.setAttribute('viewBox',[x0,y0,vw,vh].map(n=>n.toFixed(0)).join(' '));sv.style.setProperty('--u',u);
+ $$('.pin',sv).forEach(g=>{const c=MAP.cities[g.dataset.city],[,dx,dy]=LBL[g.dataset.city];$('circle',g).setAttribute('r',6*u);const [a1,b1]=$$('text',g);a1.setAttribute('x',c.x+dx*u);a1.setAttribute('y',c.y+dy*u);b1.setAttribute('x',c.x+dx*u);b1.setAttribute('y',c.y+(dy+14)*u)});
+ $$('.hub,.hubr',sv).forEach(c=>c.setAttribute('r',6*u));const hl=$('.hubl',sv);hl.setAttribute('x',C[0]-12*u);hl.setAttribute('y',C[1]+20*u);
+ $$('.rgl',sv).forEach(t=>{const R=+t.dataset.r;t.setAttribute('x',C[0]-R*kp*.94);t.setAttribute('y',C[1]+R*kp*.34+3*u)})};
+fitMap();addEventListener('resize',fitMap);new ResizeObserver(fitMap).observe($('#mapw'));
+function mapHi(ids){$$('.rt').forEach(p=>{p.classList.toggle('hi',!!ids&&ids.includes(p.dataset.rt));p.classList.toggle('dim',!!ids&&!ids.includes(p.dataset.rt))});$$('.pin').forEach(p=>{p.classList.toggle('hi',!!ids&&ids.includes(p.dataset.pin));p.classList.toggle('dim',!!ids&&!ids.includes(p.dataset.pin))})}
+$('#mapw').addEventListener('pointerover',e=>{const p=e.target.closest('.pin');if(p)mapHi([p.dataset.pin])});$('#mapw').addEventListener('pointerleave',()=>{const a=$('[data-rf][aria-selected=true]').dataset.rf;mapHi(a==='all'?null:DSTS.filter(d=>d.area===a).map(d=>d.id))});
+$('#mapw').addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openGuide(p.dataset.guide)}});
+$$('.dc').forEach(c=>{c.addEventListener('pointerenter',()=>mapHi([c.dataset.guide]));c.addEventListener('pointerleave',()=>mapHi(null))});
+
+/* ---- facts grid ---- */
+let fcat='All',fall=false;
+$('#ff').innerHTML=FCAT.map(c=>`<button type="button" role="tab" data-fc="${c}" aria-selected="${c==='All'}">${c}<small>${c==='All'?FACTS.length:FACTS.filter(f=>f.cat===c).length}</small></button>`).join('');
+function facts(){const L=FACTS.filter(f=>fcat==='All'||f.cat===fcat),show=fall?L:L.slice(0,6);
+ $('#fg2').innerHTML=show.map((f,i)=>`<button type="button" class="fc" data-fact="${f.id}" style="--i:${i}"><span class="ic">${ic(f.ic)}</span><small>${esc(f.cat)} · ${esc(DESTI[f.dest].name)}</small><b>${esc(f.title)}</b><span class="p3">${esc(f.short)}</span><span class="go">Read the fact${ic('i-right')}</span></button>`).join('');
+ const m=$('#fmore');m.hidden=L.length<=6;m.innerHTML=fall?`Show fewer${ic('i-up')}`:`Show all ${L.length} facts${ic('i-down')}`}
+$('#ff').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;fcat=b.dataset.fc;fall=false;$$('[data-fc]').forEach(x=>x.setAttribute('aria-selected',x===b));facts()});
+$('#fmore').onclick=()=>{fall=!fall;facts()};facts();
+
+/* ---- quizzes ---- */
+function quizCards(){$('#qg').innerHTML=QZ.map(q=>`<button type="button" class="qc" data-quiz="${q.id}"><span class="qc-im"><img src="img/${q.img}.webp" alt=""><span class="play"><i></i>Play the quiz</span></span><span class="qc-b"><span class="h3">${esc(q.title)}</span><span class="p3">${esc(q.sub)}</span><span class="meta"><span>${ic('i-quiz')}${q.qs.length} questions</span>${q.qs.some(x=>x.img)?`<span>${ic('i-grid')}Photo quiz</span>`:''}${best[q.id]!=null?`<span class="best">${ic('i-award')}Best ${best[q.id]}/${q.qs.length}</span>`:''}</span></span></button>`).join('')}
+quizCards();
+let Q=null,qT=0;
+function openQuiz(id){const q=QZ.find(x=>x.id===id);Q={q,i:0,s:0,ans:null};openM('<div class="qp" id="qp"></div>',qDraw)}
+function qDraw(){const {q,i}=Q,x=q.qs[i];$('#qp').innerHTML=`<div class="qp-top"><span><b>${esc(q.title)}</b> · Question ${i+1} of ${q.qs.length}</span><span>${Math.round(i/q.qs.length*100)}%</span></div><div class="qp-bar"><i style="--p:${i/q.qs.length*100}%"></i></div>
+ ${x.img?`<div class="qp-im"><img src="img/${x.img}.webp" alt="Photo for question ${i+1}"></div>`:''}<h2 id="xmT">${esc(x.q)}</h2>
+ <div class="qo" role="group" aria-label="Answers">${x.o.map((o,k)=>`<button type="button" data-qa="${k}" style="--i:${k}"><kbd>${k+1}</kbd>${esc(o)}</button>`).join('')}</div><div id="qx" aria-live="polite"></div><div class="qp-f" id="qf"></div>`;
+ requestAnimationFrame(()=>$('.qp-bar i').style.setProperty('--p',`${(i)/q.qs.length*100}%`));setTimeout(()=>$('[data-qa="0"]')?.focus({preventScroll:true}),80)}
+function qAns(k){if(Q.ans!==null)return;const x=Q.q.qs[Q.i],ok=k===x.a;Q.ans=k;if(ok)Q.s++;
+ $$('[data-qa]').forEach(b=>{const n=+b.dataset.qa;b.disabled=true;if(n===x.a)b.classList.add('ok');else if(n===k)b.classList.add('no')});
+ $('#qx').innerHTML=`<div class="qx ${ok?'ok':'no'}">${ic(ok?'i-check':'i-help')}<span><b>${ok?'Correct!':'Not quite.'}</b> ${esc(x.x)}</span></div>`;
+ const last=Q.i===Q.q.qs.length-1;$('#qf').innerHTML=`<button class="btn red" type="button" data-qn>${last?'See my score':'Next question'}${ic('i-right')}</button>`;$('.qp-bar i').style.setProperty('--p',`${(Q.i+1)/Q.q.qs.length*100}%`);setTimeout(()=>$('[data-qn]')?.focus({preventScroll:true}),60)}
+function qNext(){if(Q.i<Q.q.qs.length-1){Q.i++;Q.ans=null;qDraw();xmd.scrollTop=0}else qEnd()}
+function qEnd(){const {q,s}=Q,n=q.qs.length,p=s/n,other=QZ.find(x=>x.id!==q.id);if(best[q.id]==null||s>best[q.id]){best[q.id]=s;try{localStorage.setItem('fw-quiz',JSON.stringify(best))}catch(e){}}quizCards();
+ const msg=p===1?['Perfect score!','You know the routes like an advisor. Ready to book one?']:p>=.6?['Well travelled!','You know your way around. Fancy seeing these places for real?']:['Time for a trip!','Every answer is a reason to go and see for yourself.'];
+ $('#qp').innerHTML=`<div class="qend"><div class="conf" id="conf"></div><div class="sc"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" id="scf" cx="75" cy="75" r="65"/></svg><b>${s}/${n}<small>correct</small></b></div>
+ <h2 id="xmT">${msg[0]}</h2><p>${msg[1]}</p><div class="row2"><button class="btn ghost" type="button" data-quiz="${q.id}">${ic('i-dice')}Play again</button>${other?`<button class="btn ghost" type="button" data-quiz="${other.id}">Try “${esc(other.title)}”</button>`:''}<a class="btn red" href="${ROUTES.plan}">Plan a trip${AR}</a><button class="btn ghost" type="button" data-cp="I scored ${s}/${n} on the Four Winds “${q.title}” quiz. ${ROUTES.explore}">${ic('i-copy')}Copy my score</button></div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#scf').style.strokeDashoffset=408-408*p}));
+ if(p>=.6&&!RM){const cf=$('#conf'),cols=['#c8203e','#56612b','#c79a55','#1e88e5','#f6b93b'];cf.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--x:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`).join('')}}
+xmd.addEventListener('keydown',e=>{if(!Q||!$('#qp'))return;const n=+e.key;if(n>=1&&n<=4&&Q.ans===null&&$('[data-qa]')){e.preventDefault();qAns(n-1)}});
+
+/* ---- delegated clicks (page + overlays) ---- */
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if((b=t.closest('[data-guide]'))&&!t.closest('#xdr')){e.preventDefault();return openGuide(b.dataset.guide)}
+ if((b=t.closest('[data-fact]'))){e.preventDefault();if(xdr.classList.contains('on')){xdr.classList.remove('on');xdr.setAttribute('aria-hidden','true')}return openFact(b.dataset.fact)}
+ if((b=t.closest('[data-quiz]'))){e.preventDefault();return openQuiz(b.dataset.quiz)}
+ if((b=t.closest('[data-qa]'))&&!b.disabled)return qAns(+b.dataset.qa);
+ if(t.closest('[data-qn]'))return qNext();
+ if((b=t.closest('[data-visa]'))){closeX();return openForm('visa',b.dataset.visa)}
+ if((b=t.closest('[data-ap]'))){ASK.pax=Math.max(1,Math.min(20,ASK.pax+ +b.dataset.ap));$('#apx').textContent=ASK.pax;return}
+ if((b=t.closest('[data-asksend]')))return askSend(b.dataset.asksend);
+ if((b=t.closest('[data-cp]'))){(async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);toast('Copied')}catch(err){toast('Copy is blocked here — select the text instead')}})()}});
+xmd.addEventListener('input',e=>{const k=e.target.dataset.a;if(!k)return;ASK[k]=e.target.value;if(k!=='code')vA(k);else vA('phone')});
+xmd.addEventListener('focusout',e=>{const k=e.target.dataset?.a;if(!k||k==='code')return;if(k==='phone'&&ASK.code==='+251'){const d=digits(ASK.phone).replace(/^0/,'');if(/^\d{9}$/.test(d)){ASK.phone=d.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');e.target.value=ASK.phone}}if(ASK[k].trim())vA(k,true)});
+/* reveal the map routes when it scrolls in */
+new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');o.unobserve(en.target)}}),{threshold:.25}).observe($('#mapc'));
+}
+
+
+/* ---------- links ---------- */
+const VHUB=!!document.getElementById('vhub');
+$$('[data-vgo]').forEach(a=>{if(!VHUB&&ROUTES.visa)a.href=ROUTES.visa+'?go='+a.dataset.vgo});
+$$('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href');if(h.length>1&&!document.getElementById(h.slice(1))){a.href=ROUTES.home+h;a.removeAttribute('data-help');a.removeAttribute('data-story')}});
+$$('[data-route]').forEach(a=>{const u=ROUTES[a.dataset.route];if(u)a.href=u;else if(a.dataset.route==='visa'&&!VHUB){a.href=ROUTES.home+'#visa'}});
+if(VHUB)$$('[data-route=visa]').forEach(a=>a.href='#top');
+$$('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();toast('This link goes live with the full site.')})});
+
+}
+</script>
+</body>
+</html>

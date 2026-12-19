@@ -1,0 +1,27 @@
+<div class="app">
+ <aside class="sb" id="sb" aria-label="Cockpit navigation">
+  <a class="sb-br" href="#/overview"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>FOUR WINDS</b><small>STAFF COCKPIT</small></div></a>
+  <nav id="nav" aria-label="Areas"></nav>
+  <div class="sb-sp"></div>
+  <a class="ni" href="#/settings" data-r="settings"><svg class="ico"><use href="#i-sliders"/></svg><span>Settings</span></a>
+  <button class="sb-me" id="me" type="button" aria-haspopup="true"></button>
+  <p class="sb-live" id="live"><i></i><span>Connecting…</span></p>
+ </aside>
+ <div class="mn">
+  <header class="tb">
+   <button class="ib burger" id="burger" type="button" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+   <div class="tb-t" id="crumb"></div>
+   <button class="tb-s" id="openPal" type="button"><svg class="ico"><use href="#i-search"/></svg><span>Search leads, refs, phones, commands</span><kbd>⌘K</kbd></button>
+   <button class="ib" id="bell" type="button" aria-label="Notifications" aria-haspopup="true"><svg class="ico"><use href="#i-bell"/></svg></button>
+   <button class="ib" id="theme" type="button" aria-label="Switch light or dark"><svg class="ico"><use href="#w-moon"/></svg></button>
+   <button class="btn red" id="newLead" type="button"><svg class="ico"><use href="#i-plus"/></svg><span>New lead</span></button>
+  </header>
+  <main id="view" class="vw" tabindex="-1"></main>
+ </div>
+</div>
+<nav class="mtab" id="mtab" aria-label="Quick navigation"></nav>
+<div class="dov" id="dov" aria-hidden="true"><aside class="drw" id="drw" role="dialog" aria-modal="true" tabindex="-1"></aside></div>
+<div class="mov" id="mov" aria-hidden="true"><div class="mdl" id="mdl" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div class="pal" id="pal" aria-hidden="true"><div class="pal-b" role="dialog" aria-label="Search and commands"><div class="pal-i"><svg class="ico"><use href="#i-search"/></svg><input id="palI" placeholder="Search leads, refs, phones — or type a command" autocomplete="off" spellcheck="false" aria-controls="palL"></div><ul id="palL" role="listbox"></ul><div class="pal-f"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></div></div></div>
+<div class="pop" id="pop" role="menu"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
