@@ -72,6 +72,15 @@ if (html.includes("redesign preview") && /claude:search/.test(html)) throw new E
 const bridge = readFileSync(join(HUB, "bridge.js"), "utf8");
 const V = sha(html + bridge).slice(0, 10);
 patch("bridge version", "hub.js?v=__V__", `hub.js?v=${V}`);
+
+// flagship restyle: a non-destructive look-only layer (src/modules/mytrips/hub/flagship.css →
+// public/my-trips/hub-flagship.css), linked after the page's inline <style> and scoped under <html class="mt-flag">.
+// Aligns the hub to the Four Winds flagship design system; see docs/site/MYTRIPS-FLAGSHIP-BRIEF.md (and HANDOFF.md).
+const flagCss = readFileSync(join(HUB, "flagship.css"), "utf8");
+const CV = sha(flagCss).slice(0, 10);
+patch("flagship scope", '<html lang="en">', '<html lang="en" class="mt-flag">');
+patch("flagship css", "</style>\n", `</style>\n<link rel="stylesheet" href="/my-trips/hub-flagship.css?v=${CV}">\n`);
+
 const [head, tail] = html.split("__DATA__");
 if (tail === undefined || tail.includes("__DATA__")) throw new Error("the page must hold exactly one __DATA__");
 const out = `// Built by scripts/mytrips/build-hub.mjs from src/modules/mytrips/hub/page.html — do not edit.
@@ -83,4 +92,5 @@ mkdirSync(join(ROOT, "src/modules/mytrips/generated"), { recursive: true });
 writeFileSync(join(ROOT, "src/modules/mytrips/generated/hub.ts"), out);
 mkdirSync(join(ROOT, "public/my-trips"), { recursive: true });
 copyFileSync(join(HUB, "bridge.js"), join(ROOT, "public/my-trips/hub.js"));
-console.log(`my trips hub: page ${(html.length / 1024).toFixed(0)} KB, 12 patches, bridge → public/my-trips/hub.js (v ${V})`);
+writeFileSync(join(ROOT, "public/my-trips/hub-flagship.css"), flagCss);
+console.log(`my trips hub: page ${(html.length / 1024).toFixed(0)} KB, 14 patches, bridge → public/my-trips/hub.js (v ${V}), flagship css (v ${CV})`);

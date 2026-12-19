@@ -1,0 +1,103 @@
+/*
+ * My Trips (trip hub) — Flagship restyle layer.
+ *
+ * A NON-DESTRUCTIVE override for the reviewed hub page (src/modules/mytrips/hub/page.html, sha256-locked).
+ * scripts/mytrips/build-hub.mjs copies this to public/my-trips/hub-flagship.css and links it after the page's
+ * inline <style>, scoped under <html class="mt-flag">. It changes nothing the page does — only how it looks —
+ * and can be removed by dropping the two build patches.
+ *
+ * It aligns the hub to the Four Winds Flagship design system (docs/site/MYTRIPS-FLAGSHIP-BRIEF.md §3):
+ * warm paper + obsidian + crimson/coral + editorial Newsreader serif + the original non-pill radii + the
+ * original distinct status hues. Reference implementation on a dense app: public/cockpit/cockpit-1.css.
+ *
+ * Scope: every rule is prefixed `html.mt-flag` so it out-specifies the page's `:root`/element rules and never
+ * leaks. Light mode only in this pass; obsidian dark mode + the per-page handoff contract are the next step
+ * (see docs/site/MYTRIPS-FLAGSHIP-HANDOFF.md).
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;500&display=swap");
+
+/* ── 1. retarget the hub's design tokens to the flagship palette ─────────────────────────────────── */
+html.mt-flag {
+  /* warm paper, not cool grey */
+  --bg: #f8f7f5;
+  --card: #ffffff;
+  --line: #e6e4df;
+  --line2: #efece6;
+  /* warm ink / taupe muted */
+  --ink: #141413;
+  --ink2: #3d3d3a;
+  --muted: #6c6a64;
+  --faint: #8f8c84;
+  /* 4winds crimson replaces the teal primary everywhere the page references --teal */
+  --teal: #bd1636;
+  --teal-d: #9e112c;
+  --teal-50: #fdf2f4;
+  --teal-100: #f7dbe1;
+  /* the original distinct status hues */
+  --ok: #1d7a3c;        --ok-50: #ecf7ef;
+  --amber: #a3620a;     --amber-50: #fdf4e6;
+  --red: #bd1636;       --red-50: #fdf2f4;
+  --blue: #2453a0;      --blue-50: #edf3fc;
+  /* warm shadow, not blue-black */
+  --sh: 0 1px 2px rgba(45,38,30,.05), 0 2px 8px rgba(45,38,30,.06);
+  /* type + the signature dark accent */
+  --f: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --serif: "Newsreader", "Noto Serif Ethiopic", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --coral: #ff7b93;
+}
+
+/* ── 2. editorial serif for the display voice (keep small UI labels in Inter) ────────────────────── */
+html.mt-flag h1,
+html.mt-flag h2,
+html.mt-flag .hero h1,
+html.mt-flag .day h2,
+html.mt-flag .brand {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+html.mt-flag .brand small { font-family: var(--f); font-weight: 500; letter-spacing: 0; }
+
+/* ── 3. data / IDs / metrics in tabular mono ─────────────────────────────────────────────────────── */
+html.mt-flag .big,
+html.mt-flag .stats .v,
+html.mt-flag .cd .n b,
+html.mt-flag .kv dd,
+html.mt-flag .num,
+html.mt-flag .tbl .num {
+  font-family: var(--mono);
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── 4. original radii: de-round the tab bar (the brief pushes back hard on pill tabs) ───────────── */
+html.mt-flag .nav { border-radius: 14px; background: #f1efe9; border-color: #e6e4df; }
+html.mt-flag .nav button { border-radius: 10px; }
+html.mt-flag .nav button:hover { background: #e7e3da; }
+
+/* ── 5. warm the neutral surfaces the page hard-codes to cool greys ──────────────────────────────── */
+html.mt-flag .top { background: rgba(248,247,245,.9); }
+html.mt-flag .btn { background: #fff; }
+html.mt-flag .btn:hover { border-color: #d4d1ca; background: #faf9f7; }
+html.mt-flag .chip { background: #f1efe9; color: var(--ink2); }   /* neutral chip only; status chips keep their hue */
+html.mt-flag .icb:hover,
+html.mt-flag .me:hover { background: #f1efe9; }
+html.mt-flag .tbl th { background: #f6f5f2; }
+html.mt-flag .bub.gr { background: #f1efe9; color: var(--ink2); }
+html.mt-flag .dchips button { background: #fff; }
+html.mt-flag .bar { background: #eceae4; }
+html.mt-flag .bar i.c { background: repeating-linear-gradient(135deg, #e7a6b2 0 6px, #f3cdd5 6px 12px); }
+
+/* ── 6. the hero becomes the flagship obsidian "attention" tile, coral accent on dark ────────────── */
+html.mt-flag .hero { background: #181715; }
+html.mt-flag .hero .bg::after {
+  background: linear-gradient(90deg, rgba(20,20,19,.94) 0%, rgba(20,20,19,.78) 38%, rgba(20,20,19,.2) 72%, rgba(20,20,19,.05));
+}
+html.mt-flag .hero a,
+html.mt-flag .hero .lnk { color: var(--coral); }
+
+/* ── 7. keep the entrance motion quiet for reduced-motion users (belt-and-suspenders) ────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html.mt-flag * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
