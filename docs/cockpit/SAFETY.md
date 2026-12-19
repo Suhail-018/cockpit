@@ -25,7 +25,7 @@ Nothing that already exists is changed: not a table, not a row, not a migration,
 ```
 app/(cockpit)/cockpit/…          the page and its sign-in
 app/api/cockpit/…                records, changes, sign-in, health, website reservations
-app/(mytrips)/my-trips/…         My Trips, the traveller portal
+app/(mytrips)/my-trips/…         My Trips, the traveller portal (new at /my-trips, classic at /my-trips/classic)
 app/api/my-trips/…               its sign-in (code + phone + SMS code), data and actions
 src/modules/cockpit/…            server code, browser adapter, the prototype's desks (legacy/)
 src/modules/mytrips/…            My Trips: server code, browser adapter, the prototype's pages (legacy/)

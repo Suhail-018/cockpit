@@ -11,7 +11,7 @@
     "build": "npm run cockpit:build && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "cockpit:build": "prisma generate --config prisma-cockpit/prisma.config.ts && node scripts/cockpit/build.mjs && node scripts/mytrips/build.mjs && node scripts/site/build.mjs",
+    "cockpit:build": "prisma generate --config prisma-cockpit/prisma.config.ts && node scripts/cockpit/build.mjs && node scripts/mytrips/build.mjs && node scripts/mytrips/build-hub.mjs && node scripts/site/build.mjs",
     "cockpit:db:check": "node scripts/cockpit/check-isolation.mjs",
     "cockpit:db:deploy": "node scripts/cockpit/check-isolation.mjs && prisma migrate deploy --config prisma-cockpit/prisma.config.ts",
     "cockpit:db:seed": "node scripts/cockpit/check-isolation.mjs && tsx prisma-cockpit/seed.ts",

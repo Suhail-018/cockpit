@@ -11,7 +11,7 @@ const ev = <T>(page: Page, js: string) => page.evaluate((s) => (0, eval)(s), js)
 async function traveller(browser: Browser | BrowserContext, code: string): Promise<Page> {
   const ctx = "newContext" in browser ? await browser.newContext() : browser;
   const page = await ctx.newPage();
-  await page.goto("/my-trips", { waitUntil: "domcontentloaded" });
+  await page.goto("/my-trips/classic", { waitUntil: "domcontentloaded" });
   await page.click(`button[data-as="${code}"]`);
   await page.waitForFunction(`ST.me === ${JSON.stringify(code)}`);
   return page;
@@ -40,7 +40,7 @@ const refresh = async (page: Page) => { await ev(page, "mtRefresh(true)"); await
 test("a traveller signs in with the booking code, the phone on the booking and a one-time code", async ({ browser }) => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
-  await page.goto("/my-trips", { waitUntil: "domcontentloaded" });
+  await page.goto("/my-trips/classic", { waitUntil: "domcontentloaded" });
   await page.fill("#siF [name=code]", "FW-DXB-0000");
   await page.fill("#siF [name=phone]", "0900000124");
   await page.click("#siF button[type=submit]");
@@ -67,7 +67,7 @@ test("a traveller signs in with the booking code, the phone on the booking and a
 
 test("a payment reported in My Trips lands in Payments › To verify; once finance verifies it, the traveller sees it paid", async ({ browser }) => {
   const t = await traveller(browser, "FW-CHN-K8QM");
-  await t.goto("/my-trips#pay", { waitUntil: "domcontentloaded" });
+  await t.goto("/my-trips/classic#pay", { waitUntil: "domcontentloaded" });
   await t.waitForFunction("ST.view === 'pay'");
   const pid = await t.getAttribute("[data-pay]", "data-pay");
   await t.click(`[data-pay="${pid}"]`);
@@ -88,7 +88,7 @@ test("a payment reported in My Trips lands in Payments › To verify; once finan
 
 test("a change request reaches the advisor, and their answer shows in My Trips", async ({ browser }) => {
   const t = await traveller(browser, "FW-CHN-K8QM");
-  await t.goto("/my-trips#help", { waitUntil: "domcontentloaded" });
+  await t.goto("/my-trips/classic#help", { waitUntil: "domcontentloaded" });
   await t.waitForFunction("ST.view === 'help'");
   await t.click("#chF [data-ch]");
   await t.fill("#chF [name=d]", "Can we move the trip one week later? My mother can only travel from the 17th.");
@@ -106,7 +106,7 @@ test("a change request reaches the advisor, and their answer shows in My Trips",
 
 test("passport details, an emergency contact and an upload reach the booking and the visa desk", async ({ browser }) => {
   const t = await traveller(browser, "FW-DXB-G3YN");
-  await t.goto("/my-trips#todo", { waitUntil: "domcontentloaded" });
+  await t.goto("/my-trips/classic#todo", { waitUntil: "domcontentloaded" });
   await t.waitForFunction("ST.view === 'todo'");
   // passport details for Amen (t5), who had none
   await t.click('[data-tog="pp:t5"]');

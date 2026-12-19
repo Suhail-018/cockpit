@@ -28,7 +28,7 @@ test.beforeAll(() => {
 for (const code of CODES) {
   test(`My Trips shows the same as the prototype on every page: ${code}`, async ({ browser }) => {
     const app = await (await browser.newContext()).newPage();
-    await app.goto("/my-trips", { waitUntil: "domcontentloaded" });
+    await app.goto("/my-trips/classic", { waitUntil: "domcontentloaded" });
     await app.click(`button[data-as="${code}"]`);
     await app.waitForFunction(`ST.me === ${JSON.stringify(code)}`);
     const data = await ev<string>(app, "JSON.stringify(D)");

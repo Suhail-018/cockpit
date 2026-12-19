@@ -1,0 +1,8 @@
+{
+ "note": "Earlier contents of files whose \"@/\" imports the installer may have rewritten, by path (0.4.0). update.mjs uses them to recognise such files as unchanged by you.",
+ "files": {
+  "app/(mytrips)/my-trips/route.ts": [
+   "import type { NextRequest } from \"next/server\";\nimport { ConfigError, isDemo } from \"@/modules/cockpit/server/env\";\nimport { html } from \"@/modules/cockpit/server/http\";\nimport { getTravellerPhone } from \"@/modules/mytrips/server/auth\";\nimport { CODE_COOKIE } from \"@/modules/mytrips/server/http\";\nimport { myTripsPage, notSetUpPage } from \"@/modules/mytrips/server/pages\";\nimport { loadRecords, view } from \"@/modules/mytrips/server/store\";\n\nexport const dynamic = \"force-dynamic\";\n\n/** GET /my-trips — the traveller portal: their trips if signed in, the sign-in screen otherwise. */\nexport async function GET(req: NextRequest) {\n  try {\n    const who = await getTravellerPhone(req.headers);\n    const v = view(await loadRecords(), who?.phone ?? null, req.cookies.get(CODE_COOKIE)?.value ?? null, isDemo());\n    return html(myTripsPage(v, v.demo));\n  } catch (e) {\n    if (e instanceof ConfigError) { console.error(e.message); return html(notSetUpPage(), 503); }\n    throw e;\n  }\n}\n"
+  ]
+ }
+}

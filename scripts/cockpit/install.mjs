@@ -81,7 +81,7 @@ else {
   const viaAlias = aliasRoot && SRC.startsWith(aliasRoot) ? "@/" + toPosix(relative(aliasRoot, SRC)) + "/" : undefined;
   const where = aliasRoot ? (toPosix(relative(target, aliasRoot)) ? `means ${toPosix(relative(target, aliasRoot))}/` : "means the app's top folder") : "is not set up";
   say(`  imports: "@/" ${where} in your app — the cockpit's imports will use ${viaAlias ?? "relative paths"}`);
-  rewrite = (r, text) => text.replace(/(["'])@\/((?:modules\/cockpit|generated\/cockpit-prisma)[^"']*)\1/g, (_m, q, p) => {
+  rewrite = (r, text) => text.replace(/(["'])@\/((?:modules\/(?:cockpit|mytrips|site)|generated\/cockpit-prisma)[^"']*)\1/g, (_m, q, p) => {
     if (viaAlias) return q + viaAlias + p + q;
     let rel = posix.relative(posix.dirname(dest(r)), "src/" + p);
     if (!rel.startsWith(".")) rel = "./" + rel;

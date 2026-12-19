@@ -4,7 +4,12 @@ My Trips is the prototype "My Trips · Four Winds" (version 5, the white design 
 Next.js app and on the same records as the staff cockpit. A traveller and the team now look at **one booking**: what
 the traveller sends lands on the desk that finishes it, and what a desk does shows up in My Trips.
 
-Open it at `/my-trips`. With `COCKPIT_DEMO=1` the sign-in screen also lists the six demo travellers.
+> **0.5.0:** this page describes the classic My Trips, now at `/my-trips/classic`. `/my-trips` serves the new design
+> (trip hub) on the same records and API — see `MYTRIPS-HUB.md`. Everything below about the server, the records and the
+> desks applies to both.
+
+Open it at `/my-trips/classic` (or `/my-trips` with `COCKPIT_MYTRIPS_UI=classic`). With `COCKPIT_DEMO=1` the sign-in
+screen also lists the six demo travellers.
 
 ## How the two connect
 
@@ -40,7 +45,7 @@ records they were made from.
 - **The server side:** `src/modules/mytrips/server/` — `auth.ts` (sign-in), `project.ts` (the trip), `store.ts`
   (reading the records and turning actions into events and booking changes, each write checked against the record's
   version and kept in the audit log), `pages.ts`.
-- **Routes:** `/my-trips` (the page) and `/api/my-trips/{data, state, sign-in/start, sign-in/verify, sign-in/demo, sign-out}`.
+- **Routes:** `/my-trips` (the new page) and `/my-trips/classic` (this one), and `/api/my-trips/{data, state, sign-in/start, sign-in/verify, sign-in/demo, sign-out}`.
 
 ## Sign-in and safety
 

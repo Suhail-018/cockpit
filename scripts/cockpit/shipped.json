@@ -1,20 +1,24 @@
 {
-"note": "sha256 of every file as shipped in the earlier zips (12 Dec: fourwinds-cockpit-dropin.zip, 13 Dec: fourwinds-cockpit-mytrips.zip). update.mjs replaces a file only if it is still one of these, i.e. you never changed it.",
+"note": "sha256 of every file as shipped in the earlier zips (12 Dec: fourwinds-cockpit-dropin.zip, 13 Dec: fourwinds-cockpit-mytrips.zip, 13 Dec evening: fourwinds-cockpit-mytrips-site.zip, version 0.4.0). update.mjs replaces a file only if it is still one of these, i.e. you never changed it.",
 "files": {
 ".env.example": [
 "6fcec007644bfb1b5397aa5f548854c1aa1071d300c50fa49e6ba41a13a00e04",
-"6fcec007644bfb1b5397aa5f548854c1aa1071d300c50fa49e6ba41a13a00e04"
+"6fcec007644bfb1b5397aa5f548854c1aa1071d300c50fa49e6ba41a13a00e04",
+"bd8ef3f9ea0fe866da33e4538fdfdfa505749f72cbc944cb52f09425d57a93ec"
 ],
 ".gitignore": [
 "8dbe3490c17265e989f119f829d80fe6ceb2ead8d7f5cf11068b9a1775dcf9dd",
-"7f5fd86edf83fada6526c8a28eb7eec9493f4d0605ac1677e6b5e0f75ca8055c"
+"7f5fd86edf83fada6526c8a28eb7eec9493f4d0605ac1677e6b5e0f75ca8055c",
+"52d2814a290b698834509478e8b73c6df8c65076b9c6198fd68f0bed7492e52e"
 ],
 "CLAUDE.md": [
-"ce9a936dba076572d5e33201e8a9d301056d0b63578616b84949214942cb5616"
+"ce9a936dba076572d5e33201e8a9d301056d0b63578616b84949214942cb5616",
+"5839196d221bb88bacb017ebb95d4203dbfc94df6e4cc238d17637b815ac930f"
 ],
 "README.md": [
 "0cf6dd543e4fe2c86b04d18b5b49cce6a4117b888e90a4bf276f2f6e4cd6b3d0",
-"01082ceb97aa840a1f613286c8250442ffbcc1679a156bf3eb0d9bcae0a90b44"
+"01082ceb97aa840a1f613286c8250442ffbcc1679a156bf3eb0d9bcae0a90b44",
+"9b054a59a7c9f18f46cd591c4eeae5adb879d26de4ba1d6d34f6f7e711b992bd"
 ],
 "app/(cockpit)/cockpit/route.ts": [
 "820ae994818e02e03bc3b9bbb086b662b8551a3b327ac982f86829be359d8c3a",
@@ -91,7 +95,8 @@
 ],
 "docs/cockpit/MERGE.md": [
 "77e4f687346f723adf37bc386439301a6550eb97df32e7e7c55b400dff31c436",
-"1b02ca3ff8732240cb99e1346b2fc9d6e164c1570f4b11f9d8adc44f1fa1b618"
+"1b02ca3ff8732240cb99e1346b2fc9d6e164c1570f4b11f9d8adc44f1fa1b618",
+"28f16babaf537d23dc2fbda9390a6d7b52556f26b6088b2e5978f6e82b1583f0"
 ],
 "docs/cockpit/MYTRIPS.md": [
 "ce693f6521497fee71b447c0550974b8546ee70d9d6a6f0bafb87fcd0804128c"
@@ -126,7 +131,8 @@
 ],
 "package.json": [
 "6b3b1802b22b26d048828718bc66121236f60c918bc0c5f36977036faeb35a3c",
-"55076f1eb164eaa566248f0cacaea50e9325654bb6b21d869a431f3e352b1ae7"
+"55076f1eb164eaa566248f0cacaea50e9325654bb6b21d869a431f3e352b1ae7",
+"96abfcd0bd9987f908087d997c31bfcf13bc0a8687280eb588580fa16522765e"
 ],
 "prisma-cockpit/migrations/20261212000000_cockpit_init/migration.sql": [
 "858568bfdfdb2f23f5ec6db9d52e649d8c8ca8e580d77ab1317af74d49be9463",
@@ -210,10 +216,12 @@
 ],
 "scripts/cockpit/install.mjs": [
 "7ef558cffc02dae5d3a487997583c1f86a1178de8c86b1aa8fa13c2cabd8dbb0",
-"c9c9d78ae0c9d4c1cfd1f24b00c6f628c579236ab605a243c176aefa979430fe"
+"c9c9d78ae0c9d4c1cfd1f24b00c6f628c579236ab605a243c176aefa979430fe",
+"bf4dae830d36331649f7895f13b76eb0a8234950ce432f28f30edf95e8d599dd"
 ],
 "scripts/cockpit/update.mjs": [
-"fc6a5c87d7e4dd3a0489a2902a4156145aa084b5f525c794787d76ef8375bd47"
+"fc6a5c87d7e4dd3a0489a2902a4156145aa084b5f525c794787d76ef8375bd47",
+"e5e0843d4305aaa9e03a8a7691b070ebdf840c963661a85554b2fd15cea2fd3c"
 ],
 "scripts/mytrips/build.mjs": [
 "3975724fdd0ef733a7242f1476a14b0a0190bb498eb20425ddc8f1184241f9c1"
@@ -447,6 +455,279 @@
 "tsconfig.json": [
 "3788b07ed116c86731906ea869c55ad91ad57b3954bd9272c52de50121be26cf",
 "3788b07ed116c86731906ea869c55ad91ad57b3954bd9272c52de50121be26cf"
+],
+"app/(site)/v3/[[...slug]]/route.ts": [
+"34384544eedb06898e41e431678150a2e2dd11a170bd02380ce9757585448e8b"
+],
+"app/api/site/leads/choice/route.ts": [
+"24b078400c9f45113b0f40b35d618b7910e49a97ad9437e1468235cdcdaa2204"
+],
+"app/api/site/leads/route.ts": [
+"bcc8227ee20b997174d253a00e88ec9c9cef7f81ee48098b55c551b20b348b33"
+],
+"app/api/site/live/route.ts": [
+"183f489c16fac88e3f62fd654c6e9320e39a6f6774208bd9eca4b2a963d97696"
+],
+"app/api/site/reserve/route.ts": [
+"3f37d3277c2d14d5a23ea1bce2121d493f6edff2c0d3200ee1fa2195448c71f8"
+],
+"app/api/site/subscribe/route.ts": [
+"35fccdef8e178432f1920a5288c044e17888cfa9bc2463fde28adc6e5ecb0f52"
+],
+"docs/site/BACKEND.md": [
+"15dbe8d25f6f734cc930ac76c6f0d8b0e6e9add492cb0f7f345c40c6459f1d9e"
+],
+"docs/site/COMPARE.md": [
+"014789ed0d7f22b0f36a1af314b1365a197fb4567d81580eb7dbb1b983ddb615"
+],
+"docs/site/PLAN.md": [
+"b1185866506dc5dc820ebd32dd652297f46e6548cec4e22eebf5bf26f440d64c"
+],
+"docs/site/SITE.md": [
+"c29372b726c2a124708daa37763e1e533a2a79e9ea7cb58ef2c8981c46cdf50d"
+],
+"public/site/img/c-dubai.webp": [
+"971e9918e3f9c234cf7ceafa4f0368a3d62b39bda25c93dd8e94e35c0c773b82"
+],
+"public/site/img/c-paris.webp": [
+"9b05b5cb6915724b080341a14849bfb39c5c133c09437bca949acffe586572e8"
+],
+"public/site/img/c-safari.webp": [
+"6ad87a5a995e489d549bce658f7948a42a17354ba0df8e4b117d7865dfcf9839"
+],
+"public/site/img/c-singapore.webp": [
+"632af51115b354b520d46d0bd7d0ce9059a4bbc9de7f8b4c3a2e70e1d10cc762"
+],
+"public/site/img/canton.webp": [
+"d70e3c02ebe22d06810113ddde7fde9c5d9e3c34dc254c889a240ff7f764f6e9"
+],
+"public/site/img/dubai-big.webp": [
+"42c489404f041fe2fe10eb4287c4c1cced7a839b29ec4a6d793cab76f30322f6"
+],
+"public/site/img/feat-dubai.webp": [
+"1a2cb34a244a404c0ecea0a53dbe580e2dd1d27fb1d1ef87275838b6ab502b23"
+],
+"public/site/img/g-beach.webp": [
+"d8a3dd757d4df6f8596bd6bc3747f1918634e213d40c6a00904516d5b85e1b53"
+],
+"public/site/img/g-car.webp": [
+"3b057a5febb328a732851ee8f0d8818f5a375407c869000c294dcdbef7ee0adc"
+],
+"public/site/img/g-dubai.webp": [
+"bbdc8892991c4fbda51e250978e2f409548a1aa0780e4a5280c4fdb0a2b0f22e"
+],
+"public/site/img/g-resort.webp": [
+"090681d9248182c0c16316cd31da1665fc547f868d3bc45dbb619e72d0686fd1"
+],
+"public/site/img/h1.webp": [
+"880ff4fbcb02c12621ae46409f1db64c21eb1bb92abe29280d2c58514f0152bc"
+],
+"public/site/img/h2.webp": [
+"d5f36fe344631b66d6b266df7f6582af6c207ac4034e103c1392200da5882967"
+],
+"public/site/img/hero2-m.webp": [
+"1eb63078afcbe6719c930561eede94c847f6d713e43cafa4ef87cae62dbf5aab"
+],
+"public/site/img/hero2.webp": [
+"3132dff54ac1956de10978539159570b55f2df5ed28a42cca8d758941c5cab6b"
+],
+"public/site/img/j-canton.webp": [
+"0df7df064a02c3e6d2c7325102fc83841fb6a0be3fffbb9e6b4b2733d1e138a9"
+],
+"public/site/img/j-china.webp": [
+"019403c02b98508934a5c6b453ce7d9eca46c3dc241d165f1255de8c468730ee"
+],
+"public/site/img/j-dubai.webp": [
+"ad2e486e90bda180827ae382030b4ab851b0d902878a96f6d5e9e118a132072a"
+],
+"public/site/img/j-lalibela.webp": [
+"7f9d3784bc970fec1f42c946cb374497db56bd304f3483cf5865c996ba488174"
+],
+"public/site/img/j-mauritius.webp": [
+"16850c7ea58cda974164334cd8e9de912950d303213757a09fa5c536ddf788af"
+],
+"public/site/img/j-paris.webp": [
+"905a2ab01bf8e0f7ca434f792f3fb30405a4693272d3f531740993a533ff39ce"
+],
+"public/site/img/j-safari.webp": [
+"3dec681bc612aed56fcc42f256a584e2e44373bed60607d4c734a1a367111cad"
+],
+"public/site/img/j-singapore.webp": [
+"1253552caebaa1720114ac7434123f50c265599111f6d00ff5fb0a493c544c66"
+],
+"public/site/img/j-uae.webp": [
+"0c1c1059b896c82c4e721945ed2762b27443d03036aeca061c014dbd68ede4da"
+],
+"public/site/img/jmap.webp": [
+"4654ebe9fe81af7816dec67ffecb18a513d21e73889461b4e1d7c07831cd5912"
+],
+"public/site/img/map-dots.svg": [
+"6ef3c440b7185257180e1815b666cfb35c0cc0cc029ccbf19983ac59422c4441"
+],
+"public/site/img/map-white.webp": [
+"884eaec49e6e1f06178fcf46ff14e2c24564ad53aa258c814a3c94d653505c80"
+],
+"public/site/img/p-honey.webp": [
+"79d69882837ba431783262a71df215b1816ddd2efe5d84b956a32d358c6fd463"
+],
+"public/site/img/p-lal.webp": [
+"8c5ece8c20a025e785aed0ccf7bfcda46cd47afc536048399f7d95b00140ca92"
+],
+"public/site/img/p-safari2.webp": [
+"f84c0fea86ae45c7681e2a0bc1ef9d6d043020ac3384602070d7188e6cb69426"
+],
+"public/site/img/p-trade.webp": [
+"2443f5f711c23aaef4532e630571c2650f36e7343294d00936f45770ba082c4b"
+],
+"public/site/img/p-when.webp": [
+"51df3c7c2e06e8fdc85d2d133d2aaf8f2fde4a758b84604b058d8ff33f287aa8"
+],
+"public/site/img/p-who.webp": [
+"84387a5b5d8a4ff49c3fc6335b3892b684ece5e244541da3ca8de5bc8e946bbc"
+],
+"public/site/img/plane2.webp": [
+"db5107c58c12a8fad1930bd368b5ab823394562308bd487a8000183f2b1523cc"
+],
+"public/site/img/s1.webp": [
+"4016812174b944d020a4317078b0c6c49aa2928a39eef63bf99f3bd8b40ac40c"
+],
+"public/site/img/s2.webp": [
+"35e4cc40b72b5223e9539af962f8baad67f038f7a4298edb88ef6c16e77b7585"
+],
+"public/site/img/s3.webp": [
+"ae9220e3bf200b3cccabb99fe66394cea85b667e97235471699c8df5bd6c72e0"
+],
+"public/site/img/s4.webp": [
+"2f4faeaf5de5149275520078a7931d7127d93deed425151ca5654b8bdcfa5c12"
+],
+"public/site/img/s5.webp": [
+"afe57dba051b9978a78d57923025d22d05b5d2468975527b6cda51514861c599"
+],
+"public/site/img/s6.webp": [
+"85b5de272bde0a1b0f9be794cc5b3dc379c710b2623e9a71c6614265bcf5b3a7"
+],
+"public/site/img/sv1.webp": [
+"9035080918d5ec0cffd74b1964de1017276666bca9ccc7424d58be5b02c29696"
+],
+"public/site/img/sv2.webp": [
+"d92054038001ea51838d5703963605a7f8d586c49b84b775eb4dca531208803e"
+],
+"public/site/img/sv3.webp": [
+"ee9393b96c243f07c50e073d79cbd5654303c95c35dc6ace380f04841655bef3"
+],
+"public/site/img/sv4.webp": [
+"bfca5700290feb91e72dcf61fc5025a5eb575d893f3e314baecf93b5c950dabc"
+],
+"public/site/img/sv5.webp": [
+"2d2877485d129a5241a7731c96ab6463b89dd45702fa8a13f71076e25b3660e8"
+],
+"public/site/img/sv6.webp": [
+"69c09e411564f127abfa0f7052f3cbc9c699c77b88b91d567c15b7cd6a9acb12"
+],
+"public/site/img/t-burj.webp": [
+"a784a663c618e229463ea693a45f6613c8dc4a3bab71fa6e91ad84ca20f7f73d"
+],
+"public/site/img/t-canton.webp": [
+"d6cd4af8fb1e857f19c25e00f322a18d870f60cfa5b120a4bf4913d7574845d7"
+],
+"public/site/img/t-desert.webp": [
+"f38e6588dbd7a8a39c492637c8a7488bfd1b9b3bc8d52bad320dc6f9de98aa8a"
+],
+"public/site/img/t-dhow.webp": [
+"995e553383c6e4eb5dc838e4cf8931336cc407c2e4ff61d1745265deaa8bac70"
+],
+"public/site/img/t-dubai.webp": [
+"3bb561945c86033d9b7dfd444133a5a52141d58f5207a6cc261c6fba4af49479"
+],
+"public/site/img/t-mosque.webp": [
+"ffe9064ca4744a5310d9aa45d8f2a10bca000357fbe7f13bdcfd4b52f02ca292"
+],
+"public/site/img/t-old.webp": [
+"9bd75f8540a391b6810d9f83e7f5cebee1258945e45ebc15986a8e1c5f5e44d2"
+],
+"public/site/img/t-paris.webp": [
+"fd8d97481d0bd4eb27aad28c1445e0b502d41525e436e12b0a261ab905527abe"
+],
+"public/site/img/t-safari.webp": [
+"70f8fd95ff1f82c6b1bef783839c707d03b69a885d29e09eda7d227368d4954a"
+],
+"public/site/img/team.webp": [
+"061cab66a4adabf94dd8125bf1121cc3905c95b91cd6e0ac83f1b93fea04f62d"
+],
+"public/site/img/up-dubai.webp": [
+"151c47196a591d5b87864d555f307e0dc5cafdaa7a3a743f873135e88cf63993"
+],
+"public/site/img/v-thailand.webp": [
+"30d298dc5d2d1559ccd996c92849ed852da844e1a0f2193738aacfda1b06b884"
+],
+"scripts/cockpit/shipped.json": [
+"44c4a03a9ea54042c5a248df4486fa18954bb3673fcf2b2d2475bc0e6bc4cecc"
+],
+"scripts/site/build.mjs": [
+"efef188ab33bed0f5ee735d62a9421137bf5faa452d9ee09df7b2c47b15886ce"
+],
+"src/modules/site/adapter/bridge.js": [
+"30d31a4503774ca60554796b10e146112e1adce116aa39ce9487992fc2d87b63"
+],
+"src/modules/site/legacy/SOURCES.json": [
+"538ff74a04e32eb03b6858cd99f815b46256bb20b25145694b3d969582468385"
+],
+"src/modules/site/legacy/about.html": [
+"6ea8cb236ce5bdef1eb4a88a14468ddf9cd57ce78d381c1f30619902e81f0198"
+],
+"src/modules/site/legacy/canton.html": [
+"fb0a0c789a91027dd788e1b5ff5cca4722d141f11451513a4bc530c809f504cf"
+],
+"src/modules/site/legacy/explore.html": [
+"6d55efa9c672a02bf21cbd0ef67f669510ed8c2aa6cac2b485d9cc75f4f2a1c2"
+],
+"src/modules/site/legacy/flights.html": [
+"88da06a3173eaa425c8830de487f3f2e59c7521627965dd6c184ac9a5eee5f82"
+],
+"src/modules/site/legacy/home.html": [
+"d72297467ef3d0a413c8f997349803071517f7260e339cb4d5ee8b05a0182b17"
+],
+"src/modules/site/legacy/journeys.html": [
+"7c17893298bbad281e4a3ab340f5e1f1c8e19865ab53cffa60e776fd97f35c89"
+],
+"src/modules/site/legacy/plan.html": [
+"0d08552e1c39b1612f9723051397c47592b7dc7de552f910de1fa861e6339a14"
+],
+"src/modules/site/legacy/reserve.html": [
+"349f6a7e27267c4df76b457b8dfb9cf9575df1f0389e5e6638eac47175ad0d69"
+],
+"src/modules/site/legacy/trip.html": [
+"49688fa95cce35450adfc3ca7ab5a96695f20aeadae545d9c404be78b875350d"
+],
+"src/modules/site/legacy/visa.html": [
+"dd40feb4366811ffc83ad823e5390594fbfa7c1b1f578135f28a48ecd410b2b1"
+],
+"src/modules/site/server/catalog.ts": [
+"f4445b141a437273efdb7ada28a1554d43c40a541444d7c264d6f4ef2f0e60f1"
+],
+"src/modules/site/server/guard.ts": [
+"30254469c2236028388d00b063fbf616c6ec75d789e49a886d567dcc84b3946a"
+],
+"src/modules/site/server/leads.ts": [
+"380a29a413bc4034639669e8e7d1bcff9d69b8728b211239f26bf12225f592bd"
+],
+"src/modules/site/server/pages.ts": [
+"fc5e34d3a713e7fa8122d756c25dd71ec5f71e710b6b2fff908225c81aef2c6d"
+],
+"src/modules/site/server/reserve.ts": [
+"b1130bf4976e7953657de9bd4c45ef653551addb705ff134b14b9d5c9f13c64f"
+],
+"src/modules/site/server/routing.ts": [
+"7d965ab1f26cb8d4038b6b59aa252ce5e38126957a925d34afbda2b837241ce4"
+],
+"src/modules/site/server/store.ts": [
+"fa7755fd90e9919c8e0ee298da684eeffbfc3a1e8b7d49ff0c7c8dfdc4be8c49"
+],
+"src/modules/site/site.json": [
+"12189f24afc510e98e6e1e048e157b0264f1a047a3dd1197bab1fe0e59718df5"
+],
+"tests/cockpit/site.cockpit.ts": [
+"dc8101adba7c2b00d148fd3235fdf82d1c423f27b4d905c24cf8e5d8e8a2b27e"
 ]
 }
 }

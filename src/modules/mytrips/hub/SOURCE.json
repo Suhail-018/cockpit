@@ -1,0 +1,11 @@
+{
+  "what": "The new My Trips (trip hub) as reviewed: the page template of the claude.ai artifact \"My Trips — redesign preview\". page.html stays byte for byte; scripts/mytrips/build-hub.mjs applies the app's patches.",
+  "artifact": "fe68762c-8a2a-45ef-b4c5-bb918240a865",
+  "artifact_version": "1797714954-9681",
+  "reviewed": "2026-12-16, wrapping fix 2026-12-19",
+  "page": "page.html",
+  "page_sha256": "63cd107a5a4531f0769514b19c6f3fdadd12db52a2ef48160727c56323117c43",
+  "preview_sha256": "415b189e5018b0fa04dc8eebda9adfa9e6e187aac40934f570c9d8768a040c86",
+  "preview_data": "src/modules/mytrips/legacy/prototype-data.json",
+  "images": "the journey photos are the public site's (public/site/img/j-*.webp), identical files"
+}

@@ -10,8 +10,10 @@ Better Auth), on **one set of records**:
 
 - **the staff cockpit** at `/cockpit`: 12 desks (Overview, Leads, Quotes, Bookings, Flights, Payments, Visa,
   Suppliers, Journeys, Content, Reports, Settings);
-- **My Trips** at `/my-trips`: the traveller portal. A traveller's payment report, upload, change request, feedback and
-  details land on the cockpit desk that finishes them, and what a desk does shows up in My Trips;
+- **My Trips** at `/my-trips`: the traveller portal — the new design (trip hub, `docs/cockpit/MYTRIPS-HUB.md`); the
+  classic one stays at `/my-trips/classic` (`COCKPIT_MYTRIPS_UI=classic` puts it back at `/my-trips`). A traveller's
+  payment report, upload, change request, feedback and details land on the cockpit desk that finishes them, and what a
+  desk does shows up in My Trips;
 - **the public website** at `/v3`: the ten approved pages. Prices, nights, departures and seats come from the Journeys
   desk; each of its 11 forms becomes a lead routed by the cockpit's rules; Reserve creates a won lead + a booking that
   holds the seats 48 hours (Finance verifies reported payments; the traveller opens it in My Trips).
@@ -24,7 +26,8 @@ own back end (`docs/DATA-MODEL.md` there).
 ## How it is built (keep it this way)
 
 - **Exact port first.** The prototypes' own code is in `src/modules/cockpit/legacy/`, `src/modules/mytrips/legacy/` and
-  `src/modules/site/legacy/`, byte-identical to the published prototypes (the My Trips and site builds check the sha256). **Don't edit legacy files.** Changes
+  `src/modules/site/legacy/`, byte-identical to the published prototypes (the My Trips and site builds check the sha256);
+  the new My Trips' page is `src/modules/mytrips/hub/page.html` (same rule, built by `scripts/mytrips/build-hub.mjs`). **Don't edit legacy files.** Changes
   go in the adapters (`src/modules/*/adapter/`), the server code (`src/modules/*/server/`), or as a patch in
   `scripts/cockpit/build.mjs` / `scripts/mytrips/build.mjs` / `scripts/site/build.mjs`. Each patch must match exactly
   as often as stated, or the build stops. The website's only browser code is `src/modules/site/adapter/bridge.js`.

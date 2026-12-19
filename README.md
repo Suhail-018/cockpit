@@ -3,8 +3,9 @@
 Three prototypes, running in Next.js on Postgres with real sign-in, on **one set of records**:
 
 - **the staff cockpit** (all 12 desks, same look, words, demo data and actions) at `/cockpit`;
-- **My Trips**, the traveller portal (every page of the prototype), at `/my-trips` — what a traveller sends lands on
-  the cockpit desk that finishes it, and what the team does shows up in My Trips;
+- **My Trips**, the traveller portal, at `/my-trips` — the new design (trip hub, 0.5.0); the classic one stays at
+  `/my-trips/classic`. What a traveller sends lands on the cockpit desk that finishes it, and what the team does shows
+  up in My Trips;
 - **the public website** (the ten approved pages) at `/v3` — live prices and seats from the Journeys desk; every form
   is a routed lead on the Leads desk; Reserve holds seats as a booking that Finance and My Trips see.
 
@@ -21,8 +22,12 @@ migrations, settings, pages or files.
 
 Start with `docs/cockpit/MERGE.md`. Why it can't harm the app: `docs/cockpit/SAFETY.md`. The test run that shows it:
 `docs/cockpit/PROOF.md`. How the cockpit port works: `docs/cockpit/PORT.md`; My Trips and how it connects:
-`docs/cockpit/MYTRIPS.md`. The website: `docs/site/SITE.md` (the port), `docs/site/BACKEND.md` (the server and the
+`docs/cockpit/MYTRIPS.md` (classic) and `docs/cockpit/MYTRIPS-HUB.md` (the new one). The website: `docs/site/SITE.md` (the port), `docs/site/BACKEND.md` (the server and the
 end-to-end flows), `docs/site/COMPARE.md` (against your main repo's back end), `docs/site/PLAN.md` (the plan and its status).
+
+## Updating from 0.4.0 (or earlier) to 0.5.0
+
+Step by step, also written for an AI assistant: `docs/cockpit/UPDATE-0.5.md`.
 
 ## Already have the cockpit from an earlier zip?
 

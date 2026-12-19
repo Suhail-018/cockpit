@@ -74,7 +74,8 @@ Open http://localhost:3000/cockpit. Sign in with any of the demo staff; the pass
 All 12 desks are there, with the same look, words, demo data and actions as the prototype. Your app's own pages work
 exactly as before.
 
-Then open http://localhost:3000/my-trips — the traveller portal, on the same bookings. Click one of the six demo
+Then open http://localhost:3000/my-trips — the traveller portal, on the same bookings (the classic design is at
+/my-trips/classic). Click one of the six demo
 travellers, or sign in as a traveller would:
 
 | Booking code | Phone on the booking | Who |
