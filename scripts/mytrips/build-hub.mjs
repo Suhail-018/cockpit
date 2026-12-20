@@ -80,6 +80,9 @@ const flagCss = readFileSync(join(HUB, "flagship.css"), "utf8");
 const CV = sha(flagCss).slice(0, 10);
 patch("flagship scope", '<html lang="en">', '<html lang="en" class="mt-flag">');
 patch("flagship css", "</style>\n", `</style>\n<link rel="stylesheet" href="/my-trips/hub-flagship.css?v=${CV}">\n`);
+// flagship: on mobile, tapping a section heading collapses/expands it (the "section dropdown" — less overwhelm).
+const accJs = `<script>(function(){var mq=matchMedia("(max-width:760px)");document.addEventListener("click",function(e){if(!mq.matches)return;if(e.target.closest("button,a,input,label,textarea"))return;var h=e.target.closest(".sec>.sh2");if(!h)return;h.parentElement.classList.toggle("closed");});})();</script>`;
+patch("flagship accordion", "</body>", `${accJs}\n</body>`);
 
 const [head, tail] = html.split("__DATA__");
 if (tail === undefined || tail.includes("__DATA__")) throw new Error("the page must hold exactly one __DATA__");
@@ -93,4 +96,4 @@ writeFileSync(join(ROOT, "src/modules/mytrips/generated/hub.ts"), out);
 mkdirSync(join(ROOT, "public/my-trips"), { recursive: true });
 copyFileSync(join(HUB, "bridge.js"), join(ROOT, "public/my-trips/hub.js"));
 writeFileSync(join(ROOT, "public/my-trips/hub-flagship.css"), flagCss);
-console.log(`my trips hub: page ${(html.length / 1024).toFixed(0)} KB, 14 patches, bridge → public/my-trips/hub.js (v ${V}), flagship css (v ${CV})`);
+console.log(`my trips hub: page ${(html.length / 1024).toFixed(0)} KB, 15 patches, bridge → public/my-trips/hub.js (v ${V}), flagship css (v ${CV})`);

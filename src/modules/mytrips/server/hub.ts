@@ -17,3 +17,15 @@ export function hubPage(boot: unknown): string {
 export function useClassicByDefault(): boolean {
   return (process.env.COCKPIT_MYTRIPS_UI ?? "").trim().toLowerCase() === "classic";
 }
+
+/**
+ * What /my-trips serves. Default is the flagship redesign; COCKPIT_MYTRIPS_UI=hub keeps the 0.5.0 trip hub,
+ * COCKPIT_MYTRIPS_UI=classic keeps the classic My Trips. /my-trips/classic is always the classic one.
+ */
+export function mytripsUi(): "classic" | "hub" | "flagship" {
+  const v = (process.env.COCKPIT_MYTRIPS_UI ?? "").trim().toLowerCase();
+  if (v === "classic") return "classic";
+  if (v === "hub") return "hub";
+  // Default: the from-scratch flagship redesign (public-site section structure).
+  return "flagship";
+}

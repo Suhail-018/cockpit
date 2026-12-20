@@ -2481,6 +2481,7 @@ ${SVG_DEFS}
     const e = stepErr(S.kind === "ask" ? 0 : S.step);
     if (e) { toast(e[1]); return; }
     const c = S.kind === "custom";
+    try{if(window.FWS){FWS.send({form:c?"customise":"question",journey:(typeof TRIP!=="undefined"&&TRIP&&TRIP.slug)||undefined,pax:(S.pax&&((S.pax.a||0)+(S.pax.c||0)+(S.pax.i||0)))||undefined,fields:{mode:c?"customise":"question",options:(S.sel||[]).join(", "),dates:S.dates||"",departure:S.dep||"",budget:String(S.budget||""),question:S.q||"",topic:S.topic||"",notes:S.notes||""},text:(c?customTxt():askTxt()),contact:{name:CT.name,code:CT.code,phone:CT.phone,email:CT.email||undefined,via:CT.via}});}}catch(_e){}
     lastTxt = c ? customTxt() : askTxt();
     S.done = true; cx.classList.add("fin");
     $("#cxMain", cx).innerHTML = '<div class="cx-done"><svg class="big" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="m16 26.5 7 7 13-14"/></svg><h3>' + (c ? "Your proposal request is ready" : "Your question is ready") + '</h3><p>Our Addis Ababa Stadium desk will review and reply via ' + esc(CT.via) + '. Copy your summary anytime below.</p><pre class="tkt">' + esc(lastTxt) + "</pre></div>";

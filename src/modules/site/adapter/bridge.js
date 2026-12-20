@@ -100,11 +100,18 @@
   }
   var send = function (p) { return post(api.leads, p); };
 
-  function form(f, txt) {          // the shared pop-up form: a flight, a visa or an advisor
+  // every form the server's FORMS map accepts; the shared pop-up submits its real kind, not just "advisor"
+  var KINDS = { flight: 1, "flight-booking": 1, visa: 1, "visa-app": 1, advisor: 1, customise: 1, question: 1, plan: 1, bespoke: 1, explore: 1, quiz: 1, canton: 1, callback: 1, business: 1 };
+  function form(f, txt) {          // the shared pop-up form: carries its kind + the visitor's brief to the cockpit
     var c = FWS.ctx || {}, fields = {}, b = f.querySelector("[type=submit]");
-    new FormData(f).forEach(function (v, k) { if (k !== "name" && k !== "phone" && String(v).trim()) fields[k] = String(v); });
+    new FormData(f).forEach(function (v, k) { if (k !== "name" && k !== "phone" && k !== "email" && String(v).trim()) fields[k] = String(v); });
     if (b) { b.disabled = true; b.textContent = "Sending…"; }
-    return send({ form: c.kind === "flight" ? "flight" : c.kind === "visa" ? "visa" : "advisor", topic: c.topic || undefined, fields: fields, text: txt, contact: { name: f.name.value, phone: f.phone.value } });
+    var k = c.kind || c.form, kind = KINDS[k] ? k : "advisor";
+    return send({
+      form: kind, topic: c.topic || undefined, dest: c.dest || undefined, journey: c.journey || undefined,
+      pax: c.pax || undefined, company: c.company || undefined, fields: fields, text: txt,
+      contact: { name: f.name.value, phone: f.phone.value, email: (f.email && f.email.value) || undefined },
+    });
   }
 
   function visa(A, v) {

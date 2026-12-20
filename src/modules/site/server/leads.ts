@@ -17,13 +17,43 @@ export const FORMS = {
   "visa-app": { type: "visa", src: "Visa Hub application" },
   advisor: { type: "custom", src: "Talk to an advisor form" },
   customise: { type: "package", src: "Journey page · customise this trip" },
-  question: { type: "package", src: "Ask a question form" },
+  question: { type: "package", src: "Journey page · ask a question" },
   plan: { type: "custom", src: "Plan a trip form" },
+  bespoke: { type: "custom", src: "Plan a trip · full bespoke journey" },
   explore: { type: "custom", src: "Explore · destination enquiry" },
+  quiz: { type: "custom", src: "Explore · quiz result" },
   canton: { type: "package", src: "Canton Fair enquiry form" },
   callback: { type: "custom", src: "Call-back request (About page)" },
+  business: { type: "custom", src: "Contact · business / partnership" },
 } as const;
 export type FormKind = keyof typeof FORMS;
+
+/*
+ * A lead's CATEGORY decides its workflow — not every lead goes qualify → quote; it depends on where it started.
+ * Each category sets the lead's first real action (lead.next), so the desk shows the right next step and CTA:
+ *   enquiry     (question / explore / quiz / advisor / callback) → answer / call back; quote only if it becomes a trip
+ *   quote       (plan / bespoke / customise / canton)            → qualify → build a quote → book
+ *   visa        (visa / visa-app)                                → a visa case (docs → submit → decision) on the Visa desk
+ *   flight      (flight / flight-booking)                        → quote the fare → book, on the Flights desk
+ *   partnership (business)                                       → manager review → meeting → agreement (no quote)
+ */
+type FlowDoc = Record<string, unknown>;
+export const CATEGORY: Record<FormKind, { cat: string; kind: string; note: (l: FlowDoc) => string }> = {
+  question: { cat: "enquiry", kind: "note", note: (l) => `Answer the question about ${l.journey || l.dest || "their trip"}` },
+  explore: { cat: "enquiry", kind: "note", note: (l) => `Reply about ${l.dest || "the destination"}` },
+  quiz: { cat: "enquiry", kind: "note", note: () => "Follow up on the destination-quiz result" },
+  advisor: { cat: "enquiry", kind: "call", note: () => "Call the traveller back" },
+  callback: { cat: "enquiry", kind: "call", note: () => "Call back as requested" },
+  plan: { cat: "quote", kind: "quote", note: () => "Qualify, then build a trip quote from the planner brief" },
+  bespoke: { cat: "quote", kind: "quote", note: () => "Design a bespoke-journey quote from the brief" },
+  customise: { cat: "quote", kind: "quote", note: (l) => `Build a customised quote from ${l.journey || "the trip"}` },
+  canton: { cat: "quote", kind: "quote", note: () => "Quote the Canton Fair package" },
+  visa: { cat: "visa", kind: "visa", note: (l) => `Open a visa case${l.dest ? " for " + l.dest : ""}` },
+  "visa-app": { cat: "visa", kind: "visa", note: (l) => `Review the visa case ${(l.web as { ref?: string } | undefined)?.ref ?? ""}`.trimEnd() },
+  flight: { cat: "flight", kind: "note", note: () => "Quote the flight fare" },
+  "flight-booking": { cat: "flight", kind: "note", note: (l) => `Quote the fare for ${(l.web as { fields?: { route?: string } } | undefined)?.fields?.route ?? "the route"}` },
+  business: { cat: "partnership", kind: "call", note: (l) => `Manager: review the partnership enquiry${l.company ? " from " + l.company : ""}` },
+};
 
 /** "+251 911 234 567", "0911234567", "911234567", code "+251" + "911 234 567" → "+251911234567"; others keep their code. */
 export function normPhone(phone: string, code?: string): string | null {
@@ -54,6 +84,7 @@ export const leadSchema = z.object({
   journey: z.string().max(40).optional(),
   dest: z.string().max(80).optional(),
   topic: z.string().max(200).optional(),
+  company: z.string().max(120).transform(clean).optional(),
   pax: z.coerce.number().int().min(1).max(99).optional(),
   fields: z.record(z.string(), z.string().max(500).transform(clean)).optional(),
   text: z.string().max(4000).transform(clean),
@@ -72,6 +103,24 @@ function destOf(raw: string | undefined, journeys: Doc[]): string | null {
   return v ? v[0] : null;
 }
 
+/** "50,000 Br", "30–50k", "$2,699", "ETB 120k" → a best-effort number for the quote seed; a range takes its upper bound. */
+function money(s: string | undefined): number | null {
+  if (!s) return null;
+  const parts = String(s).replace(/[,\s]/g, "").match(/\d+(?:\.\d+)?[km]?/gi);
+  if (!parts) return null;
+  const nums = parts
+    .map((p) => {
+      const m = p.match(/(\d+(?:\.\d+)?)([km])?/i);
+      if (!m) return 0;
+      let n = parseFloat(m[1] ?? "0");
+      if (/k/i.test(m[2] ?? "")) n *= 1e3;
+      else if (/m/i.test(m[2] ?? "")) n *= 1e6;
+      return n;
+    })
+    .filter((n) => n > 0);
+  return nums.length ? Math.max(...nums) : null;
+}
+
 export async function createLead(input: LeadInput, meta?: { ip?: string; ua?: string }): Promise<{ ref: string; lead: string }> {
   const phone = normPhone(input.contact.phone, input.contact.code);
   if (!phone) throw new RecordError(400, "invalid_argument", "Check the phone number — an Ethiopian mobile is 9 digits after +251");
@@ -87,21 +136,76 @@ export async function createLead(input: LeadInput, meta?: { ip?: string; ua?: st
     const fl = input.fields ?? {};
     const vref = input.form === "visa-app" ? `FWV-${yymm(now)}-${rid(3)}` : null;
     const when = fl.date || fl.dep || fl.from || (input.form === "canton" ? String(j?.deps && (j.deps as Array<{ date: string }>)[0]?.date || "").slice(0, 7) : "") || fl.month || null;
+
+    // The visitor's own brief, mapped onto the cockpit's real lead fields so the Leads desk
+    // can qualify it and the Quote builder (newQuoteFor) prefills journey / pax / budget.
+    const mix = {
+      a: Number(fl.adults ?? fl.a) || input.pax || Number(fl.pax) || 1,
+      c: Number(fl.children ?? fl.c) || 0,
+      i: Number(fl.infants ?? fl.i) || 0,
+    };
+    const budget = money(fl.budget);
+    const company = input.form === "business" ? input.company || fl.company || null : null;
+    const tags = [
+      "website",
+      ...(input.form === "canton" ? ["Canton Fair"] : []),
+      ...(input.form === "bespoke" ? ["Bespoke"] : []),
+      ...(input.form === "business" ? ["Partnership"] : []),
+      ...(input.form === "quiz" ? ["Quiz"] : []),
+      ...(input.form === "customise" ? ["Customise"] : []),
+      ...(input.form === "question" ? ["Question"] : []),
+    ];
+
     const lead: Doc = {
-      id, name: input.contact.name, company: null, phone, email: input.contact.email || null, tg: null, channel: "web",
+      id, name: input.contact.name, company, phone, email: input.contact.email || null, tg: null, channel: "web",
       src: vref ? `${f.src} ${vref}` : input.page && input.form === "flight" ? `${f.src} (${input.page} page)` : f.src,
       createdAt: at, owner: null, stage: "new", type: f.type,
-      dest: (j?.dest as string) ?? destOf(input.dest ?? fl.country ?? fl.to, journeys), journey: j?.id ?? null,
-      pax: { a: input.pax ?? (Number(fl.pax) || 1), c: 0, i: 0 }, when, nights: (j?.nights as number) ?? null, budget: null,
+      dest: (j?.dest as string) ?? destOf(input.dest ?? fl.country ?? fl.to ?? fl.regions, journeys) ?? (input.dest || fl.country || fl.to || fl.regions || null),
+      journey: j?.id ?? null,
+      pax: mix, when, nights: (j?.nights as number) ?? (fl.nights ? Number(fl.nights) || null : null), budget,
+      // the planner already captured these — carry them so the desk shows them instead of re-asking
+      rooms: fl.rooms ?? fl.stay ?? null, style: fl.style ?? null, stay: fl.stay ?? fl.hotel ?? null,
+      flight: fl.flight ? `${fl.flight}${fl.cabin ? " · " + fl.cabin : ""}` : null, transport: fl.transport ?? null,
+      visaWanted: fl.visa === "yes" ? true : null,
       msg: input.text, firstReplyAt: null, next: null, lost: null, quote: null, booking: null,
-      tags: ["website", ...(input.form === "canton" ? ["Canton Fair"] : [])],
+      tags,
       log: [{ at, by: null, kind: "created", text: `Enquiry via ${f.src}${input.page ? ` (website, ${input.page} page)` : " (website)"}` }],
       web: { form: input.form, page: input.page ?? null, fields: fl, topic: input.topic ?? null, replyBy: input.contact.via ?? null, ref: vref },
     };
+
+    // Category + first action — the lead's workflow follows where it started, not a one-size pipeline.
+    const flow = CATEGORY[input.form];
+    lead.category = flow.cat;
+    lead.next = { kind: flow.kind, due: at, note: flow.note(lead) };
+
     const r = route(lead, leads, settings, staff);
     lead.owner = r.owner;
-    (lead.log as unknown[]).push({ at: iso(new Date(now.getTime() + 1000)), by: null, kind: "assign", text: r.text, to: r.owner });
+    let assignText = r.text;
+    // Business / partnership always goes to a manager (team lead), as a flagged enquiry.
+    if (input.form === "business") {
+      const mgr = staff.find((s) => /manager/i.test(String(s.role ?? "")) || s.isLead === true) ?? staff.find((s) => s.id === "hana");
+      if (mgr) { lead.owner = mgr.id as string; assignText = `Business / partnership → ${String(mgr.name ?? mgr.id)} (manager)`; }
+    }
+    (lead.log as unknown[]).push({ at: iso(new Date(now.getTime() + 1000)), by: null, kind: "assign", text: assignText, to: lead.owner });
     await put(tx, "leads", id, lead, meta);
+
+    // Visa Hub: open a standalone visa case on the Visa desk too, linked to this lead and tracked by its FWV ref.
+    if (vref) {
+      const destId = destOf(input.dest ?? fl.to ?? fl.country, journeys) ?? String(input.dest ?? "");
+      const vrow = (VD as Record<string, { n?: string; t?: string }>)[destId];
+      const travelDate = fl.from || fl.to || fl.date || (typeof when === "string" ? when : null) || null;
+      const applicants = fl.applicants ? String(fl.applicants).split(",").map((s) => s.trim()).filter(Boolean) : [input.contact.name];
+      const vcase: Doc = {
+        id: vref, b: null, t: null, lead: id, name: input.contact.name,
+        dest: destId, dep: travelDate, status: "docs",
+        channel: vrow?.t === "ev" ? "online" : "embassy",
+        checklist: {}, subAt: null, rq: null,
+        applicants, n: applicants.length || mix.a, createdAt: at, by: null,
+        log: [{ at, by: null, text: `Visa Hub application — ${vrow?.n ?? destId}${travelDate ? `, travelling ${travelDate}` : ""} (website, ${applicants.length} applicant${applicants.length === 1 ? "" : "s"})` }],
+      };
+      await put(tx, "visas", vref, vcase, meta);
+    }
+
     const out = { ref: vref ?? id, lead: id };
     await remember(tx, input.idem, "lead", out);
     return out;

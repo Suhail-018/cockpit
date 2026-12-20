@@ -3,101 +3,204 @@
  *
  * A NON-DESTRUCTIVE override for the reviewed hub page (src/modules/mytrips/hub/page.html, sha256-locked).
  * scripts/mytrips/build-hub.mjs copies this to public/my-trips/hub-flagship.css and links it after the page's
- * inline <style>, scoped under <html class="mt-flag">. It changes nothing the page does — only how it looks —
- * and can be removed by dropping the two build patches.
- *
- * It aligns the hub to the Four Winds Flagship design system (docs/site/MYTRIPS-FLAGSHIP-BRIEF.md §3):
- * warm paper + obsidian + crimson/coral + editorial Newsreader serif + the original non-pill radii + the
- * original distinct status hues. Reference implementation on a dense app: public/cockpit/cockpit-1.css.
- *
- * Scope: every rule is prefixed `html.mt-flag` so it out-specifies the page's `:root`/element rules and never
- * leaks. Light mode only in this pass; obsidian dark mode + the per-page handoff contract are the next step
- * (see docs/site/MYTRIPS-FLAGSHIP-HANDOFF.md).
+ * inline <style>, scoped under <html class="mt-flag">. It changes nothing the hub does — every feature, ticket,
+ * receipt, visa hub and CTA stays — it only re-dresses the hub in the Four Winds flagship public-site design
+ * system (src/modules/site/v3_4w_flagship/*): warm paper + obsidian + crimson/coral, Fraunces/Newsreader display,
+ * premium cards, status tints, and mobile-first collapsible sections. Removable by dropping the two build patches.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap");
 
-/* ── 1. retarget the hub's design tokens to the flagship palette ─────────────────────────────────── */
-html.mt-flag {
-  /* warm paper, not cool grey */
-  --bg: #f8f7f5;
-  --card: #ffffff;
-  --line: #e6e4df;
-  --line2: #efece6;
-  /* warm ink / taupe muted */
-  --ink: #141413;
-  --ink2: #3d3d3a;
-  --muted: #6c6a64;
-  --faint: #8f8c84;
-  /* 4winds crimson replaces the teal primary everywhere the page references --teal */
-  --teal: #bd1636;
-  --teal-d: #9e112c;
-  --teal-50: #fdf2f4;
-  --teal-100: #f7dbe1;
-  /* the original distinct status hues */
-  --ok: #1d7a3c;        --ok-50: #ecf7ef;
-  --amber: #a3620a;     --amber-50: #fdf4e6;
-  --red: #bd1636;       --red-50: #fdf2f4;
-  --blue: #2453a0;      --blue-50: #edf3fc;
-  /* warm shadow, not blue-black */
-  --sh: 0 1px 2px rgba(45,38,30,.05), 0 2px 8px rgba(45,38,30,.06);
-  /* type + the signature dark accent */
-  --f: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --serif: "Newsreader", "Noto Serif Ethiopic", Georgia, serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --coral: #ff7b93;
+/* ══ 1. tokens: retarget the hub's palette/type to the flagship system ════════════════════════════ */
+html.mt-flag{
+  --bg:#f8f7f5; --card:#fff; --line:#e6e4df; --line2:#efece6;
+  --ink:#141413; --ink2:#3d3d3a; --muted:#6c6a64; --faint:#8f8c84;
+  --teal:#bd1636; --teal-d:#9e112c; --teal-50:#fcedf0; --teal-100:#f7dbe1;      /* crimson replaces the hub teal */
+  --ok:#1d7a3c; --ok-50:#eaf6ee; --amber:#b06a2c; --amber-50:#fdf3e7;
+  --red:#bd1636; --red-50:#fcedf0; --blue:#2453a0; --blue-50:#edf3fc;
+  --coral:#ff7b93; --blk:#181715;
+  --sh:0 1px 2px rgba(20,20,19,.05),0 10px 28px -12px rgba(20,20,19,.12);
+  --sh-lg:0 4px 14px rgba(14,14,16,.08),0 26px 64px -22px rgba(14,14,16,.24);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:16px; --r2:12px;
+  --f:"Inter","Noto Sans Ethiopic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:"Newsreader","Noto Sans Ethiopic",Georgia,serif;
+  --display:"Fraunces","Newsreader",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
 }
+html.mt-flag body{background:var(--bg);font-family:var(--f);color:var(--ink2)}
 
-/* ── 2. editorial serif for the display voice (keep small UI labels in Inter) ────────────────────── */
-html.mt-flag h1,
-html.mt-flag h2,
-html.mt-flag .hero h1,
-html.mt-flag .day h2,
-html.mt-flag .brand {
-  font-family: var(--serif);
-  font-weight: 500;
-  letter-spacing: -.02em;
+/* ══ 2. display type — Fraunces headings, mono metrics ═══════════════════════════════════════════ */
+html.mt-flag h1,html.mt-flag .hero h1,html.mt-flag .vhero h1{font-family:var(--display);font-weight:500;letter-spacing:-.02em}
+html.mt-flag h2,html.mt-flag h3,html.mt-flag .sh2 h2,html.mt-flag .ph h1,html.mt-flag .brand span>b,html.mt-flag .brand{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+html.mt-flag .big,html.mt-flag .num,html.mt-flag .bign,html.mt-flag .cd .n b,html.mt-flag .kv dd,html.mt-flag .stats .v,html.mt-flag .paybox .big{font-family:var(--mono);font-feature-settings:"tnum" 1}
+
+/* ══ 3. top bar + section nav ════════════════════════════════════════════════════════════════════ */
+html.mt-flag .top{background:rgba(248,247,245,.88);backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+html.mt-flag .brand{font-family:var(--display);font-weight:500;font-size:20px}
+html.mt-flag .brand small{font-family:var(--f);font-weight:500}
+html.mt-flag .nav{background:transparent;border:0;padding:0;gap:2px}
+html.mt-flag .nav button{border-radius:9px;color:var(--muted);font-weight:500;padding:9px 13px}
+html.mt-flag .nav button:hover{background:#f1efe9;color:var(--ink)}
+html.mt-flag .nav button[aria-current=page]{background:var(--teal-50);color:var(--teal);font-weight:600}
+html.mt-flag .nav .nb,html.mt-flag .tabs .bd{background:var(--teal);color:#fff}
+html.mt-flag .icb:hover,html.mt-flag .me:hover{background:#f1efe9}
+html.mt-flag .av{background:var(--teal);font-family:var(--f)}
+html.mt-flag .menu{border-radius:14px;box-shadow:var(--sh-lg);border-color:var(--line)}
+
+/* ══ 4. premium cards ════════════════════════════════════════════════════════════════════════════ */
+html.mt-flag .card{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px;transition:box-shadow .25s var(--ease),transform .25s var(--ease),border-color .25s}
+html.mt-flag .card:hover{border-color:var(--line)}
+html.mt-flag .ch h3{font-family:var(--serif);font-weight:500;font-size:18px}
+html.mt-flag .row{border-top-color:var(--line2)}
+html.mt-flag .bub{border-radius:12px;background:var(--teal-50);color:var(--teal)}
+html.mt-flag .bub.gr{background:#f1efe9;color:var(--ink2)}
+html.mt-flag .bub.ok{background:var(--ok-50);color:var(--ok)} html.mt-flag .bub.wa{background:var(--amber-50);color:var(--amber)}
+html.mt-flag .bub.bad{background:var(--red-50);color:var(--red)} html.mt-flag .bub.in{background:var(--blue-50);color:var(--blue)}
+html.mt-flag .note,html.mt-flag .air{background:#faf9f7;border:1px solid var(--line);border-radius:14px}
+
+/* ══ 5. buttons + chips (flagship) ═══════════════════════════════════════════════════════════════ */
+html.mt-flag .btn{border-radius:10px;border:1px solid var(--line-strong,#d4d1ca);background:#fff;font-weight:600;transition:background .16s,border-color .16s,transform .14s var(--ease)}
+html.mt-flag .btn:hover{background:#faf9f7;border-color:#c9c4bc;transform:translateY(-1px)}
+html.mt-flag .btn.p{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 1px 2px rgba(189,22,54,.25)}
+html.mt-flag .btn.p:hover{background:var(--teal-d);border-color:var(--teal-d)}
+html.mt-flag .btn.ghost,html.mt-flag .lnk{color:var(--teal)}
+html.mt-flag .btn.dk{background:var(--blk);border-color:var(--blk);color:#fff}
+html.mt-flag .chip{border-radius:999px;background:#f1efe9;color:var(--ink2);font-weight:600}
+html.mt-flag .chip.ok{background:var(--ok-50);color:var(--ok)} html.mt-flag .chip.wa{background:var(--amber-50);color:var(--amber)}
+html.mt-flag .chip.bad{background:var(--red-50);color:var(--red)} html.mt-flag .chip.in{background:var(--blue-50);color:var(--blue)}
+html.mt-flag .chip.tl{background:var(--teal-50);color:var(--teal)}
+html.mt-flag .opts button[aria-pressed=true],html.mt-flag .seg button[aria-selected=true],html.mt-flag [role=tab][aria-selected=true]{border-color:var(--teal);color:var(--teal);background:var(--teal-50)}
+
+/* ══ 6. summary strip — the premium header band of each view ══════════════════════════════════════ */
+html.mt-flag .strip{background:linear-gradient(180deg,#fff,#fbfaf8);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px}
+html.mt-flag .strip .sic{border-radius:12px}
+html.mt-flag .strip .stx b{font-family:var(--serif);font-weight:500;font-size:19px}
+html.mt-flag .strip .bar{background:#eceae4}
+html.mt-flag .strip .bar i{background:var(--teal)}
+html.mt-flag .schips button[aria-current=true]{color:var(--teal);border-bottom-color:var(--teal)}
+html.mt-flag .sh2 h2{font-size:21px}
+
+/* ══ 7. hero + countdown ═════════════════════════════════════════════════════════════════════════ */
+html.mt-flag .hero{border-radius:var(--r);background:var(--blk);box-shadow:var(--sh-lg)}
+html.mt-flag .hero .bg::after{background:linear-gradient(90deg,rgba(20,20,19,.92),rgba(20,20,19,.74) 40%,rgba(20,20,19,.2) 74%,rgba(20,20,19,.05))}
+html.mt-flag .hero h1{font-size:clamp(28px,4vw,40px)}
+html.mt-flag .hero a,html.mt-flag .hero .lnk{color:var(--coral)}
+html.mt-flag .cd{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+html.mt-flag .bar i{background:var(--teal)}
+
+/* ══ 8. boarding-pass tickets (kept — the style you like, re-dressed) ════════════════════════════ */
+html.mt-flag .tix{border-radius:18px;border-color:var(--line);box-shadow:var(--sh);overflow:hidden}
+html.mt-flag .tix .stub{background:#faf9f7}
+html.mt-flag .route .ap b,html.mt-flag .tix .ap{font-family:var(--mono)}
+html.mt-flag .dchips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+html.mt-flag .tline .it::after{background:var(--c,var(--teal))}
+html.mt-flag .ev{border-radius:14px;border-color:var(--line)}
+
+/* ══ 9. payments: plan, pay guide, receipts ═════════════════════════════════════════════════════ */
+html.mt-flag .paybox{background:var(--blk);color:#efece6;border-radius:16px}
+html.mt-flag .paybox .big{color:#fff}
+html.mt-flag .paybox .kv dt{color:#aba59c}
+html.mt-flag .fsteps li b{font-family:var(--f)}
+html.mt-flag .cp{background:#faf9f7;border-color:var(--line);border-radius:10px}
+html.mt-flag .best{color:var(--teal)}
+html.mt-flag .tbl th{background:transparent;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.03em;font-size:12px}
+html.mt-flag .tbl td{border-bottom-color:var(--line2);padding:16px 14px}
+html.mt-flag .tblw{border-radius:14px;border-color:var(--line)}
+
+/* ══ 10. visa hub — the flagship "stamp" look ═══════════════════════════════════════════════════ */
+html.mt-flag .vhero h1{font-size:clamp(26px,3.4vw,34px)}
+html.mt-flag .steps4 .cur .dot{background:var(--teal);color:#fff;box-shadow:0 0 0 4px var(--teal-50)}
+html.mt-flag .steps4 .done .dot{background:var(--ok);color:#fff}
+html.mt-flag .seg4 .done i{background:var(--ok)} html.mt-flag .seg4 .cur i{background:var(--teal)}
+html.mt-flag .tbar i{background:var(--teal)} html.mt-flag .tbar i.c{background:#eceae4}
+html.mt-flag .vt,html.mt-flag .vcard{border-radius:14px;box-shadow:var(--sh)}
+html.mt-flag .pbar i{background:var(--ok)} html.mt-flag .pbar i.bad{background:var(--red)}
+html.mt-flag .vsteps .done .bub{background:var(--ok-50);color:var(--ok)}
+html.mt-flag .facts dd{font-weight:600}
+
+/* ══ 11. documents + checklist ═══════════════════════════════════════════════════════════════════ */
+html.mt-flag .doc{border-radius:14px;box-shadow:var(--sh)}
+html.mt-flag .doc:hover{box-shadow:var(--sh-lg);transform:translateY(-2px)}
+html.mt-flag .ck span.ok{color:var(--ok)} html.mt-flag .ck span.bad{color:var(--red)}
+
+/* ══ 12. profile ═════════════════════════════════════════════════════════════════════════════════ */
+html.mt-flag .trav{border-top-color:var(--line2)}
+html.mt-flag .trav .av,html.mt-flag .av.lg{font-family:var(--f)}
+html.mt-flag .prefs .chip{cursor:pointer}
+
+/* ══ 13. sheets (modals) + paper documents ═══════════════════════════════════════════════════════ */
+html.mt-flag .sheet{border-radius:20px;box-shadow:var(--sh-lg)}
+html.mt-flag .sheet .sh h3{font-family:var(--serif);font-weight:500}
+html.mt-flag .fld input,html.mt-flag .fld textarea{border-radius:10px;border-color:#d4d1ca}
+html.mt-flag .fld input:focus,html.mt-flag .fld textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+html.mt-flag .payto{background:#faf9f7;border-radius:12px}
+html.mt-flag .paper{border-radius:12px}
+html.mt-flag .paper h4{font-family:var(--serif)}
+
+/* ══ 14. toast ═══════════════════════════════════════════════════════════════════════════════════ */
+html.mt-flag .toast{background:var(--blk);border-radius:12px}
+
+/* ══ 15. spacing / rhythm ════════════════════════════════════════════════════════════════════════ */
+html.mt-flag main{padding-top:34px}
+html.mt-flag .sec+.sec{margin-top:40px}
+html.mt-flag .grid{gap:22px}
+
+/* ══ 16. mobile-first: collapsible section dropdowns + bottom tab bar ════════════════════════════ */
+@media (max-width:760px){
+  html.mt-flag main{padding:20px 16px 90px}
+  html.mt-flag .card{padding:18px;border-radius:14px}
+  html.mt-flag .strip{padding:16px}
+  html.mt-flag .hero h1{font-size:26px}
+  html.mt-flag .grid.g2,html.mt-flag .grid.g3,html.mt-flag .pg{grid-template-columns:1fr!important}
+  html.mt-flag .tabs{background:rgba(248,247,245,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  html.mt-flag .tabs button[aria-current=page]{color:var(--teal)}
+  /* each section with a heading becomes a tappable dropdown, so a long view is scannable, not overwhelming */
+  html.mt-flag .sec:has(>.sh2)>.sh2{cursor:pointer;position:relative;padding-right:28px}
+  html.mt-flag .sec:has(>.sh2)>.sh2::after{content:"";position:absolute;right:6px;top:7px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s var(--ease)}
+  html.mt-flag .sec.closed:has(>.sh2)>.sh2::after{transform:rotate(-45deg)}
+  html.mt-flag .sec.closed:has(>.sh2)>*:not(.sh2){display:none!important}
 }
-html.mt-flag .brand small { font-family: var(--f); font-weight: 500; letter-spacing: 0; }
+@media (prefers-reduced-motion:reduce){html.mt-flag *{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
-/* ── 3. data / IDs / metrics in tabular mono ─────────────────────────────────────────────────────── */
-html.mt-flag .big,
-html.mt-flag .stats .v,
-html.mt-flag .cd .n b,
-html.mt-flag .kv dd,
-html.mt-flag .num,
-html.mt-flag .tbl .num {
-  font-family: var(--mono);
-  font-feature-settings: "tnum" 1;
-}
-
-/* ── 4. original radii: de-round the tab bar (the brief pushes back hard on pill tabs) ───────────── */
-html.mt-flag .nav { border-radius: 14px; background: #f1efe9; border-color: #e6e4df; }
-html.mt-flag .nav button { border-radius: 10px; }
-html.mt-flag .nav button:hover { background: #e7e3da; }
-
-/* ── 5. warm the neutral surfaces the page hard-codes to cool greys ──────────────────────────────── */
-html.mt-flag .top { background: rgba(248,247,245,.9); }
-html.mt-flag .btn { background: #fff; }
-html.mt-flag .btn:hover { border-color: #d4d1ca; background: #faf9f7; }
-html.mt-flag .chip { background: #f1efe9; color: var(--ink2); }   /* neutral chip only; status chips keep their hue */
-html.mt-flag .icb:hover,
-html.mt-flag .me:hover { background: #f1efe9; }
-html.mt-flag .tbl th { background: #f6f5f2; }
-html.mt-flag .bub.gr { background: #f1efe9; color: var(--ink2); }
-html.mt-flag .dchips button { background: #fff; }
-html.mt-flag .bar { background: #eceae4; }
-html.mt-flag .bar i.c { background: repeating-linear-gradient(135deg, #e7a6b2 0 6px, #f3cdd5 6px 12px); }
-
-/* ── 6. the hero becomes the flagship obsidian "attention" tile, coral accent on dark ────────────── */
-html.mt-flag .hero { background: #181715; }
-html.mt-flag .hero .bg::after {
-  background: linear-gradient(90deg, rgba(20,20,19,.94) 0%, rgba(20,20,19,.78) 38%, rgba(20,20,19,.2) 72%, rgba(20,20,19,.05));
-}
-html.mt-flag .hero a,
-html.mt-flag .hero .lnk { color: var(--coral); }
-
-/* ── 7. keep the entrance motion quiet for reduced-motion users (belt-and-suspenders) ────────────── */
-@media (prefers-reduced-motion: reduce) {
-  html.mt-flag * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+/* ══ 17. editorial scale — make it read like the flagship public pages, not an app ════════════════ */
+html.mt-flag main{max-width:1180px}
+/* bigger, more elegant top chrome (closer to the public-site navbar) */
+html.mt-flag .top-in{height:78px}
+html.mt-flag .brand{font-size:22px}
+html.mt-flag .brand .fw,html.mt-flag .brand svg{width:34px;height:34px}
+html.mt-flag .nav button{font-size:15px;padding:11px 16px}
+/* editorial page + section headers: large Fraunces display with supporting text and air */
+html.mt-flag .ph{margin:8px 0 28px;align-items:flex-start}
+html.mt-flag .ph h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.4vw,46px);line-height:1.04}
+html.mt-flag .ph p{font-size:16.5px;color:var(--muted);max-width:60ch;margin-top:10px;line-height:1.55}
+html.mt-flag .sh2{margin-bottom:22px;align-items:baseline}
+html.mt-flag .sh2 h2{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.8vw,31px);line-height:1.1}
+html.mt-flag .sh2 p{font-size:15.5px;color:var(--muted);margin-top:5px}
+html.mt-flag .ch h3{font-size:20px}
+/* generous section rhythm (the clamp()-based vertical spacing of the public pages) */
+html.mt-flag .sec+.sec{margin-top:clamp(40px,6vw,76px)}
+html.mt-flag .mbx{margin-bottom:clamp(28px,4vw,48px)}
+html.mt-flag main{padding-top:clamp(30px,4vw,52px)}
+/* a taller, more cinematic hero */
+html.mt-flag .hero{min-height:300px}
+html.mt-flag .hero h1{font-size:clamp(34px,5.2vw,56px)}
+html.mt-flag .hero .eyebrow{font-size:13px;letter-spacing:.14em}
+/* the summary strip as an editorial banner, not a toolbar */
+html.mt-flag .strip{padding:26px 30px;border-radius:20px}
+html.mt-flag .strip .sr1{gap:18px}
+html.mt-flag .strip .sic{width:52px;height:52px;border-radius:14px}
+html.mt-flag .strip .stx b{font-size:23px;line-height:1.15}
+html.mt-flag .strip .stx span{font-size:15px}
+html.mt-flag .strip .schips{margin-top:14px;gap:4px}
+html.mt-flag .strip .schips button{font-size:14.5px;padding:10px 14px}
+/* premium cards: a touch more padding + a real hover lift */
+html.mt-flag .card{padding:26px}
+html.mt-flag .card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}
+html.mt-flag .grid{gap:24px}
+@media (max-width:760px){
+  html.mt-flag .ph h1{font-size:28px}
+  html.mt-flag .hero h1{font-size:28px}
+  html.mt-flag .top-in{height:62px}
+  html.mt-flag .card:hover{transform:none}
 }
