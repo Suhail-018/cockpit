@@ -68,8 +68,25 @@ export const isVisaOnly = (c: Doc) => !String(c.id).startsWith("V-") && !!c.lead
 // ── one trip ─────────────────────────────────────────────────────────────────────────────────────────────
 interface Ctx { B: Map<string, Doc>; L: Map<string, Doc>; J: Map<string, Doc>; VIS: Map<string, Doc>; FL: Doc[]; RQ: Doc[]; bookings: Doc[] }
 
+const DEST_IMG_MAP: Record<string, string> = { uae: "j-uae", dubai: "j-dubai", china: "j-china", canton: "j-canton", mauritius: "j-mauritius", safari: "j-safari", kenya: "j-safari", tanzania: "j-safari", zanzibar: "j-safari", singapore: "j-singapore", paris: "j-paris", lalibela: "j-lalibela", ethiopia: "j-lalibela" };
+
 function trip(x: Ctx, b: Doc, code: string, moment: string, blurb: string): Doc {
-  const j = x.J.get(b.journey) ?? { id: b.journey, name: b.journey, deps: [] };
+  const bDest = String(b.dest || "").toLowerCase();
+  const j = x.J.get(b.journey) ?? {
+    id: b.journey || bDest || "custom",
+    name: b.option?.name || (bDest ? `${bDest.charAt(0).toUpperCase() + bDest.slice(1)} Tailor-Made Journey` : "Tailor-Made Journey"),
+    img: DEST_IMG_MAP[bDest] || "j-uae",
+    dest: bDest || "uae",
+    nights: b.nights || 5,
+    deps: [],
+    days: [],
+    inc: [],
+    exc: [],
+  };
+  const customItin = b.itinerary && Array.isArray(b.itinerary.days) && b.itinerary.days.length ? b.itinerary : null;
+  const tripDays = customItin ? customItin.days : (j.days ?? []);
+  const tripInc = customItin && Array.isArray(customItin.inc) && customItin.inc.length ? customItin.inc : (j.inc ?? []);
+  const tripExc = customItin && Array.isArray(customItin.exc) && customItin.exc.length ? customItin.exc : (j.exc ?? []);
   const l = x.L.get(b.leadId) ?? {};
   const dep = (j.deps ?? []).find((d: Doc) => d.date === b.dep) ?? null;
   const T = (b.travellers ?? []).map((t: Doc) => ({
@@ -137,8 +154,9 @@ function trip(x: Ctx, b: Doc, code: string, moment: string, blurb: string): Doc 
   sortDesc(upd);
   const sold = dep ? x.bookings.filter((y) => y.journey === j.id && y.dep === dep.date && y.stage !== "cancelled").reduce((a, y) => a + Number(y.pax ?? 0), 0) + (dep.pre ?? 0) : null;
   return {
-    kind: "trip", code, id: b.id, stage: b.stage, moment, blurb, lead: { name: l.name, phone: l.phone }, advisor: l.owner, ops: b.ops ?? null,
-    journey: { id: j.id, name: j.name, img: j.img, tagline: j.tagline ?? null, dest: j.dest, nights: b.nights || j.nights, highlights: j.highlights ?? [], days: j.days ?? [], inc: j.inc ?? [], exc: j.exc ?? [], basis: j.basis ?? null },
+    kind: "trip", code, id: b.id, stage: b.stage, moment, blurb, lead: { name: l.name, phone: l.phone, email: l.email ?? null }, advisor: l.owner, ops: b.ops ?? null,
+    archetype: b.archetype ?? (b.group ? "group_departure" : "template_custom"), dest: j.dest || b.dest || null,
+    journey: { id: j.id, name: j.name, img: j.img, tagline: j.tagline ?? null, dest: j.dest, nights: b.nights || j.nights, highlights: j.highlights ?? [], days: tripDays, inc: tripInc, exc: tripExc, basis: j.basis ?? null, routeShort: j.routeShort ?? null, stayTier: j.stayTier ?? null },
     dep: b.dep, ret: b.ret ?? null, group: !!b.group, mix: b.mix ?? null, travellers: T, rooms: b.rooms ?? [], total: b.total, pay, flight, services,
     visa: v ? { rule: v, cases } : null,
     depOps: dep?.ops && Object.keys(dep.ops).length ? { leader: ops.leader ?? null, phone: ops.leaderPhone ?? null, meet: ops.meet ?? null, time: ops.time ?? null } : null,
@@ -151,9 +169,19 @@ function visaOnly(x: Ctx, c: Doc, code: string, moment: string, blurb: string): 
   const v = VD[c.dest] ?? null;
   const updates = sortDesc((c.log ?? []).map((y: Doc) => ({ at: y.at, k: "ok", t: String(y.text).replace("Moved to ", "Your file is ").replace("Visa-only case opened", "Your visa file was opened"), s: "Visa desk · Liya" })));
   return {
-    kind: "visa", code, id: c.id, moment, blurb, lead: { name: l.name, phone: l.phone }, advisor: l.owner, dep: c.dep, ret: c.ret ?? null,
+    kind: "visa", code, id: c.id, moment, blurb, lead: { name: l.name, phone: l.phone, email: l.email ?? null }, advisor: l.owner, dep: c.dep, ret: c.ret ?? null,
     visa: { rule: v, cases: [{ t: "t1", name: c.name, status: c.status, channel: c.channel, appt: c.appt ?? null, subAt: c.subAt ?? null, expect: null, appRef: c.appRef ?? null, issued: c.issued ?? null, missing: [], checklist: c.checklist ?? null }] },
     fee: c.fee ?? null, notes: c.notes ?? null, updates,
+    purpose: c.purpose ?? "Tourism",
+    feeAmt: Number(c.feeAmt ?? c.fee?.agency ?? 2500),
+    feePaid: c.feePaid ?? (c.fee?.paid ? { ok: true } : null),
+    feeClaim: c.feeClaim ?? null,
+    feeAskedAt: c.feeAskedAt ?? null,
+    notifiedAt: c.notifiedAt ?? null,
+    deliveredAt: c.deliveredAt ?? null,
+    deliveryMethod: c.deliveryMethod ?? null,
+    closedAt: c.closedAt ?? null,
+    docsIntake: c.docsIntake ?? null,
   };
 }
 
@@ -210,5 +238,6 @@ export function common(R: Records, today: string, cutoff = iso10(new Date(day(to
     },
     staff: Object.fromEntries((R.staff ?? []).map((s) => [s.id, { name: s.name, title: s.title ?? null, color: s.color ?? null }])),
     next: (R.journeys ?? []).flatMap((j) => (j.deps ?? []).filter((d: Doc) => d.date > cutoff).map((d: Doc) => ({ id: j.id, name: j.name, img: j.img, tagline: j.tagline ?? null, nights: j.nights, price: d.price || j.price, date: d.date, label: d.label ?? null }))).slice(0, 6),
+    visaRules: VD,
   };
 }

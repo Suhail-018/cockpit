@@ -86,7 +86,7 @@ export const leadSchema = z.object({
   topic: z.string().max(200).optional(),
   company: z.string().max(120).transform(clean).optional(),
   pax: z.coerce.number().int().min(1).max(99).optional(),
-  fields: z.record(z.string(), z.string().max(500).transform(clean)).optional(),
+  fields: z.record(z.string(), z.string().max(1200).transform(clean)).optional(),
   text: z.string().max(4000).transform(clean),
   contact: contactSchema,
 });
@@ -119,6 +119,24 @@ function money(s: string | undefined): number | null {
     })
     .filter((n) => n > 0);
   return nums.length ? Math.max(...nums) : null;
+}
+
+/** Mask passport numbers before saving on public intake records (full numbers only belong in the encrypted vault). */
+function maskPassport(raw: string | undefined): string {
+  const s = String(raw ?? "").trim().toUpperCase().replace(/\s+/g, "");
+  if (!s) return "";
+  return s.length > 5 ? s.slice(0, 2) + "•••" + s.slice(-3) : s.slice(0, 1) + "•••";
+}
+
+function daysBetweenIso(a: string | null | undefined, b: string | null | undefined): number | null {
+  if (!a || !b || !/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return null;
+  const diff = Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
+  return diff > 0 && diff <= 180 ? diff : null;
+}
+
+function splitListField(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return String(raw).split(/[|,;]/).map((s) => s.trim()).filter(Boolean);
 }
 
 export async function createLead(input: LeadInput, meta?: { ip?: string; ua?: string }): Promise<{ ref: string; lead: string }> {
@@ -156,17 +174,81 @@ export async function createLead(input: LeadInput, meta?: { ip?: string; ua?: st
       ...(input.form === "question" ? ["Question"] : []),
     ];
 
+    const isVisaForm = input.form === "visa-app" || input.form === "visa";
+    const visaDestId = isVisaForm ? (destOf(input.dest ?? fl.to ?? fl.country, journeys) ?? String(input.dest ?? fl.country ?? "")) : null;
+    const visaFrom = isVisaForm ? (fl.from || fl.date || (typeof when === "string" ? when : null) || null) : null;
+    const visaTo = isVisaForm ? (fl.to && /^\d{4}-\d{2}-\d{2}$/.test(fl.to) ? fl.to : null) : null;
+    const visaApplicants = isVisaForm ? (fl.applicants ? splitListField(fl.applicants) : [input.contact.name]) : [];
+    const visaHaveDocs = isVisaForm ? splitListField(fl.haveDocs) : [];
+    const visaPassportMask = isVisaForm ? maskPassport(fl.passport) : "";
+    const visaPassportExp = isVisaForm ? (fl.passportExpiry || "") : "";
+    const visaDocsPct = isVisaForm ? Math.max(0, Math.min(100, Number(fl.docsPct) || 0)) : 0;
+    const visaDocsMode = isVisaForm ? (fl.docs || (fl.ppFile || fl.phFile ? "ready" : "later")) : "later";
+    const visaPortalLinked = isVisaForm ? fl.portalLinked !== "no" : false;
+    const visaNights = isVisaForm ? daysBetweenIso(visaFrom, visaTo) : null;
+
     const lead: Doc = {
       id, name: input.contact.name, company, phone, email: input.contact.email || null, tg: null, channel: "web",
       src: vref ? `${f.src} ${vref}` : input.page && input.form === "flight" ? `${f.src} (${input.page} page)` : f.src,
       createdAt: at, owner: null, stage: "new", type: f.type,
-      dest: (j?.dest as string) ?? destOf(input.dest ?? fl.country ?? fl.to ?? fl.regions, journeys) ?? (input.dest || fl.country || fl.to || fl.regions || null),
+      dest: (j?.dest as string) ?? destOf(input.dest ?? fl.customDest ?? fl.cities ?? fl.country ?? fl.to ?? fl.regions, journeys) ?? (input.dest || fl.customDest || fl.cities || fl.country || fl.to || fl.regions || null),
       journey: j?.id ?? null,
-      pax: mix, when, nights: (j?.nights as number) ?? (fl.nights ? Number(fl.nights) || null : null), budget,
-      // the planner already captured these — carry them so the desk shows them instead of re-asking
-      rooms: fl.rooms ?? fl.stay ?? null, style: fl.style ?? null, stay: fl.stay ?? fl.hotel ?? null,
-      flight: fl.flight ? `${fl.flight}${fl.cabin ? " · " + fl.cabin : ""}` : null, transport: fl.transport ?? null,
-      visaWanted: fl.visa === "yes" ? true : null,
+      pax: mix, when: visaFrom || when, nights: (j?.nights as number) ?? visaNights ?? (fl.nights ? Number(fl.nights) || null : null), budget,
+      // the planner & customise modal already captured these — carry them so the desk shows them instead of re-asking
+      rooms: fl.rooms ?? fl.room ?? null,
+      style: fl.style ?? null,
+      stay: fl.stay ?? fl.hotel ?? null,
+      flight: fl.flight ? `${fl.flight}${fl.cabin ? " · " + fl.cabin : ""}` : fl.cabin ?? null,
+      transport: fl.transport ?? null,
+      visaWanted: fl.visa === "yes" ? true : fl.visa === "no" ? false : null,
+      ...(["plan", "bespoke", "customise", "canton"].includes(input.form)
+        ? {
+            tripBrief: {
+              destMode: fl.destMode || (fl.surprise === "yes" ? "surprise" : fl.customDest ? "custom" : "selected"),
+              customDest: fl.customDest || "",
+              regions: fl.regions || "",
+              cities: fl.cities || "",
+              surprise: fl.surprise === "yes",
+              rooms: fl.rooms || fl.room || "",
+              roomNote: fl.roomNote || "",
+              stay: fl.stay || "",
+              hotel: fl.hotel || "",
+              pace: fl.pace || "",
+              interests: fl.interests || "",
+              activities: fl.activities || "",
+              flight: fl.flight || "",
+              cabin: fl.cabin || "",
+              transport: fl.transport || "",
+              flex: fl.flex || "",
+              occasion: fl.occasion || "",
+              customChanges: fl.customChanges || "",
+              extraNote: fl.extraNote || fl.notes || "",
+            },
+          }
+        : {}),
+      ...(isVisaForm
+        ? {
+            visaApp: {
+              ref: vref,
+              dest: visaDestId,
+              purpose: fl.purpose || "Tourism",
+              from: visaFrom,
+              to: visaTo,
+              n: visaApplicants.length || mix.a,
+              applicants: visaApplicants,
+              passportMask: visaPassportMask,
+              passportExpiry: visaPassportExp,
+              nat: fl.nat || "ET",
+              docsMode: visaDocsMode,
+              ppFile: fl.ppFile || "",
+              phFile: fl.phFile || "",
+              haveDocs: visaHaveDocs,
+              docsPct: visaDocsPct,
+              portalLinked: visaPortalLinked,
+              replyBy: input.contact.via || "Telegram",
+            },
+          }
+        : {}),
       msg: input.text, firstReplyAt: null, next: null, lost: null, quote: null, booking: null,
       tags,
       log: [{ at, by: null, kind: "created", text: `Enquiry via ${f.src}${input.page ? ` (website, ${input.page} page)` : " (website)"}` }],
@@ -189,19 +271,64 @@ export async function createLead(input: LeadInput, meta?: { ip?: string; ua?: st
     (lead.log as unknown[]).push({ at: iso(new Date(now.getTime() + 1000)), by: null, kind: "assign", text: assignText, to: lead.owner });
     await put(tx, "leads", id, lead, meta);
 
-    // Visa Hub: open a standalone visa case on the Visa desk too, linked to this lead and tracked by its FWV ref.
+    // Visa Hub: open a standalone visa case on the Visa desk too, linked to this lead and carrying all submitted application details.
     if (vref) {
-      const destId = destOf(input.dest ?? fl.to ?? fl.country, journeys) ?? String(input.dest ?? "");
-      const vrow = (VD as Record<string, { n?: string; t?: string }>)[destId];
-      const travelDate = fl.from || fl.to || fl.date || (typeof when === "string" ? when : null) || null;
-      const applicants = fl.applicants ? String(fl.applicants).split(",").map((s) => s.trim()).filter(Boolean) : [input.contact.name];
+      const destId = visaDestId || String(input.dest ?? "");
+      const vrow = (VD as Record<string, { n?: string; t?: string; need?: string[] }>)[destId];
+      const checklist: Record<string, boolean> = {};
+      if (Array.isArray(vrow?.need)) {
+        const haveLower = visaHaveDocs.map((x) => x.toLowerCase());
+        vrow.need.forEach((needItem, idx) => {
+          const nl = String(needItem).toLowerCase();
+          if (
+            (fl.ppFile && /passport/.test(nl)) ||
+            (fl.phFile && /photo/.test(nl)) ||
+            haveLower.some((h) => h && (nl.includes(h) || h.includes(nl.slice(0, 14))))
+          ) {
+            checklist["n" + idx] = true;
+          }
+        });
+      }
       const vcase: Doc = {
-        id: vref, b: null, t: null, lead: id, name: input.contact.name,
-        dest: destId, dep: travelDate, status: "docs",
+        id: vref,
+        code: vref,
+        b: null,
+        t: null,
+        lead: id,
+        name: input.contact.name,
+        phone,
+        email: input.contact.email || null,
+        replyBy: input.contact.via || "Telegram",
+        portalLinked: visaPortalLinked,
+        purpose: fl.purpose || "Tourism",
+        dest: destId,
+        dep: visaFrom,
+        ret: visaTo,
+        status: "docs",
         channel: vrow?.t === "ev" ? "online" : "embassy",
-        checklist: {}, subAt: null, rq: null,
-        applicants, n: applicants.length || mix.a, createdAt: at, by: null,
-        log: [{ at, by: null, text: `Visa Hub application — ${vrow?.n ?? destId}${travelDate ? `, travelling ${travelDate}` : ""} (website, ${applicants.length} applicant${applicants.length === 1 ? "" : "s"})` }],
+        passport: { no: visaPassportMask, exp: visaPassportExp, nat: fl.nat || "ET" },
+        docsIntake: {
+          mode: visaDocsMode,
+          ppFile: fl.ppFile || "",
+          phFile: fl.phFile || "",
+          haveDocs: visaHaveDocs,
+          docsPct: visaDocsPct,
+        },
+        feeAmt: 2500,
+        feePaid: null,
+        notes: input.text,
+        checklist,
+        subAt: null,
+        rq: null,
+        applicants: visaApplicants,
+        n: visaApplicants.length || mix.a,
+        createdAt: at,
+        by: null,
+        log: [{
+          at,
+          by: null,
+          text: `Visa Hub application — ${vrow?.n ?? destId} (${fl.purpose || "Tourism"})${visaFrom ? `, ${visaFrom}${visaTo ? " → " + visaTo : ""}` : ""} · ${visaApplicants.length || mix.a} applicant${(visaApplicants.length || mix.a) === 1 ? "" : "s"} · docs ${visaDocsMode === "ready" ? "attached" : "later"}${Object.keys(checklist).length ? ` · ${Object.keys(checklist).length} item(s) pre-checked` : ""}`,
+        }],
       };
       await put(tx, "visas", vref, vcase, meta);
     }

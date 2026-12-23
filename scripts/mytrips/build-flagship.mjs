@@ -22,8 +22,9 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#ffffff">
-<title>My Trips · Four Winds</title>
+<meta name="theme-color" content="#faf9f5">
+<title>My Trips · Four Winds Travel</title>
+<script>(function(){try{var t=localStorage.getItem("fw-mt-theme")||localStorage.getItem("fw-theme");if(t==="dark"){document.documentElement.classList.add("mt-dark");document.documentElement.dataset.theme="dark";}}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FONTS}" rel="stylesheet">
 <style>
@@ -32,18 +33,19 @@ ${read("style.css")}
 </head>
 <body>
 ${read("sprite.html")}
-<header class="ftop"><div class="ftop-in">
-  <a class="fbrand" href="#overview" data-act="nav" data-v="overview" aria-label="Four Winds My Trips"><span class="mk"><svg viewBox="0 0 32 32"><use href="#fw"/></svg></span><span>Four Winds<small>My Trips</small></span></a>
-  <nav class="fnav" id="nav" aria-label="Sections"></nav>
-  <div class="ftools" id="tools"></div>
-</div></header>
-<main id="app" tabindex="-1"></main>
-<nav class="ftabs" id="tabs" aria-label="Sections"></nav>
-<footer class="ffoot"><div class="in">
-  <div style="flex:1 1 240px"><div class="bd">Four Winds</div><p style="margin-top:8px">Travel &amp; Tour · Addis Ababa</p></div>
-  <div><h5>Need help?</h5>Call us any time on your booking line.</div>
-  <div><h5>Your portal</h5>Payments, documents, visa and your day-by-day itinerary.</div>
-</div></footer>
+<div class="mp-shell" id="shell">
+  <aside class="mp-side" id="side" aria-label="Portal navigation"></aside>
+  <div class="mp-main">
+    <header class="mp-top" id="topbar"></header>
+    <main id="app" tabindex="-1"></main>
+    <footer class="mp-foot"><div class="mp-foot-in">
+      <span><b>Four Winds Travel &amp; Tour</b> · Bole Road, Addis Ababa</span>
+      <span>Your bookings, proposals, visas &amp; documents — live in one place.</span>
+    </div></footer>
+  </div>
+</div>
+<nav class="mp-btm" id="tabs" aria-label="Portal sections"></nav>
+<div class="mp-mnav-scrim" id="mnavScrim"><aside class="mp-mnav" id="mnav" aria-label="Mobile menu"></aside></div>
 <div class="fscrim" id="scrim"><div class="fsheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
 <div class="ftoast" id="toast" role="status" aria-live="polite"></div>
 <script id="mt-data" type="application/json">__DATA__</script>

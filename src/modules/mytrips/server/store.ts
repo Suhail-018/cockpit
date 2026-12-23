@@ -24,7 +24,7 @@ import { type Records, type Trip, common, persona, tail9, tripsForPhone, tripsIn
  */
 
 export const AGENCY_ID = "fourwinds";
-const NEED = ["bookings", "leads", "journeys", "staff", "flights", "requests", "settings", "visas", "portal", "mytrips"];
+const NEED = ["bookings", "leads", "journeys", "staff", "flights", "requests", "settings", "visas", "portal", "mytrips", "quotes"];
 type Doc = Record<string, any>;
 
 const Z = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -135,9 +135,51 @@ export function view(R: Records, phone: string | null, current: string | null, d
     personas.sort((a, b) => (order.indexOf(a.code) + 1 || 99) - (order.indexOf(b.code) + 1 || 99));
   }
   const me = current && mine.some((t) => t.code === current) ? current : mine[0]?.code ?? null;
+  const p9 = phone ? tail9(phone) : "";
+  const matchedLeads = p9.length >= 9
+    ? (R.leads ?? []).filter((l) => tail9(l.phone) === p9).sort((a, b) => String(b.createdAt ?? "").localeCompare(String(a.createdAt ?? "")))
+    : [];
+  const leadIds = new Set(matchedLeads.map((l) => String(l.id)));
+  const matchedLead = matchedLeads[0] ?? null;
+  const user = phone
+    ? { phone, name: String(matchedLead?.name || "Traveller"), email: matchedLead?.email ? String(matchedLead.email) : null }
+    : null;
+  const jMap = new Map((R.journeys ?? []).map((j) => [String(j.id), j]));
+  const destImgMap: Record<string, string> = { uae: "j-uae", dubai: "j-dubai", china: "j-china", canton: "j-canton", mauritius: "j-mauritius", safari: "j-safari", kenya: "j-safari", tanzania: "j-safari", zanzibar: "j-safari", singapore: "j-singapore", paris: "j-paris", lalibela: "j-lalibela", ethiopia: "j-lalibela" };
+  const quotes = p9.length >= 9
+    ? (R.quotes ?? [])
+        .filter((q) => q.leadId && leadIds.has(String(q.leadId)) && ["sent", "viewed", "accepted", "declined"].includes(String(q.status || "")))
+        .map((q) => {
+          const j = q.journey ? jMap.get(String(q.journey)) : null;
+          const opts = Array.isArray(q.options) ? q.options : [];
+          const best = opts.find((o: Doc) => o.id === q.chosen) ?? opts[0];
+          const expired = ["sent", "viewed"].includes(String(q.status)) && q.validUntil && new Date(q.validUntil).getTime() < Date.now();
+          const destKey = String(j?.dest || q.dest || "").toLowerCase();
+          return {
+            id: String(q.id),
+            version: Number(q.version || 1),
+            status: expired ? "expired" : String(q.status || "sent"),
+            tripName: String(j?.name || q.briefMeta?.customDest || q.dest || "Tailor-Made Journey"),
+            dest: String(j?.dest || q.dest || ""),
+            img: String(j?.img || destImgMap[destKey] || "j-uae"),
+            from: q.from ?? null,
+            nights: Number(q.nights ?? j?.nights ?? 0),
+            pax: q.pax ? Number(q.pax) : null,
+            total: Math.round(Number(best?.price ?? q.total ?? 0)),
+            validUntil: q.validUntil ?? null,
+            chosen: q.chosen ? String(q.chosen) : null,
+            booking: q.booking ? String(q.booking) : null,
+            optionCount: opts.length,
+            optionLabels: opts.map((o: Doc) => String(o.name || o.id || "Option")),
+            hasItinerary: Boolean(q.itinerary && Array.isArray(q.itinerary.days) && q.itinerary.days.length),
+            updatedAt: q.updatedAt ?? q.sentAt ?? null,
+          };
+        })
+        .sort((a, b) => String(b.from ?? "").localeCompare(String(a.from ?? "")))
+    : [];
   return {
-    me, demo, own: mine.map((t) => t.code),
-    data: { now: iso(), ...common(R, today), personas },
+    me, user, demo, own: mine.map((t) => t.code),
+    data: { now: iso(), ...common(R, today), personas, quotes },
     my: Object.fromEntries(mine.map((t) => [t.code, stateOf(R, t)])),
   };
 }
@@ -153,7 +195,7 @@ const posted = z.object({
   fb: z.object({ overall: z.number().int().min(1).max(5), hotels: z.number().int().min(0).max(5).optional(), guide: z.number().int().min(0).max(5).optional(), team: z.number().int().min(0).max(5).optional(), nps: z.number().int().min(0).max(10).nullable().optional(), note: txt(2000).optional(), at: txt(40).optional() }).passthrough().optional(),
 }).passthrough();
 
-const UPLOAD: Record<string, [string, string]> = { photo: ["photo", "Visa photo, white background"], ppcopy: ["pp", "Passport photo page"], valid: ["pp", "New passport photo page"] };
+const UPLOAD: Record<string, [string, string]> = { photo: ["photo", "Visa photo, white background"], ppcopy: ["pp", "Passport photo page"], valid: ["pp", "New passport photo page"], bank: ["bank", "Bank statement / supporting document"] };
 const DETAILS: Record<string, string> = { emerg: "the emergency contact", needs: "food and health needs", room: "room preferences", flights: "their own flight numbers" };
 
 /**
@@ -262,4 +304,14 @@ export function findForSignIn(R: Records, code: string, phone: string): { trip: 
   const lp = (R.leads ?? []).find((l) => l.id === lid)?.phone;
   if (!lp || tail9(lp) !== tail9(phone) || tail9(phone).length < 9) return null;
   return { trip: t, phone: "+" + String(lp).replace(/\D/g, "") };
+}
+
+/** Match a quote proposal ID + the lead's phone number for direct portal sign-in. */
+export function findQuoteForSignIn(R: Records, code: string, phone: string): { quoteId: string; phone: string } | null {
+  const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const q = (R.quotes ?? []).find((x) => norm(String(x.id || "")) === norm(code));
+  if (!q || !q.leadId) return null;
+  const lp = (R.leads ?? []).find((l) => l.id === q.leadId)?.phone;
+  if (!lp || tail9(lp) !== tail9(phone) || tail9(phone).length < 9) return null;
+  return { quoteId: String(q.id), phone: "+" + String(lp).replace(/\D/g, "") };
 }

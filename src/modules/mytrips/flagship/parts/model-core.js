@@ -21,6 +21,28 @@ const meals = m => !m || m === '—' ? 'No meals included' : m.split(' ').map(x 
 const nice = s => String(s ?? '').replace(/\b(\d{4}-\d{2}-\d{2})\b/g, m => fdw(m));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const P = () => DATA.data.personas.find(p => p.code === CUR && !p.summary) || null;
+const ETH_MONTHS = ['Meskerem', 'Tikimt', 'Hidar', 'Tahsas', 'Tir', 'Yekatit', 'Megabit', 'Miazia', 'Ginbot', 'Sene', 'Hamle', 'Nehase', 'Pagume'];
+function ethDate(dt) {
+  const d = dt ? new Date(dt) : now();
+  const gY = d.getUTCFullYear(), gM = d.getUTCMonth() + 1, gD = d.getUTCDate();
+  // Convert Gregorian date to Julian Day Number, then to Ethiopian calendar
+  const a = Math.floor((14 - gM) / 12);
+  const y = gY + 4800 - a;
+  const m = gM + 12 * a - 3;
+  const jdn = gD + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  const r = ((jdn - 1723856) % 1461 + 1461) % 1461;
+  const n = (r % 365) + 365 * Math.floor(r / 1460);
+  const eY = 4 * Math.floor((jdn - 1723856) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460);
+  const eM = Math.floor(n / 30);
+  const eD = (n % 30) + 1;
+  return `${ETH_MONTHS[eM] || 'Meskerem'} ${eD}, ${eY}`;
+}
+function greeting() {
+  const h = new Date(now().getTime() + 3 * 36e5).getUTCHours();
+  return LANG === 'am'
+    ? (h < 12 ? 'እንደምን አደሩ' : h < 18 ? 'እንደምን ዋሉ' : 'እንደምን አመሹ')
+    : (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
+}
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
 
 /* ── what a trip means right now (all from DATA + MY) ── */
@@ -57,7 +79,12 @@ function documents(p) {
     if (c?.appRef) out.push({ id: 'vref', cat: 'visa', ico: 'pass', t: `${r.short} visa application`, meta: 'Application reference', det: c.appRef, st: ['in', 'Submitted online'] });
     if (c?.appt) out.push({ id: 'vappt', cat: 'visa', ico: 'cal', t: 'Biometrics appointment', meta: fdw(c.appt.d) + ' · ' + c.appt.tm, det: c.appt.place, st: ['tl', 'Booked'] });
     (r.need || []).forEach((n, i) => out.push({ id: 'n' + i, cat: 'pass', ico: 'file', t: n, meta: 'For your appointment', det: '', st: c?.checklist?.['n' + i] ? ['ok', 'Ready'] : ['wa', 'Bring it'], note: c?.checklist?.['n' + i] ? '' : 'Bring the original to your appointment.' }));
-    if (p.fee) out.push({ id: 'fee', cat: 'pay', ico: 'receipt', t: 'Service fee receipt', meta: br(p.fee.agency), det: 'Four Winds visa service', st: p.fee.paid ? ['ok', 'Paid'] : ['wa', 'To pay'] });
+    if (p.fee || p.feeAmt) {
+      const fAmt = p.feeAmt || (p.fee && p.fee.agency) || 2500;
+      const fPaid = !!(p.feePaid && p.feePaid.ok !== false) || !!(p.fee && p.fee.paid);
+      const fClaim = !!(p.feeClaim && p.feeClaim.ok === false);
+      out.push({ id: 'fee', cat: 'pay', ico: 'receipt', t: 'Service fee receipt', meta: br(fAmt), det: 'Four Winds visa service', st: fPaid ? ['ok', 'Paid'] : fClaim ? ['in', 'Checking'] : ['wa', 'To pay'] });
+    }
     return out;
   }
   const s = p.sent || {};
@@ -93,6 +120,14 @@ function documents(p) {
   const noPhoto = T.filter(t => t.docs && t.docs.photo === false);
   if (noPhoto.length) out.push({ id: 'photo', cat: 'pass', ico: 'user', t: 'Visa photos', meta: 'Recent, white background', st: noPhoto.every(t => m.files['photo:' + t.id]) ? ['in', 'Checking'] : ['bad', 'Needed'],
     who: noPhoto.map(t => { const up = m.files['photo:' + t.id]; return { n: travName(t), s: up ? 'Uploaded ' + up : 'Not yet sent', st: up ? ['in', 'Checking'] : ['bad', 'Needed'], up: up ? null : 'photo:' + t.id }; }) });
+  const bankUploads = Object.entries(m.files || {}).filter(([k]) => k.startsWith('bank:'));
+  if (bankUploads.length) {
+    bankUploads.forEach(([k, fn]) => {
+      const tid = k.split(':')[1] || 't1';
+      const tv = T.find(t => t.id === tid);
+      out.push({ id: 'bk_' + tid, cat: 'visa', ico: 'bank', t: `Bank statement${tv ? ' — ' + tv.first : ''}`, meta: 'Uploaded ' + fn, det: 'Synced to Four Winds Visa Desk for review', st: ['in', 'Checking'] });
+    });
+  }
   return out;
 }
 
@@ -148,6 +183,19 @@ function plan(p) {
 }
 
 /* ═══ views ═══ */
-const NAV = [['overview', 'Overview'], ['todo', 'To do'], ['trip', 'Trip'], ['payments', 'Payments'], ['documents', 'Documents'], ['visa', 'Visa'], ['requests', 'Requests'], ['profile', 'Profile']];
+const NAV = [
+  ['overview', 'Home / Trip Hub'],
+  ['proposals', 'Quote Proposals'],
+  ['trip', 'Itinerary & Summary'],
+  ['documents', 'Document Vault'],
+  ['payments', 'Payments & Billing'],
+  ['visa', 'Visa Hub'],
+  ['requests', 'Messages & Support'],
+  ['explore', 'Explore & Saved'],
+  ['profile', 'Travellers & Profile']
+];
 const hasVisa = p => !!p && (p.kind === 'visa' || visaCases(p).length > 0);
-const navFor = p => NAV.filter(([k]) => !(k === 'trip' && p?.kind === 'visa') && !(k === 'visa' && !hasVisa(p)));
+const navFor = p => {
+  if (!p) return NAV.filter(([k]) => ['overview', 'proposals', 'visa', 'explore', 'requests', 'profile'].includes(k));
+  return NAV.filter(([k]) => !(k === 'trip' && p.kind === 'visa'));
+};

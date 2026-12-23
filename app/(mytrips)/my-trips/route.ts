@@ -1,4 +1,4 @@
-import type { NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { ConfigError, isDemo } from "@/modules/cockpit/server/env";
 import { html } from "@/modules/cockpit/server/http";
 import { getTravellerPhone } from "@/modules/mytrips/server/auth";
@@ -12,9 +12,13 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /my-trips — the traveller portal: their trips if signed in, the sign-in screen otherwise.
- * The new My Trips (trip hub); the classic one stays at /my-trips/classic, and COCKPIT_MYTRIPS_UI=classic puts it back here.
+ * Redirects ?quote=Q... links straight to the interactive styled proposal page at /my-trips/quote/[id].
  */
 export async function GET(req: NextRequest) {
+  const quoteParam = req.nextUrl.searchParams.get("quote")?.trim();
+  if (quoteParam && /^Q[A-Z0-9-]+$/i.test(quoteParam)) {
+    return NextResponse.redirect(new URL(`/my-trips/quote/${encodeURIComponent(quoteParam)}`, req.url));
+  }
   try {
     const who = await getTravellerPhone(req.headers);
     const v = view(await loadRecords(), who?.phone ?? null, req.cookies.get(CODE_COOKIE)?.value ?? null, isDemo());

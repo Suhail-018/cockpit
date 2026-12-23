@@ -12,10 +12,20 @@ src/generated/cockpit-prisma
 src/modules/cockpit/generated
 public/cockpit/*.js
 public/cockpit/*.css
+# …but the cockpit-1 flagship overlays are hand-authored SOURCE (no generator) — keep them in git
+!public/cockpit/cockpit-1.css
+!public/cockpit/cockpit-1-*.js
 # My Trips — built by `npm run cockpit:build`
 src/modules/mytrips/generated
 public/my-trips/*.js
 public/my-trips/*.css
+# …but the quote-proposal portal assets are hand-authored SOURCE (no generator) — keep them in git
+!public/my-trips/quote-proposal.js
+!public/my-trips/quote-proposal.css
 # My Trips and the website — built by `npm run cockpit:build`
 src/modules/site/generated
 public/site/*.js
+
+# Reference / mood art (not shipped) + WSL NTFS metadata
+public/refer/
+*:Zone.Identifier

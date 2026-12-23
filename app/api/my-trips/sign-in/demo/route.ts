@@ -15,6 +15,16 @@ export async function POST(req: NextRequest) {
   try {
     if (!isDemo()) return json({ ok: false, code: "not_found", message: "Not available" }, { status: 404 });
     const { code } = body.parse(await req.json());
+    if (code === "NEW-GUEST") {
+      const phone = "+251900999888";
+      const auth = getTripsAuth();
+      await auth.api.sendPhoneNumberOTP({ body: { phoneNumber: phone } });
+      const otp = demoCodes.get(phone);
+      if (!otp) throw new Error("demo code missing");
+      const res = await auth.api.verifyPhoneNumber({ body: { phoneNumber: phone, code: otp }, asResponse: true });
+      if (!res.ok) throw new Error(`demo sign-in refused (${res.status})`);
+      return passCookies(res, json({ ok: true, data: { code: null, mode: "new" } }));
+    }
     if (!DEMO.some((d) => d.code === code)) return json({ ok: false, code: "not_found", message: "Not a demo traveller" }, { status: 404 });
     const R = await loadRecords();
     const t = tripsIndex(R).get(code);

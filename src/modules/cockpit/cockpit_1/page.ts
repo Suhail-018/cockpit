@@ -1,4 +1,6 @@
 import "server-only";
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { SHELL, SPRITE } from "@/modules/cockpit/generated/shell";
 import type { Actor } from "@/modules/cockpit/server/permissions";
 
@@ -6,13 +8,25 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
 
+/** Cache-buster for the cockpit-1 overlay assets — newest mtime of the css + charts js,
+ *  read per request so any edit busts the browser cache (no more hard-refresh needed). */
+function assetV(): string {
+  try {
+    const dir = join(process.cwd(), "public", "cockpit");
+    const m = ["cockpit-1.css", "cockpit-1-charts.js", "cockpit-1-leads-bridge.js", "cockpit-1-quotes-suppliers.js", "cockpit-1-bookings-journeys.js", "cockpit-1-visa-payments.js", "cockpit-1-content-reports.js"].map((f) => statSync(join(dir, f)).mtimeMs);
+    return String(Math.round(Math.max(...m)));
+  } catch {
+    return "1";
+  }
+}
+
 const FLAGSHIP_FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">`;
 
 const ANTI_FLASH = `<script>(function(){try{var t=localStorage.getItem("fw-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})()</script>`;
 
-const head = (title: string) => `<!DOCTYPE html>
+const head = (title: string, v: string) => `<!DOCTYPE html>
 <html lang="en" data-variant="cockpit-1-flagship">
 <head>
 ${ANTI_FLASH}
@@ -23,7 +37,7 @@ ${ANTI_FLASH}
 <meta name="theme-color" content="#121215">
 ${FLAGSHIP_FONTS}
 <link rel="stylesheet" href="/cockpit/cockpit.css">
-<link rel="stylesheet" href="/cockpit/cockpit-1.css">
+<link rel="stylesheet" href="/cockpit/cockpit-1.css?v=${v}">
 </head>`;
 
 /** Flagship Silver-Grey & 4winds Crimson Staff Cockpit (/cockpit-1) — all 12 live desks + Chart.js 4 reporting. */
@@ -36,15 +50,21 @@ export function cockpit1Page(actor: Actor, demo: boolean): string {
     isManager: actor.role === "MANAGER" || actor.isLead,
     demo,
   };
-  return `${head("Overview · Four Winds Cockpit (Flagship)")}
+  const v = assetV();
+  return `${head("Overview · Four Winds Cockpit (Flagship)", v)}
 <body class="ck ck1">
 ${SPRITE}
 ${SHELL}
 <script>window.__FW__=${json(boot)};</script>
 <script src="/cockpit/bridge.js"></script>
 <script src="/cockpit/cockpit.js"></script>
+<script src="/cockpit/cockpit-1-leads-bridge.js?v=${v}"></script>
+<script src="/cockpit/cockpit-1-quotes-suppliers.js?v=${v}"></script>
+<script src="/cockpit/cockpit-1-bookings-journeys.js?v=${v}"></script>
+<script src="/cockpit/cockpit-1-visa-payments.js?v=${v}"></script>
+<script src="/cockpit/cockpit-1-content-reports.js?v=${v}"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script defer src="/cockpit/cockpit-1-charts.js"></script>
+<script defer src="/cockpit/cockpit-1-charts.js?v=${v}"></script>
 <noscript><p style="padding:24px">The cockpit needs JavaScript. Signed in as ${esc(actor.name)}.</p></noscript>
 </body>
 </html>`;
@@ -52,7 +72,7 @@ ${SHELL}
 
 /** Matching Flagship Silver-Grey Staff Sign-In page for /cockpit-1/sign-in. */
 export function cockpit1SignInPage(): string {
-  return `${head("Sign in · Four Winds Cockpit")}
+  return `${head("Sign in · Four Winds Cockpit", assetV())}
 <body class="ck ck1 fw-si">
 <style>
  body.fw-si{display:grid;place-items:center;min-height:100svh;margin:0;padding:24px;background:var(--bg2)}
